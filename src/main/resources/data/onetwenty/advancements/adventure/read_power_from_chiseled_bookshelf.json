@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "onetwenty:chiseled_bookshelf"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.power_of_books.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.power_of_books.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bookshelf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:chiseled_bookshelf"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

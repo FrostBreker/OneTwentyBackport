@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:warm_ocean"
+  ],
+  "features": "onetwenty:suspicious_sand_placed",
+  "step": "underground_ores"
+}

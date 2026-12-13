@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "minecraft:block/sculk_sensor_bottom",
+    "side": "minecraft:block/sculk_sensor_side",
+    "input_side": "onetwenty:block/calibrated_sculk_sensor_input_side",
+    "top": "onetwenty:block/calibrated_sculk_sensor_top",
+    "amethyst": "onetwenty:block/calibrated_sculk_sensor_amethyst",
+    "particle": "minecraft:block/sculk_sensor_bottom"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 8, 16],
+      "faces": {
+        "north": {"texture": "#side"},
+        "south": {"texture": "#input_side"},
+        "east": {"texture": "#side"},
+        "west": {"texture": "#side"},
+        "up": {"texture": "#top"},
+        "down": {"texture": "#bottom"}
+      }
+    },
+    {
+      "from": [4, 8, 8],
+      "to": [12, 16, 8],
+      "shade": false,
+      "faces": {
+        "north": {"texture": "#amethyst"},
+        "south": {"texture": "#amethyst"}
+      }
+    },
+    {
+      "from": [8, 8, 4],
+      "to": [8, 16, 12],
+      "shade": false,
+      "faces": {
+        "east": {"texture": "#amethyst"},
+        "west": {"texture": "#amethyst"}
+      }
+    }
+  ]
+}

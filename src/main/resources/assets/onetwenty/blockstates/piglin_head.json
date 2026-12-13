@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "onetwenty:block/skull"
+      "model": "onetwenty:block/piglin_head"
     }
   }
 }

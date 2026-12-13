@@ -18,7 +18,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -104,7 +106,7 @@ public class ChiseledBookShelfBlock2 extends BaseEntityBlock {
             double d0 = vec3.x();
             double d1 = vec3.y();
             double d2 = vec3.z();
-            Optional optional;
+            Optional<Vec2> optional;
             switch (direction) {
                 case NORTH:
                     optional = Optional.of(new Vec2((float)(1.0D - d0), (float)d1));
@@ -209,6 +211,16 @@ public class ChiseledBookShelfBlock2 extends BaseEntityBlock {
 
     public BlockState getStateForPlacement(BlockPlaceContext p_251318_) {
         return this.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, p_251318_.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(HorizontalDirectionalBlock.FACING, rotation.rotate(state.getValue(HorizontalDirectionalBlock.FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(HorizontalDirectionalBlock.FACING)));
     }
 
     public boolean hasAnalogOutputSignal(BlockState p_249302_) {

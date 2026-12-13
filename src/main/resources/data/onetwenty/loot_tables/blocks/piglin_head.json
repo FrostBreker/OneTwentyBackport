@@ -2,13 +2,18 @@
   "type": "minecraft:block",
   "pools": [
     {
-        "rolls": 1,
-        "entries": [
-            {
-            "type": "minecraft:item",
-            "name": "onetwenty:piglin_head"
-            }
-        ]
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:piglin_head"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
   ]
 }

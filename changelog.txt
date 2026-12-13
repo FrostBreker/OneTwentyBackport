@@ -1,71 +1,8 @@
-[0.1-1.19.2]: 03/02/23
-
-## Items
-
-| Name                    | Added? |
-|-------------------------|--------|
-| Trim Smithing Templates | ✅      |
-| Camel Spawn Egg         | ⛔      |
-| Sniffer Spawn Egg       | ⛔      |
-
-## Blocks
-
-| Name                  | Added? |
-|-----------------------|--------|
-| BAMBOO UPDATE (V0.3)  | 🆕     |
-| Bamboo Block          | ✅      |
-| Stripped Bamboo Block | ✅      |
-| Bamboo Planks         | ✅      |
-| Bamboo Stairs         | ✅      |
-| Bamboo Slabs          | ✅      |
-| Bamboo Fence          | ✅      |
-| Bamboo Fence Gate     | ✅      |
-| Bamboo Trapdoor       | ✅      |
-| Bamboo Door           | ✅      |
-| Bamboo Button         | ✅      |
-| Bamboo pressure plate | ✅      |
-| Bamboo Mosaic         | ✅      |
-| Bamboo Mosaic Stairs  | ✅      |
-| Bamboo Mosaic Slabs   | ✅      |
-| Chiseled BookShelf    | ✅      |
-| Bamboo Sapling        | ✅      |
-| Piglin Head           | ⛔      |
-| CHERRY UPDATE (V0.4)  | 🆕     |
-| Cherry Log            | ✅      |
-| Stripped Cherry Log   | ✅      |
-| Cherry Wood           | ✅      |
-| Stripped Cherry Wood  | ✅      |
-| Cherry Planks         | ✅      |
-| Cherry Stairs         | ✅      |
-| Cherry Slabs          | ✅      |
-| Cherry Fence          | ✅      |
-| Cherry Fence Gate     | ✅      |
-| Cherry Trapdoor       | ✅      |
-| Cherry Door           | ✅      |
-| Cherry Leaves         | ✅      |
-| Cherry Sapling        | ✅      |
-| Cherry Button         | ✅      |
-| Cherry Pressure Plate | ✅      |
-
-## Signs and Hanging Signs
-
-| Name                                    | Added? |
-|-----------------------------------------|--------|
-| Signs and Hangings Signs Update (0.4.2) | 🆕     |
-| Cherry Sign                             | ✅      |
-| Bamboo Signs                            | ✅      |
-| Acacia Hanging Sign                     | ⛔      |
-| Bamboo Hanging Sign                     | ⛔      |
-| Birch Hanging Sign                      | ⛔      |
-| Cherry Hanging Sign                     | ⛔      |
-| Crimson Hanging Sign                    | ⛔      |
-| Dark Oak Hanging Sign                   | ⛔      |
-| Jungle Hanging Sign                     | ⛔      |
-| Mangrove Hanging Sign                   | ⛔      |
-| Oak Hanging Sign                        | ⛔      |
-| Spruce Hanging Sign                     | ⛔      |
-| Warped Hanging Sign                     | ⛔      |
-
-[0.1.1-1.19.2]: 03/26/23
-- Fix an issue for mining block in #4
-- Fix Cherry Sapling render to cutout
+1.0.0-1.19.2:
+- Upgraded Forge to recommended 1.19.2-43.5.0 (compatible with Forge 43.x).
+- Added official Minecraft 1.20.1 textures, models, Relic disc audio, and en_us/fr_fr translations.
+- Milestone 1: Cherry Grove biome, authentic branching Cherry Trees, Cherry Petal particles, Pink Petals, Bamboo Rafts & Cherry Boats (with Chest variants), all 11 Hanging Signs, 1.20 Sign re-editing & Honeycomb waxing, DataGen & bug fixes.
+- Milestone 2: Revamped 3-slot Smithing Table 2.0 with live Armor Stand preview, all 16 Armor Trims + Netherite Upgrade, 10 Trim Materials, entity armor trim rendering, duplication recipes, and structure chest loot injection.
+- Milestone 3: Archaeology (Brush, Suspicious Sand & Gravel with worldgen), all 20 Pottery Sherds & Decorated Pots, Calibrated Sculk Sensor, Piglin Head & Mob Head Note Block sounds, Music Disc Relic.
+- Milestone 4: Camel (2-player riding, dash, cactus breeding, desert spawns), Sniffer (digging ancient seeds, breeding for Sniffer Eggs), Sniffer Egg hatching, Torchflower & Pitcher Plant crops and flowers.
+- Milestone 5: Trails & Tales Advancements, vanilla block/item tags, and final polish.

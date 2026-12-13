@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:cold_ocean",
+    "minecraft:taiga",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:jungle"
+  ],
+  "features": "onetwenty:suspicious_gravel_placed",
+  "step": "underground_ores"
+}

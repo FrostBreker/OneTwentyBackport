@@ -1,0 +1,33 @@
+{
+  "parent": "onetwenty:husbandry/obtain_sniffer_egg",
+  "display": {
+    "icon": {
+      "item": "onetwenty:torchflower_seeds"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.feed_snifflet.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.feed_snifflet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ancient_seed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:torchflower_seeds",
+              "onetwenty:pitcher_pod"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

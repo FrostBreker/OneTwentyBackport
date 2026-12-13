@@ -41,20 +41,25 @@ public class ChiseledBookShelfBlockEntity2 extends BlockEntity implements Contai
             }
 
             Objects.requireNonNull(this.level).setBlock(this.worldPosition, blockstate, 3);
+            this.setChanged();
         } else {
             LOGGER.error("Expected slot 0-5, got {}", (int)p_261806_);
         }
     }
 
-    public void load(CompoundTag p_249911_) {
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
         this.items.clear();
-        ContainerHelper.loadAllItems(p_249911_, this.items);
-        this.lastInteractedSlot = p_249911_.getInt("last_interacted_slot");
+        ContainerHelper.loadAllItems(tag, this.items);
+        this.lastInteractedSlot = tag.getInt("last_interacted_slot");
     }
 
-    protected void saveAdditional(CompoundTag p_251872_) {
-        ContainerHelper.saveAllItems(p_251872_, this.items, true);
-        p_251872_.putInt("last_interacted_slot", this.lastInteractedSlot);
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, this.items, true);
+        tag.putInt("last_interacted_slot", this.lastInteractedSlot);
     }
 
     public int count() {
@@ -113,8 +118,10 @@ public class ChiseledBookShelfBlockEntity2 extends BlockEntity implements Contai
         }
     }
 
-    public boolean canPlaceItem(int p_256567_, ItemStack p_255922_) {
-        return p_255922_.is(ItemTags.LECTERN_BOOKS) || p_255922_.is(Items.BOOK) || p_255922_.is(Items.ENCHANTED_BOOK) && this.getItem(p_256567_).isEmpty();
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return (stack.is(ItemTags.LECTERN_BOOKS) || stack.is(Items.BOOK) || stack.is(Items.ENCHANTED_BOOK))
+                && this.getItem(slot).isEmpty();
     }
 
     public int getLastInteractedSlot() {

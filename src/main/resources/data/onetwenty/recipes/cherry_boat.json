@@ -1,18 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "boat",
-  "key": {
-    "#": {
-      "item": "onetwenty:cherry_planks"
-    }
-  },
   "pattern": [
     "# #",
     "###"
   ],
+  "key": {
+    "#": { "item": "onetwenty:cherry_planks" }
+  },
   "result": {
     "item": "onetwenty:cherry_boat"
-  },
-  "show_notification": true
+  }
 }

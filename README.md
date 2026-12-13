@@ -1,107 +1,33 @@
-![Image](https://i.ytimg.com/vi/EderxoYB9AM/maxresdefault.jpg)
-# The OneTwenty project is a backport of new version of Minecraft (1.20) on Minecraft.
+# OneTwentyBackport (Minecraft 1.20 Trails & Tales Backport for 1.19.2)
 
-The OneTwenty project is a Minecraft mod, it gonna add every changes of Minecraft 1.20 to Minecraft.
+**OneTwentyBackport** brings the full **Minecraft 1.20 (Trails & Tales)** update to **Minecraft 1.19.2 (Forge 43.x / Recommended 43.5.0)** with zero external mod dependencies.
 
-## 🏗️ /🚧\ In development /🚧\
+## Features
 
-## Items
+### Wood, Biomes & Worldgen
+- **Cherry Blossom Wood Set**: Cherry Log, Wood, Stripped variants, Planks, Stairs, Slab, Fence, Fence Gate, Door, Trapdoor, Button, Pressure Plate, Sign, Hanging Sign, Sapling, Potted Sapling, Leaves with drifting **Cherry Petal particles**, **Pink Petals** (stackable 1–4, bonemealable), authentic branching **Cherry Trees**, and **Cherry Grove** biome + Meadow cherry groves.
+- **Bamboo Wood Set**: Block of Bamboo, Stripped Bamboo Block, Bamboo Planks, Bamboo Mosaic (+ Stairs & Slab), Stairs, Slab, Fence, Fence Gate, Door, Trapdoor, Button, Pressure Plate, Sign, Hanging Sign.
+- **Hanging Signs**: All 11 Minecraft 1.20 wood types (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Crimson, Warped, Bamboo, Cherry) with ceiling & wall placement.
+- **1.20 Sign Editing & Waxing**: Right-click any placed sign with an empty hand to re-edit it, or right-click with Honeycomb to wax and lock it.
+- **Boats & Rafts**: Cherry Boat, Cherry Boat with Chest, Bamboo Raft, and Bamboo Raft with Chest.
 
-| Name                    | Added? |
-|-------------------------|--------|
-| Trim Smithing Templates | ✅      |
-| Camel Spawn Egg         | ⛔      |
-| Sniffer Spawn Egg       | ⛔      |
+### Smithing Table 2.0 & Armor Trims
+- **Revamped 3-Slot Smithing Table** with live 3D Armor Stand preview.
+- **All 16 Armor Trim Patterns** (`Coast`, `Dune`, `Eye`, `Host`, `Raiser`, `Rib`, `Sentry`, `Shaper`, `Silence`, `Snout`, `Spire`, `Tide`, `Vex`, `Ward`, `Wayfinder`, `Wild`) + **Netherite Upgrade Smithing Template**.
+- **All 10 Trim Materials** (Quartz, Iron, Netherite, Redstone, Copper, Gold, Emerald, Diamond, Lapis, Amethyst), rendered on Players, Armor Stands, and humanoid mobs, with colored tooltips, duplication recipes, and structure chest loot injection.
 
-## Blocks
+### Archaeology & Blocks
+- **Brush**, **Suspicious Sand**, and **Suspicious Gravel** (4 dusted stages, natural Desert/Ocean/Taiga/Jungle worldgen, archaeological loot).
+- **All 20 Pottery Sherds** & **Decorated Pots** (diamond crafting with bricks/sherds, shatters with tools, drops intact by hand or Silk Touch).
+- **Chiseled Bookshelf** (6-slot book storage with redstone comparator output).
+- **Calibrated Sculk Sensor** (16-block range, back-face redstone frequency filtering `1–15`).
+- **Piglin Head** (wearable, standing + wall variants) & **Mob Head Note Block Sounds** for all mob heads.
+- **Music Disc *Relic*** (with official audio, found in Suspicious Gravel).
 
-| Name                  | Added? |
-|-----------------------|--------|
-| BAMBOO UPDATE (V0.3)  | 🆕     |
-| Bamboo Block          | ✅      |
-| Stripped Bamboo Block | ✅      |
-| Bamboo Planks         | ✅      |
-| Bamboo Stairs         | ✅      |
-| Bamboo Slabs          | ✅      |
-| Bamboo Fence          | ✅      |
-| Bamboo Fence Gate     | ✅      |
-| Bamboo Trapdoor       | ✅      |
-| Bamboo Door           | ✅      |
-| Bamboo Button         | ✅      |
-| Bamboo pressure plate | ✅      |
-| Bamboo Mosaic         | ✅      |
-| Bamboo Mosaic Stairs  | ✅      |
-| Bamboo Mosaic Slabs   | ✅      |
-| Chiseled BookShelf    | ✅      |
-| Bamboo Sapling        | ✅      |
-| Piglin Head           | ⛔      |
-| CHERRY UPDATE (V0.4)  | 🆕     |
-| Cherry Log            | ✅      |
-| Stripped Cherry Log   | ✅      |
-| Cherry Wood           | ✅      |
-| Stripped Cherry Wood  | ✅      |
-| Cherry Planks         | ✅      |
-| Cherry Stairs         | ✅      |
-| Cherry Slabs          | ✅      |
-| Cherry Fence          | ✅      |
-| Cherry Fence Gate     | ✅      |
-| Cherry Trapdoor       | ✅      |
-| Cherry Door           | ✅      |
-| Cherry Leaves         | ✅      |
-| Cherry Sapling        | ✅      |
-| Cherry Button         | ✅      |
-| Cherry Pressure Plate | ✅      |
+### Mobs & Ancient Plants
+- **Camel**: 2-player riding, Saddle, Cactus breeding & healing, 1.5-block fence step height, dash jump, natural Desert spawning.
+- **Sniffer** & **Sniffer Egg**: 6-legged mob that sniffs and digs up **Torchflower Seeds** and **Pitcher Pods**, breeds with Torchflower Seeds to lay Sniffer Eggs (hatches 2x faster on Moss Blocks).
+- **Torchflower** & **Pitcher Plant** crops, flowers, potted Torchflower, and dye recipes.
 
-## Signs and Hanging Signs
-
-| Name                                    | Added? |
-|-----------------------------------------|--------|
-| Signs and Hangings Signs Update (0.4.2) | 🆕     |
-| Cherry Sign                             | ✅      |
-| Bamboo Signs                            | ✅      |
-| Acacia Hanging Sign                     | ⛔      |
-| Bamboo Hanging Sign                     | ⛔      |
-| Birch Hanging Sign                      | ⛔      |
-| Cherry Hanging Sign                     | ⛔      |
-| Crimson Hanging Sign                    | ⛔      |
-| Dark Oak Hanging Sign                   | ⛔      |
-| Jungle Hanging Sign                     | ⛔      |
-| Mangrove Hanging Sign                   | ⛔      |
-| Oak Hanging Sign                        | ⛔      |
-| Spruce Hanging Sign                     | ⛔      |
-| Warped Hanging Sign                     | ⛔      |
-
-
-
-## Advancements
-
-| Name       | Added? |
-|------------|--------|
-| Adventures | ⛔      |
-| Husbandry  | ⛔      |
-| Recipes    | ⛔      |
-
-## Mobs
-
-| Name    | Added? |
-|---------|--------|
-| Camel   | ⛔      |
-| Sniffer | ⛔      |
-
-## Entities
-
-| Name                   | Added? |
-|------------------------|--------|
-| Raft                   | ⛔      |
-| Raft with Chest        | ⛔      |
-| Cherry Boat            | ⛔      |
-| Cherry Boat with Chest | ️ ⛔    |
-
-## Misc
-
-| Name                                  | Added? |
-|---------------------------------------|--------|
-| Customized Armor                      | ⛔      |
-| Smithing Template in structures chest | ⛔      |
-
-# If I have forgotten some items please let me know [here](https://github.com/FrostBreker/OneTwentyBackport-1.19.3/discussions/2)
+### Advancements & Localization
+- Full Trails & Tales Advancements and official English (`en_us`) & French (`fr_fr`) translations.

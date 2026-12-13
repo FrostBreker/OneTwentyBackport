@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "onetwenty:block/pitcher_plant_bottom"
+    },
+    "age=1": {
+      "model": "onetwenty:block/pitcher_plant_bottom"
+    },
+    "age=2": {
+      "model": "onetwenty:block/pitcher_plant_bottom"
+    },
+    "age=3": {
+      "model": "onetwenty:block/pitcher_plant_bottom"
+    },
+    "age=4": {
+      "model": "onetwenty:block/pitcher_plant_bottom"
+    }
+  }
+}

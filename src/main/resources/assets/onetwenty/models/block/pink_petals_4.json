@@ -1,0 +1,37 @@
+{
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "onetwenty:block/pink_petals",
+    "flowerbed": "onetwenty:block/pink_petals",
+    "stem": "onetwenty:block/pink_petals_stem"
+  },
+  "elements": [
+    {
+      "from": [0, 3, 8],
+      "to": [8, 3, 16],
+      "faces": {
+        "up": { "uv": [0, 8, 8, 16], "texture": "#flowerbed" },
+        "down": { "uv": [0, 16, 8, 8], "texture": "#flowerbed" }
+      }
+    },
+    {
+      "from": [2, 0, 12],
+      "to": [6, 3, 12],
+      "shade": false,
+      "faces": {
+        "north": { "uv": [0, 0, 4, 3], "texture": "#stem" },
+        "south": { "uv": [0, 0, 4, 3], "texture": "#stem" }
+      }
+    },
+    {
+      "from": [4, 0, 10],
+      "to": [4, 3, 14],
+      "shade": false,
+      "faces": {
+        "east": { "uv": [0, 0, 4, 3], "texture": "#stem" },
+        "west": { "uv": [0, 0, 4, 3], "texture": "#stem" }
+      }
+    }
+  ]
+}

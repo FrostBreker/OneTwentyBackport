@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "onetwenty:block/calibrated_sculk_sensor"
+    },
+    "facing=east": {
+      "model": "onetwenty:block/calibrated_sculk_sensor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "onetwenty:block/calibrated_sculk_sensor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "onetwenty:block/calibrated_sculk_sensor",
+      "y": 270
+    }
+  }
+}

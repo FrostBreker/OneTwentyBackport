@@ -14,6 +14,9 @@ public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(ForgeRegistries.MENU_TYPES, Reference.MODID);
 
+    public static final RegistryObject<MenuType<ModSmithingMenu>> SMITHING_MENU =
+            registerMenuType(ModSmithingMenu::new, "smithing_menu");
+
     private static <T extends AbstractContainerMenu> RegistryObject<MenuType<T>> registerMenuType(IContainerFactory<T> factory,
                                                                                                   String name) {
         return MENUS.register(name, () -> IForgeMenuType.create(factory));

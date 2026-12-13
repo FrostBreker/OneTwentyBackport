@@ -1,6 +1,9 @@
 {
   "type": "forge:add_features",
   "biomes": "minecraft:meadow",
-  "features": "onetwenty:cherry_placed",
+  "features": [
+    "onetwenty:cherry_placed",
+    "onetwenty:pink_petals_placed"
+  ],
   "step": "vegetal_decoration"
 }

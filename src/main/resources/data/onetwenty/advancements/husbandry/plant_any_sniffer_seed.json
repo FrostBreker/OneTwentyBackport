@@ -1,0 +1,33 @@
+{
+  "parent": "onetwenty:husbandry/feed_snifflet",
+  "display": {
+    "icon": {
+      "item": "onetwenty:torchflower"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.plant_any_sniffer_seed.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.plant_any_sniffer_seed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ancient_plant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:torchflower",
+              "onetwenty:pitcher_plant"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

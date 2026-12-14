@@ -1,7 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "group": "wooden_custom_fence",
+  "category": "building",
   "key": {
     "#": {
       "item": "onetwenty:bamboo_planks"
@@ -17,6 +16,5 @@
   "result": {
     "item": "onetwenty:bamboo_fence",
     "count": 3
-  },
-  "show_notification": true
+  }
 }

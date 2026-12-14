@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+      "item": "minecraft:sculk_sensor"
+    }
+  },
+  "result": {
+    "item": "onetwenty:calibrated_sculk_sensor"
+  }
+}

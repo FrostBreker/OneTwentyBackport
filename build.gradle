@@ -1,26 +1,24 @@
 buildscript {
     repositories {
-        // These repositories are only for Gradle plugins, put any other repositories in the repository block further below
-        maven { url = 'https://maven.minecraftforge.net' }
-        maven { url = 'https://maven.parchmentmc.org' }
-
+    mavenLocal()
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         mavenCentral()
     }
     dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath 'org.parchmentmc:librarian:1.+'
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
-// Only edit below this line, the above code adds and enables the necessary things for Forge to be setup.
+
 plugins {
     id 'eclipse'
+    id 'idea'
     id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '5.1.+'
 }
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'org.parchmentmc.librarian.forgegradle'
 
+apply plugin: 'org.spongepowered.mixin'
 
-version = '0.3.1-1.18.2'
+version = '2.0.0-1.18.2'
 group = 'fr.frostbreker.onetwenty' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'onetwenty'
 
@@ -42,7 +40,7 @@ minecraft {
     //
     // Use non-default mappings at your own risk. They may not always work.
     // Simply re-run your setup task after changing the mappings to update your workspace.
-    mappings channel: 'parchment', version: '2022.08.07-1.18.2'
+    mappings channel: 'official', version: '1.18.2'
 
     // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg') // Currently, this location cannot be changed from the default.
 
@@ -65,7 +63,7 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', 'examplemod'
+            property 'forge.enabledGameTestNamespaces', 'onetwenty'
 
             mods {
                 onetwenty {
@@ -81,8 +79,7 @@ minecraft {
 
             property 'forge.logging.console.level', 'debug'
 
-            // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', 'examplemod'
+            property 'forge.enabledGameTestNamespaces', 'onetwenty'
 
             mods {
                 onetwenty {
@@ -97,20 +94,11 @@ minecraft {
         gameTestServer {
             workingDirectory project.file('run')
 
-            // Recommended logging data for a userdev environment
-            // The markers can be added/remove as needed separated by commas.
-            // "SCAN": For mods scan.
-            // "REGISTRIES": For firing of registry events.
-            // "REGISTRYDUMP": For getting the contents of all registries.
             property 'forge.logging.markers', 'REGISTRIES'
 
-            // Recommended logging level for the console
-            // You can set various levels here.
-            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             property 'forge.logging.console.level', 'debug'
 
-            // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            property 'forge.enabledGameTestNamespaces', 'examplemod'
+            property 'forge.enabledGameTestNamespaces', 'onetwenty'
 
             mods {
                 onetwenty {
@@ -127,7 +115,7 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            args '--mod', 'examplemod', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+            args '--mod', 'onetwenty', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
 
             mods {
                 onetwenty {
@@ -142,6 +130,7 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    mavenLocal()
     // Put repositories for dependencies here
     // ForgeGradle automatically adds the Forge maven and Maven Central for you
 
@@ -155,7 +144,9 @@ dependencies {
     // Specify the version of Minecraft to use. If this is any group other than 'net.minecraft', it is assumed
     // that the dep is a ForgeGradle 'patcher' dependency, and its patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
-    minecraft 'net.minecraftforge:forge:1.18.2-40.2.1'
+    minecraft 'net.minecraftforge:forge:1.18.2-40.2.0'
+    implementation fg.deobf("fr.frostbreker.frostbackport:frostbackport-1.18.2-forge:1.0.0-1.18.2")
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     // Real mod deobf dependency examples - these get remapped to your current mappings
     // compileOnly fg.deobf("mezz.jei:jei-${mc_version}:${jei_version}:api") // Adds JEI API as a compile dependency
@@ -171,16 +162,22 @@ dependencies {
 }
 
 // Example for how to get properties into the manifest for reading at runtime.
+mixin {
+    add sourceSets.main, "onetwenty.refmap.json"
+    config "onetwenty.mixins.json"
+}
+
 jar {
     manifest {
         attributes([
-                "Specification-Title"     : "examplemod",
-                "Specification-Vendor"    : "examplemodsareus",
+                "Specification-Title"     : "onetwenty",
+                "Specification-Vendor"    : "onetwentysareus",
                 "Specification-Version"   : "1", // We are version 1 of ourselves
                 "Implementation-Title"    : project.name,
                 "Implementation-Version"  : project.jar.archiveVersion,
-                "Implementation-Vendor"   : "examplemodsareus",
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                "Implementation-Vendor"   : "onetwentysareus",
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                "MixinConfigs"            : "onetwenty.mixins.json"
         ])
     }
 }
@@ -198,6 +195,7 @@ publishing {
         }
     }
     repositories {
+    mavenLocal()
         maven {
             url "file://${project.projectDir}/mcmodsrepo"
         }
@@ -206,4 +204,46 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// ---------------------------------------------------------------------------
+// Dev-only: Apple Silicon (arm64) support for runClient.
+// Minecraft 1.18.2 ships LWJGL 3.2.1 with x86_64-only macOS natives, which an
+// arm64 JDK cannot load. On arm64 Macs, dev runs use LWJGL 3.3.1 and its arm64
+// natives instead. The built mod jar is not affected.
+// ---------------------------------------------------------------------------
+def isArmMac = System.getProperty('os.name').toLowerCase().contains('mac') && System.getProperty('os.arch') == 'aarch64'
+if (isArmMac) {
+    def lwjglVersion = '3.3.1'
+    def lwjglModules = ['lwjgl', 'lwjgl-glfw', 'lwjgl-jemalloc', 'lwjgl-openal', 'lwjgl-opengl', 'lwjgl-stb', 'lwjgl-tinyfd']
+
+    configurations {
+        arm64Natives
+    }
+    configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'org.lwjgl') {
+                details.useVersion lwjglVersion
+            }
+        }
+    }
+    dependencies {
+        lwjglModules.each { m -> arm64Natives "org.lwjgl:${m}:${lwjglVersion}:natives-macos-arm64" }
+    }
+
+    def arm64NativesDir = file("${buildDir}/arm64-natives")
+    tasks.register('extractArm64Natives', Copy) {
+        from { configurations.arm64Natives.collect { zipTree(it) } }
+        include '**/*.dylib'
+        eachFile { it.path = it.name }
+        includeEmptyDirs = false
+        into arm64NativesDir
+    }
+
+    minecraft.runs.all { run ->
+        run.property 'org.lwjgl.librarypath', arm64NativesDir.absolutePath
+    }
+    tasks.matching { it.name in ['runClient', 'runServer', 'runData', 'runGameTestServer'] }.all {
+        dependsOn 'extractArm64Natives'
+    }
 }

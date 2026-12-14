@@ -1,0 +1,12 @@
+{
+  "type": "onetwenty:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/elder_guardian"
+    }
+  ],
+  "item": "onetwenty:tide_armor_trim_smithing_template",
+  "chance": 0.2,
+  "count": 1
+}

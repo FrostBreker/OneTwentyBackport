@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "item": "onetwenty:sniffer_egg"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.obtain_sniffer_egg.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.obtain_sniffer_egg.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sniffer_egg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:sniffer_egg"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

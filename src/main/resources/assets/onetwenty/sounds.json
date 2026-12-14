@@ -1,0 +1,10 @@
+{
+  "music_disc.relic": {
+    "sounds": [
+      {
+        "name": "onetwenty:records/relic",
+        "stream": true
+      }
+    ]
+  }
+}

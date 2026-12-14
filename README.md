@@ -1,105 +1,44 @@
-![Image](https://i.ytimg.com/vi/EderxoYB9AM/maxresdefault.jpg)
-# The OneTwenty project is a backport of new version of Minecraft (1.20) on Minecraft.
+# 🌸 OneTwentyBackport (Trails & Tales)
 
-The OneTwenty project is a Minecraft mod, it gonna add every changes of Minecraft 1.20 to Minecraft.
+[![CurseForge](https://img.shields.io/badge/CurseForge-OneTwentyBackport-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/onetwenty-1-20-backport)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Trails%20%26%20Tales-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/trailstales-backport)
+[![Requires](https://img.shields.io/badge/Requires-FrostBackportLib%201.0.0+-3B82F6?style=for-the-badge)](https://github.com/FrostBreker/FrostBackportLib)
 
-VERSION: 1.18.2
+**OneTwentyBackport** (`onetwenty`) brings the **Minecraft 1.20 _Trails & Tales_** update to older versions of Minecraft Forge (`1.19.4`, `1.19.2`, `1.18.2`, `1.16.5`, and `1.12.2`) as part of the **FrostBackport Ecosystem**.
 
-## 🏗️ /🚧\ In development /🚧\
+---
 
-## Items
+## 📦 Branches & Supported Versions
 
-| Name                    | Added? |
-|-------------------------|--------|
-| Trim Smithing Templates | ⛔      |
-| Camel Spawn Egg         | ⛔      |
-| Sniffer Spawn Egg       | ⛔      |
+| Branch / Minecraft | Latest Version | Loader | Java | Required Library | Status |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| [`1.19.4`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.4) | `1.0.2` | Forge 45.x (rec. `45.4.0`) | 17 | *None (standalone)* | ✅ Supported |
+| [`1.19.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.2) | `2.0.0` | Forge 43.x (rec. `43.5.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.18.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.18.2) | `2.0.0` | Forge 40.x (rec. `40.2.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.16.5`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.16.5) | `2.0.0` | Forge 36.x (rec. `36.2.39`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.12.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.12.2) | `2.0.0` | Forge 14.23.5 (rec. `2860`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
 
-## Blocks
+---
 
-| Name                  | Added? |
-|-----------------------|--------|
-| Bamboo Block          | ✅      |
-| Stripped Bamboo Block | ✅      |
-| Bamboo Planks         | ✅      |
-| Bamboo Stairs         | ✅      |
-| Bamboo Slabs          | ✅      |
-| Bamboo Fence          | ✅      |
-| Bamboo Fence Gate     | ✅      |
-| Bamboo Trapdoor       | ✅      |
-| Bamboo Door           | ✅      |
-| Bamboo Button         | ✅      |
-| Bamboo pressure plate | ✅      |
-| Bamboo Mosaic         | ✅      |
-| Bamboo Mosaic Stairs  | ✅      |
-| Bamboo Mosaic Slabs   | ✅      |
-| Chiseled BookShelf    | ✅      |
-| Piglin Head           | ⛔      |
-| Cherry Log            | ✅      |
-| Stripped Cherry Log   | ✅      |
-| Cherry Wood           | ✅      |
-| Stripped Cherry Wood  | ✅      |
-| Cherry Planks         | ✅      |
-| Cherry Stairs         | ✅      |
-| Cherry Slabs          | ✅      |
-| Cherry Fence          | ✅      |
-| Cherry Fence Gate     | ✅      |
-| Cherry Trapdoor       | ✅      |
-| Cherry Door           | ✅      |
-| Cherry Leaves         | ✅      |
-| Cherry Sapling        | ✅      |
-| Cherry Button         | ✅      |
-| Cherry Pressure Plate | ✅      |
+## ✨ Highlights
 
-## Signs and Hanging Signs
+- **Cherry Grove & Wood Sets**: Cherry Grove biome, branching Cherry Trees, Pink Petals, full Cherry & Bamboo wood sets (planks, mosaic, stairs, slabs, doors, trapdoors, signs, hanging signs, boats/rafts).
+- **Archaeology & Blocks**: Brush, Suspicious Sand & Suspicious Gravel, all 20 Pottery Sherds, 3D Decorated Pot, Chiseled Bookshelf, Calibrated Sculk Sensor, Piglin Head, Torchflower, Pitcher Plant, and Music Disc *Relic*.
+- **Mobs**: **Camel** and **Sniffer** (with 3D Sniffer Egg hatching & ancient seeds).
+- **Smithing Table & 3D Armor Trims**: All 16 1.20 Armor Trim patterns with 3D armor rendering on players, armor stands, and mobs — plus automatic cross-mod support for **Bolt & Flow** trims from **[OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport)** via **[FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib)**!
 
-| Name                                    | Added? |
-|-----------------------------------------|--------|
-| Cherry Sign                             | ✅      |
-| Bamboo Signs                            | ✅      |
-| Acacia Hanging Sign                     | ⛔      |
-| Bamboo Hanging Sign                     | ⛔      |
-| Birch Hanging Sign                      | ⛔      |
-| Cherry Hanging Sign                     | ⛔      |
-| Crimson Hanging Sign                    | ⛔      |
-| Dark Oak Hanging Sign                   | ⛔      |
-| Jungle Hanging Sign                     | ⛔      |
-| Mangrove Hanging Sign                   | ⛔      |
-| Oak Hanging Sign                        | ⛔      |
-| Spruce Hanging Sign                     | ⛔      |
-| Warped Hanging Sign                     | ⛔      |
+---
 
+## 🛠️ Building from Source
 
+For `v2.0.0+` branches (`1.19.2`, `1.18.2`, `1.16.5`, `1.12.2`), first build & install **FrostBackportLib** locally (`./gradlew publishToMavenLocal`), then:
 
-## Advancements
+```bash
+./gradlew build
+```
 
-| Name       | Added? |
-|------------|--------|
-| Adventures | ⛔      |
-| Husbandry  | ⛔      |
-| Recipes    | ⛔      |
+---
 
-## Mobs
+## 📄 License
 
-| Name    | Added? |
-|---------|--------|
-| Camel   | ⛔      |
-| Sniffer | ⛔      |
-
-## Entities
-
-| Name                   | Added? |
-|------------------------|--------|
-| Raft                   | ⛔      |
-| Raft with Chest        | ⛔      |
-| Cherry Boat            | ⛔      |
-| Cherry Boat with Chest | ️ ⛔    |
-
-## Misc
-
-| Name                                  | Added? |
-|---------------------------------------|--------|
-| Customized Armor                      | ⛔      |
-| Smithing Template in structures chest | ⛔      |
-
-# If I have forgotten some items please let me know [here](https://github.com/FrostBreker/OneTwentyBackport-1.19.3/discussions/2)
+All Rights Reserved — © 2026 **FrostBreker**. See [LICENSE](LICENSE) for details.

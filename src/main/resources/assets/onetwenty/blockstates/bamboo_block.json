@@ -1,15 +1,15 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "onetwenty:block/bamboo_block_horizontal",
+    "axis=x" : {
+      "model": "onetwenty:block/bamboo_block",
       "x": 90,
       "y": 90
     },
-    "axis=y": {
+    "axis=y" : {
       "model": "onetwenty:block/bamboo_block"
     },
-    "axis=z": {
-      "model": "onetwenty:block/bamboo_block_horizontal",
+    "axis=z" : {
+      "model": "onetwenty:block/bamboo_block",
       "x": 90
     }
   }

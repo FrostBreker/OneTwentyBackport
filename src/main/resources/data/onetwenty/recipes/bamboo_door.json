@@ -1,7 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "redstone",
-  "group": "wooden_door",
+  "category": "building",
   "key": {
     "#": {
       "item": "onetwenty:bamboo_planks"
@@ -13,8 +12,6 @@
     "##"
   ],
   "result": {
-    "count": 3,
     "item": "onetwenty:bamboo_door"
-  },
-  "show_notification": true
+  }
 }

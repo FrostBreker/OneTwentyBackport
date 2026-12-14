@@ -1,19 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "###",
-    "XXX",
-    "###"
-  ],
+  "category": "building",
   "key": {
     "#": {
       "tag": "minecraft:planks"
     },
-    "X": {
+    "E": {
       "tag": "minecraft:wooden_slabs"
     }
   },
+  "pattern": [
+    "###",
+    "EEE",
+    "###"
+  ],
   "result": {
-    "item": "onetwenty:chiseled_bookshelf"
+    "item": "onetwenty:chiseled_bookshelf",
+    "count": 1
   }
 }

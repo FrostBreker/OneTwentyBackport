@@ -1,7 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "redstone",
-  "group": "wooden_trapdoor",
+  "category": "building",
   "key": {
     "#": {
       "item": "onetwenty:bamboo_planks"
@@ -14,6 +13,5 @@
   "result": {
     "item": "onetwenty:bamboo_trapdoor",
     "count": 2
-  },
-  "show_notification": true
+  }
 }

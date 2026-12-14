@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#onetwenty:bamboo_blocks",
-    "#onetwenty:cherry_logs"
+    "#onetwenty:bamboo_block",
+    "#onetwenty:cherry_log"
   ]
 }

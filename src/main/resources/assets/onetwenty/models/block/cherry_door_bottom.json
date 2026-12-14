@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/door_bottom",
   "textures": {
-    "top": "onetwenty:block/cherry_door_top",
-    "bottom": "onetwenty:block/cherry_door_bottom"
+    "bottom": "onetwenty:block/cherry_door_bottom",
+    "top": "onetwenty:block/cherry_door_top"
   }
 }

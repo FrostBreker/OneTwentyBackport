@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "onetwenty:cherry_planks"
+    }
+  },
+  "result": {
+    "item": "onetwenty:cherry_boat"
+  }
+}

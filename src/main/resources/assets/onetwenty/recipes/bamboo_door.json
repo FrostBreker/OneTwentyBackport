@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "onetwenty:bamboo_planks"
+    }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_door",
+    "count": 3
+  }
+}

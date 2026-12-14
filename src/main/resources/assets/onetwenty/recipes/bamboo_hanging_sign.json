@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "onetwenty:stripped_bamboo_block"
+    }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_hanging_sign",
+    "count": 6
+  }
+}

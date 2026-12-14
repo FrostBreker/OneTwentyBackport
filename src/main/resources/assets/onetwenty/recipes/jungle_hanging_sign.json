@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:log",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "onetwenty:jungle_hanging_sign",
+    "count": 6
+  }
+}

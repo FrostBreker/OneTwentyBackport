@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "onetwenty:bamboo_hanging_sign"
+    },
+    "facing=east": {
+      "model": "onetwenty:bamboo_hanging_sign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "onetwenty:bamboo_hanging_sign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "onetwenty:bamboo_hanging_sign",
+      "y": 270
+    }
+  }
+}

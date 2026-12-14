@@ -1,81 +1,161 @@
 {
   "variants": {
-    "facing=south,in_wall=false,open=false": {
+    "facing=south,in_wall=false,open=false,powered=false": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 0,
       "uvlock": true
     },
-    "facing=south,in_wall=false,open=true": {
-      "model": "onetwenty:cherry_fence_gate_open",
-      "y": 0,
-      "uvlock": true
-    },
-    "facing=south,in_wall=true,open=false": {
+    "facing=south,in_wall=false,open=false,powered=true": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 0,
       "uvlock": true
     },
-    "facing=south,in_wall=true,open=true": {
+    "facing=south,in_wall=false,open=true,powered=false": {
       "model": "onetwenty:cherry_fence_gate_open",
       "y": 0,
       "uvlock": true
     },
-    "facing=west,in_wall=false,open=false": {
+    "facing=south,in_wall=false,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=false,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=false,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=true,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=west,in_wall=false,open=false,powered=false": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 90,
       "uvlock": true
     },
-    "facing=west,in_wall=false,open=true": {
-      "model": "onetwenty:cherry_fence_gate_open",
-      "y": 90,
-      "uvlock": true
-    },
-    "facing=west,in_wall=true,open=false": {
+    "facing=west,in_wall=false,open=false,powered=true": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 90,
       "uvlock": true
     },
-    "facing=west,in_wall=true,open=true": {
+    "facing=west,in_wall=false,open=true,powered=false": {
       "model": "onetwenty:cherry_fence_gate_open",
       "y": 90,
       "uvlock": true
     },
-    "facing=north,in_wall=false,open=false": {
+    "facing=west,in_wall=false,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,in_wall=true,open=false,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,in_wall=true,open=false,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,in_wall=true,open=true,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,in_wall=true,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,in_wall=false,open=false,powered=false": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 180,
       "uvlock": true
     },
-    "facing=north,in_wall=false,open=true": {
-      "model": "onetwenty:cherry_fence_gate_open",
-      "y": 180,
-      "uvlock": true
-    },
-    "facing=north,in_wall=true,open=false": {
+    "facing=north,in_wall=false,open=false,powered=true": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 180,
       "uvlock": true
     },
-    "facing=north,in_wall=true,open=true": {
+    "facing=north,in_wall=false,open=true,powered=false": {
       "model": "onetwenty:cherry_fence_gate_open",
       "y": 180,
       "uvlock": true
     },
-    "facing=east,in_wall=false,open=false": {
+    "facing=north,in_wall=false,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,in_wall=true,open=false,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,in_wall=true,open=false,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,in_wall=true,open=true,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,in_wall=true,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,in_wall=false,open=false,powered=false": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 270,
       "uvlock": true
     },
-    "facing=east,in_wall=false,open=true": {
-      "model": "onetwenty:cherry_fence_gate_open",
-      "y": 270,
-      "uvlock": true
-    },
-    "facing=east,in_wall=true,open=false": {
+    "facing=east,in_wall=false,open=false,powered=true": {
       "model": "onetwenty:cherry_fence_gate_closed",
       "y": 270,
       "uvlock": true
     },
-    "facing=east,in_wall=true,open=true": {
+    "facing=east,in_wall=false,open=true,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,in_wall=false,open=true,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,in_wall=true,open=false,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,in_wall=true,open=false,powered=true": {
+      "model": "onetwenty:cherry_fence_gate_closed",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,in_wall=true,open=true,powered=false": {
+      "model": "onetwenty:cherry_fence_gate_open",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,in_wall=true,open=true,powered=true": {
       "model": "onetwenty:cherry_fence_gate_open",
       "y": 270,
       "uvlock": true

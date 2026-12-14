@@ -1,10 +1,13 @@
 package fr.frostbreker.onetwenty.init;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
+import fr.frostbreker.onetwenty.item.ItemBoat120;
 import fr.frostbreker.onetwenty.item.ItemBrush;
 import fr.frostbreker.onetwenty.item.ItemRecord120;
 import fr.frostbreker.onetwenty.item.ItemSimple120;
+import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemDoor;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -23,6 +26,10 @@ public final class ModItems {
     public static final Item PITCHER_POD = add(new ItemSimple120("pitcher_pod"));
     public static final Item NETHERITE_UPGRADE_TEMPLATE = add(new ItemSimple120("netherite_upgrade_smithing_template"));
     public static final Item MUSIC_DISC_RELIC = add(new ItemRecord120("music_disc_relic", ModSounds.MUSIC_DISC_RELIC));
+    public static final Item CHERRY_BOAT = add(new ItemBoat120("cherry_boat", EntityBoat.Type.BIRCH));
+    public static final Item BAMBOO_RAFT = add(new ItemBoat120("bamboo_raft", EntityBoat.Type.OAK));
+    public static final Item CHERRY_DOOR_ITEM = add(new ItemDoor(ModBlocks.CHERRY_DOOR) {{ setRegistryName(OneTwentyMod.id("cherry_door")); setTranslationKey(OneTwentyMod.MOD_ID + ".cherry_door"); setCreativeTab(OneTwentyMod.TAB); }});
+    public static final Item BAMBOO_DOOR_ITEM = add(new ItemDoor(ModBlocks.BAMBOO_DOOR) {{ setRegistryName(OneTwentyMod.id("bamboo_door")); setTranslationKey(OneTwentyMod.MOD_ID + ".bamboo_door"); setCreativeTab(OneTwentyMod.TAB); }});
 
     public static final Item ANGLER_POTTERY_SHERD = addSherd("angler_pottery_sherd");
     public static final Item ARCHER_POTTERY_SHERD = addSherd("archer_pottery_sherd");

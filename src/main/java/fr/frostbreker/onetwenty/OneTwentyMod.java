@@ -63,6 +63,9 @@ public class OneTwentyMod {
 
         OreDictionary.registerOre("plankWood", ModBlocks.CHERRY_PLANKS);
         OreDictionary.registerOre("plankWood", ModBlocks.BAMBOO_PLANKS);
+        OreDictionary.registerOre("slabWood", ModBlocks.CHERRY_SLAB);
+        OreDictionary.registerOre("slabWood", ModBlocks.BAMBOO_SLAB);
+        OreDictionary.registerOre("slabWood", ModBlocks.BAMBOO_MOSAIC_SLAB);
         OreDictionary.registerOre("logWood", ModBlocks.CHERRY_LOG);
         OreDictionary.registerOre("logWood", ModBlocks.STRIPPED_CHERRY_LOG);
         OreDictionary.registerOre("logWood", ModBlocks.CHERRY_WOOD);
@@ -90,6 +93,21 @@ public class OneTwentyMod {
     public void postInit(FMLPostInitializationEvent event) {
         if (event.getSide() == Side.CLIENT) {
             fr.frostbreker.onetwenty.client.ClientSetup.registerArmorTrimLayers();
+        }
+        // Cross-mod synergy with NetherUpdate: register Crimson & Warped Hanging Sign recipes automatically!
+        Item chain = Item.getByNameOrId("netherite:chain");
+        Item chainOrIron = chain != null ? chain : net.minecraft.init.Items.IRON_INGOT;
+        Item crimsonStem = Item.getByNameOrId("netherite:stripped_crimson_stem");
+        if (crimsonStem != null) {
+            GameRegistry.addShapedRecipe(id("crimson_hanging_sign_synergy"), null,
+                    new ItemStack(ModBlocks.CRIMSON_HANGING_SIGN, 6),
+                    "C C", "LLL", "LLL", 'C', chainOrIron, 'L', crimsonStem);
+        }
+        Item warpedStem = Item.getByNameOrId("netherite:stripped_warped_stem");
+        if (warpedStem != null) {
+            GameRegistry.addShapedRecipe(id("warped_hanging_sign_synergy"), null,
+                    new ItemStack(ModBlocks.WARPED_HANGING_SIGN, 6),
+                    "C C", "LLL", "LLL", 'C', chainOrIron, 'L', warpedStem);
         }
     }
 

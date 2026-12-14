@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "onetwenty:dark_oak_hanging_sign"
+    },
+    "facing=east": {
+      "model": "onetwenty:dark_oak_hanging_sign",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "onetwenty:dark_oak_hanging_sign",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "onetwenty:dark_oak_hanging_sign",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/door_top_rh",
+  "textures": {
+    "bottom": "onetwenty:block/bamboo_door_bottom",
+    "top": "onetwenty:block/bamboo_door_top"
+  }
+}

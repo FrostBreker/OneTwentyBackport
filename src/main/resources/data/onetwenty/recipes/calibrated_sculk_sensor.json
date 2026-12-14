@@ -9,7 +9,7 @@
       "item": "minecraft:amethyst_shard"
     },
     "X": {
-      "item": "minecraft:sculk_sensor"
+      "tag": "backport:sculk_sensor"
     }
   },
   "result": {

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.frostbreker.onetwenty.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "onetwenty.refmap.json",
+  "mixins": [
+    "OverworldBiomeBuilderMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

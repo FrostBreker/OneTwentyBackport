@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEventListener;
 import net.minecraft.world.level.gameevent.vibrations.VibrationListener;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class CalibratedSculkSensorBlock extends SculkSensorBlock {
@@ -82,17 +83,17 @@ public class CalibratedSculkSensorBlock extends SculkSensorBlock {
                 }
 
                 @Override
-                public boolean handleGameEvent(ServerLevel serverLevel, GameEvent.Message message) {
+                public boolean handleGameEvent(ServerLevel serverLevel, GameEvent gameEvent, GameEvent.Context context, Vec3 posVec) {
                     BlockPos pos = sensor.getBlockPos();
                     BlockState state = serverLevel.getBlockState(pos);
                     if (state.getBlock() instanceof CalibratedSculkSensorBlock calibrated) {
                         int filterFrequency = calibrated.getInputSignal(serverLevel, pos, state);
-                        int eventFrequency = SculkSensorBlock.VIBRATION_FREQUENCY_FOR_EVENT.getInt(message.gameEvent());
+                        int eventFrequency = VibrationListener.getGameEventFrequency(gameEvent);
                         if (filterFrequency != 0 && filterFrequency != eventFrequency) {
                             return false;
                         }
                     }
-                    return baseListener.handleGameEvent(serverLevel, message);
+                    return baseListener.handleGameEvent(serverLevel, gameEvent, context, posVec);
                 }
             };
         }

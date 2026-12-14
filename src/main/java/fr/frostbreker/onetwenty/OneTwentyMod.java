@@ -24,17 +24,14 @@ import fr.frostbreker.onetwenty.screen.ModMenuTypes;
 import fr.frostbreker.onetwenty.screen.ModSmithingScreen;
 import fr.frostbreker.onetwenty.utils.Reference;
 import com.mojang.logging.LogUtils;
-import fr.frostbreker.onetwenty.world.ModConfiguredFeatures;
-import fr.frostbreker.onetwenty.world.ModPlacedFeatures;
-import fr.frostbreker.onetwenty.world.biome.ModBiomes;
 import fr.frostbreker.onetwenty.world.tree.ModFoliagePlacerTypes;
 import fr.frostbreker.onetwenty.world.tree.ModTrunkPlacerTypes;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.ArmorStandArmorModel;
 import net.minecraft.client.model.BoatModel;
+import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -42,13 +39,14 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.CreativeModeTabEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -80,14 +78,108 @@ public class OneTwentyMod {
 
         ModTrunkPlacerTypes.register(modEventBus);
         ModFoliagePlacerTypes.register(modEventBus);
-        ModConfiguredFeatures.register(modEventBus);
-        ModPlacedFeatures.register(modEventBus);
-        ModBiomes.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerAttributes);
+        modEventBus.addListener(this::addCreative);
         MinecraftForge.EVENT_BUS.register(this);
 
+    }
+
+    private void addCreative(CreativeModeTabEvent.BuildContents event) {
+        if (event.getTab() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.BAMBOO_BLOCK);
+            event.accept(ModBlocks.STRIPPED_BAMBOO_BLOCK);
+            event.accept(ModBlocks.BAMBOO_PLANKS);
+            event.accept(ModBlocks.BAMBOO_MOSAIC);
+            event.accept(ModBlocks.BAMBOO_STAIRS);
+            event.accept(ModBlocks.BAMBOO_MOSAIC_STAIRS);
+            event.accept(ModBlocks.BAMBOO_SLAB);
+            event.accept(ModBlocks.BAMBOO_MOSAIC_SLAB);
+            event.accept(ModBlocks.BAMBOO_FENCE);
+            event.accept(ModBlocks.BAMBOO_FENCE_GATE);
+            event.accept(ModBlocks.BAMBOO_DOOR);
+            event.accept(ModBlocks.BAMBOO_TRAPDOOR);
+            event.accept(ModBlocks.BAMBOO_PRESSURE_PLATE);
+            event.accept(ModBlocks.BAMBOO_BUTTON);
+            event.accept(ModBlocks.CHERRY_LOG);
+            event.accept(ModBlocks.CHERRY_WOOD);
+            event.accept(ModBlocks.STRIPPED_CHERRY_LOG);
+            event.accept(ModBlocks.STRIPPED_CHERRY_WOOD);
+            event.accept(ModBlocks.CHERRY_PLANKS);
+            event.accept(ModBlocks.CHERRY_STAIRS);
+            event.accept(ModBlocks.CHERRY_SLAB);
+            event.accept(ModBlocks.CHERRY_FENCE);
+            event.accept(ModBlocks.CHERRY_FENCE_GATE);
+            event.accept(ModBlocks.CHERRY_DOOR);
+            event.accept(ModBlocks.CHERRY_TRAPDOOR);
+            event.accept(ModBlocks.CHERRY_PRESSURE_PLATE);
+            event.accept(ModBlocks.CHERRY_BUTTON);
+        } else if (event.getTab() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ModBlocks.CHERRY_LEAVES);
+            event.accept(ModBlocks.CHERRY_SAPLING);
+            event.accept(ModBlocks.PINK_PETALS);
+            event.accept(ModBlocks.SUSPICIOUS_SAND);
+            event.accept(ModBlocks.SUSPICIOUS_GRAVEL);
+            event.accept(ModBlocks.SNIFFER_EGG);
+            event.accept(ModBlocks.TORCHFLOWER);
+            event.accept(ModBlocks.PITCHER_PLANT);
+            event.accept(ModItems.TORCHFLOWER_SEEDS);
+            event.accept(ModItems.PITCHER_POD);
+        } else if (event.getTab() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(ModBlocks.CHISELED_BOOKSHELF);
+            event.accept(ModBlocks.DECORATED_POT);
+            event.accept(ModItems.PIGLIN_HEAD);
+            event.accept(ModItems.CHERRY_SIGN);
+            event.accept(ModItems.BAMBOO_SIGN);
+            event.accept(ModItems.OAK_HANGING_SIGN);
+            event.accept(ModItems.SPRUCE_HANGING_SIGN);
+            event.accept(ModItems.BIRCH_HANGING_SIGN);
+            event.accept(ModItems.JUNGLE_HANGING_SIGN);
+            event.accept(ModItems.ACACIA_HANGING_SIGN);
+            event.accept(ModItems.DARK_OAK_HANGING_SIGN);
+            event.accept(ModItems.MANGROVE_HANGING_SIGN);
+            event.accept(ModItems.CRIMSON_HANGING_SIGN);
+            event.accept(ModItems.WARPED_HANGING_SIGN);
+            event.accept(ModItems.BAMBOO_HANGING_SIGN);
+            event.accept(ModItems.CHERRY_HANGING_SIGN);
+        } else if (event.getTab() == CreativeModeTabs.REDSTONE_BLOCKS) {
+            event.accept(ModBlocks.CHISELED_BOOKSHELF);
+            event.accept(ModBlocks.CALIBRATED_SCULK_SENSOR);
+            event.accept(ModBlocks.BAMBOO_PRESSURE_PLATE);
+            event.accept(ModBlocks.BAMBOO_BUTTON);
+            event.accept(ModBlocks.CHERRY_PRESSURE_PLATE);
+            event.accept(ModBlocks.CHERRY_BUTTON);
+        } else if (event.getTab() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.BRUSH);
+            event.accept(ModItems.CHERRY_BOAT);
+            event.accept(ModItems.CHERRY_CHEST_BOAT);
+            event.accept(ModItems.BAMBOO_RAFT);
+            event.accept(ModItems.BAMBOO_CHEST_RAFT);
+            event.accept(ModItems.MUSIC_DISC_RELIC);
+        } else if (event.getTab() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+            event.accept(ModItems.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.COAST_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.EYE_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.RIB_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.VEX_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.WARD_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.WILD_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.HOST_ARMOR_TRIM_SMITHING_TEMPLATE);
+            event.accept(ModItems.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE);
+            ModItems.getAllPotterySherds().forEach(event::accept);
+        } else if (event.getTab() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(ModItems.CAMEL_SPAWN_EGG);
+            event.accept(ModItems.SNIFFER_SPAWN_EGG);
+        }
     }
 
     private void registerAttributes(EntityAttributeCreationEvent event) {
@@ -99,8 +191,6 @@ public class OneTwentyMod {
         event.enqueueWork(() -> {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);
-            Sheets.addWoodType(ModWoodTypes.CHERRY);
-            Sheets.addWoodType(ModWoodTypes.BAMBOO);
         });
     }
 
@@ -112,21 +202,19 @@ public class OneTwentyMod {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> MenuScreens.register(ModMenuTypes.SMITHING_MENU.get(), ModSmithingScreen::new));
-            WoodType.register(ModWoodTypes.CHERRY);
-            WoodType.register(ModWoodTypes.BAMBOO);
             BlockEntityRenderers.register(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignRenderer::new);
             BlockEntityRenderers.register(ModBlockEntities.HANGING_SIGN_BLOCK_ENTITIES.get(), ModHangingSignRenderer::new);
         }
 
         @SubscribeEvent
         public static void registerParticles(RegisterParticleProvidersEvent event) {
-            event.register(ModParticles.CHERRY_LEAVES.get(), CherryParticle.Provider::new);
+            event.registerSpriteSet(ModParticles.CHERRY_LEAVES.get(), CherryParticle.Provider::new);
         }
 
         @SubscribeEvent
         public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-            event.registerLayerDefinition(ModBoatRenderer.CHERRY_BOAT_LAYER, () -> BoatModel.createBodyModel(false));
-            event.registerLayerDefinition(ModBoatRenderer.CHERRY_CHEST_BOAT_LAYER, () -> BoatModel.createBodyModel(true));
+            event.registerLayerDefinition(ModBoatRenderer.CHERRY_BOAT_LAYER, BoatModel::createBodyModel);
+            event.registerLayerDefinition(ModBoatRenderer.CHERRY_CHEST_BOAT_LAYER, ChestBoatModel::createBodyModel);
             event.registerLayerDefinition(ModBoatRenderer.BAMBOO_RAFT_LAYER, () -> ModRaftModel.createBodyModel(false));
             event.registerLayerDefinition(ModBoatRenderer.BAMBOO_CHEST_RAFT_LAYER, () -> ModRaftModel.createBodyModel(true));
             event.registerLayerDefinition(ModHangingSignRenderer.HANGING_SIGN_LAYER, ModHangingSignRenderer::createHangingSignLayer);

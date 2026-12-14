@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 
 public class ModHangingSignItem extends StandingAndWallBlockItem {
     public ModHangingSignItem(Block ceilingBlock, Block wallBlock, Properties properties) {
-        super(ceilingBlock, wallBlock, properties);
+        super(ceilingBlock, wallBlock, properties, Direction.DOWN);
     }
 
     @Override

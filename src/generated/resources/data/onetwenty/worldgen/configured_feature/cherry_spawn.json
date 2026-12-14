@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "onetwenty:cherry_checked",
+    "features": [
+      {
+        "chance": 0.5,
+        "feature": "onetwenty:cherry_checked"
+      }
+    ]
+  }
+}

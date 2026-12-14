@@ -1,33 +1,44 @@
-# OneTwentyBackport (Minecraft 1.20 Trails & Tales Backport for 1.19.2)
+# 🌸 OneTwentyBackport (Trails & Tales)
 
-**OneTwentyBackport** brings the full **Minecraft 1.20 (Trails & Tales)** update to **Minecraft 1.19.2 (Forge 43.x / Recommended 43.5.0)** with zero external mod dependencies.
+[![CurseForge](https://img.shields.io/badge/CurseForge-OneTwentyBackport-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/onetwenty-1-20-backport)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Trails%20%26%20Tales-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/trailstales-backport)
+[![Requires](https://img.shields.io/badge/Requires-FrostBackportLib%201.0.0+-3B82F6?style=for-the-badge)](https://github.com/FrostBreker/FrostBackportLib)
 
-## Features
+**OneTwentyBackport** (`onetwenty`) brings the **Minecraft 1.20 _Trails & Tales_** update to older versions of Minecraft Forge (`1.19.4`, `1.19.2`, `1.18.2`, `1.16.5`, and `1.12.2`) as part of the **FrostBackport Ecosystem**.
 
-### Wood, Biomes & Worldgen
-- **Cherry Blossom Wood Set**: Cherry Log, Wood, Stripped variants, Planks, Stairs, Slab, Fence, Fence Gate, Door, Trapdoor, Button, Pressure Plate, Sign, Hanging Sign, Sapling, Potted Sapling, Leaves with drifting **Cherry Petal particles**, **Pink Petals** (stackable 1–4, bonemealable), authentic branching **Cherry Trees**, and **Cherry Grove** biome + Meadow cherry groves.
-- **Bamboo Wood Set**: Block of Bamboo, Stripped Bamboo Block, Bamboo Planks, Bamboo Mosaic (+ Stairs & Slab), Stairs, Slab, Fence, Fence Gate, Door, Trapdoor, Button, Pressure Plate, Sign, Hanging Sign.
-- **Hanging Signs**: All 11 Minecraft 1.20 wood types (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Crimson, Warped, Bamboo, Cherry) with ceiling & wall placement.
-- **1.20 Sign Editing & Waxing**: Right-click any placed sign with an empty hand to re-edit it, or right-click with Honeycomb to wax and lock it.
-- **Boats & Rafts**: Cherry Boat, Cherry Boat with Chest, Bamboo Raft, and Bamboo Raft with Chest.
+---
 
-### Smithing Table 2.0 & Armor Trims
-- **Revamped 3-Slot Smithing Table** with live 3D Armor Stand preview.
-- **All 16 Armor Trim Patterns** (`Coast`, `Dune`, `Eye`, `Host`, `Raiser`, `Rib`, `Sentry`, `Shaper`, `Silence`, `Snout`, `Spire`, `Tide`, `Vex`, `Ward`, `Wayfinder`, `Wild`) + **Netherite Upgrade Smithing Template**.
-- **All 10 Trim Materials** (Quartz, Iron, Netherite, Redstone, Copper, Gold, Emerald, Diamond, Lapis, Amethyst), rendered on Players, Armor Stands, and humanoid mobs, with colored tooltips, duplication recipes, and structure chest loot injection.
+## 📦 Branches & Supported Versions
 
-### Archaeology & Blocks
-- **Brush**, **Suspicious Sand**, and **Suspicious Gravel** (4 dusted stages, natural Desert/Ocean/Taiga/Jungle worldgen, archaeological loot).
-- **All 20 Pottery Sherds** & **Decorated Pots** (diamond crafting with bricks/sherds, shatters with tools, drops intact by hand or Silk Touch).
-- **Chiseled Bookshelf** (6-slot book storage with redstone comparator output).
-- **Calibrated Sculk Sensor** (16-block range, back-face redstone frequency filtering `1–15`).
-- **Piglin Head** (wearable, standing + wall variants) & **Mob Head Note Block Sounds** for all mob heads.
-- **Music Disc *Relic*** (with official audio, found in Suspicious Gravel).
+| Branch / Minecraft | Latest Version | Loader | Java | Required Library | Status |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| [`1.19.4`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.4) | `1.0.2` | Forge 45.x (rec. `45.4.0`) | 17 | *None (standalone)* | ✅ Supported |
+| [`1.19.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.2) | `2.0.0` | Forge 43.x (rec. `43.5.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.18.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.18.2) | `2.0.0` | Forge 40.x (rec. `40.2.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.16.5`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.16.5) | `2.0.0` | Forge 36.x (rec. `36.2.39`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.12.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.12.2) | `2.0.0` | Forge 14.23.5 (rec. `2860`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
 
-### Mobs & Ancient Plants
-- **Camel**: 2-player riding, Saddle, Cactus breeding & healing, 1.5-block fence step height, dash jump, natural Desert spawning.
-- **Sniffer** & **Sniffer Egg**: 6-legged mob that sniffs and digs up **Torchflower Seeds** and **Pitcher Pods**, breeds with Torchflower Seeds to lay Sniffer Eggs (hatches 2x faster on Moss Blocks).
-- **Torchflower** & **Pitcher Plant** crops, flowers, potted Torchflower, and dye recipes.
+---
 
-### Advancements & Localization
-- Full Trails & Tales Advancements and official English (`en_us`) & French (`fr_fr`) translations.
+## ✨ Highlights
+
+- **Cherry Grove & Wood Sets**: Cherry Grove biome, branching Cherry Trees, Pink Petals, full Cherry & Bamboo wood sets (planks, mosaic, stairs, slabs, doors, trapdoors, signs, hanging signs, boats/rafts).
+- **Archaeology & Blocks**: Brush, Suspicious Sand & Suspicious Gravel, all 20 Pottery Sherds, 3D Decorated Pot, Chiseled Bookshelf, Calibrated Sculk Sensor, Piglin Head, Torchflower, Pitcher Plant, and Music Disc *Relic*.
+- **Mobs**: **Camel** and **Sniffer** (with 3D Sniffer Egg hatching & ancient seeds).
+- **Smithing Table & 3D Armor Trims**: All 16 1.20 Armor Trim patterns with 3D armor rendering on players, armor stands, and mobs — plus automatic cross-mod support for **Bolt & Flow** trims from **[OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport)** via **[FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib)**!
+
+---
+
+## 🛠️ Building from Source
+
+For `v2.0.0+` branches (`1.19.2`, `1.18.2`, `1.16.5`, `1.12.2`), first build & install **FrostBackportLib** locally (`./gradlew publishToMavenLocal`), then:
+
+```bash
+./gradlew build
+```
+
+---
+
+## 📄 License
+
+All Rights Reserved — © 2026 **FrostBreker**. See [LICENSE](LICENSE) for details.

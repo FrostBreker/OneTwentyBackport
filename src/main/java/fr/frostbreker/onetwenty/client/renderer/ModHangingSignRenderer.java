@@ -2,7 +2,7 @@ package fr.frostbreker.onetwenty.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
 import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModCeilingHangingSignBlock;
@@ -60,7 +60,7 @@ public class ModHangingSignRenderer implements BlockEntityRenderer<ModHangingSig
         } else {
             yRot = -((float) (state.getValue(ModCeilingHangingSignBlock.ROTATION) * 360) / 16.0F);
         }
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(yRot));
+        poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
         poseStack.translate(0.0D, -0.3125D, 0.0D);
 
         poseStack.pushPose();
@@ -83,7 +83,7 @@ public class ModHangingSignRenderer implements BlockEntityRenderer<ModHangingSig
                                 MultiBufferSource bufferSource, int packedLight, boolean front) {
         poseStack.pushPose();
         if (!front) {
-            poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0F));
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
         }
         poseStack.translate(0.0D, -0.3125D, 0.075D);
         float scale = 0.010416667F;
@@ -100,7 +100,7 @@ public class ModHangingSignRenderer implements BlockEntityRenderer<ModHangingSig
             FormattedCharSequence line = lines[i];
             float x = (float) (-this.font.width(line) / 2);
             float y = (float) (i * 10 - 20);
-            this.font.drawInBatch(line, x, y, textColor, false, poseStack.last().pose(), bufferSource, false, 0, light);
+            this.font.drawInBatch(line, x, y, textColor, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.POLYGON_OFFSET, 0, light);
         }
         poseStack.popPose();
     }

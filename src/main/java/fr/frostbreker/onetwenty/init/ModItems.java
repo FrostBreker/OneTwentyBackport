@@ -7,6 +7,7 @@ import fr.frostbreker.onetwenty.objects.items.ModBoatItem;
 import fr.frostbreker.onetwenty.objects.items.ModHangingSignItem;
 import fr.frostbreker.onetwenty.objects.items.SmithingTemplateItem;
 import fr.frostbreker.onetwenty.utils.Reference;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -60,29 +61,29 @@ public class ModItems {
 
    //Signs
    public static final RegistryObject<Item> CHERRY_SIGN = ITEMS.register("cherry_sign",
-           () -> new SignItem(new Item.Properties().stacksTo(16).tab(CreativeModeTab.TAB_DECORATIONS),
+           () -> new SignItem(new Item.Properties().stacksTo(16),
                    ModBlocks.CHERRY_SIGN.get(), ModBlocks.CHERRY_WALL_SIGN.get()));
 
    public static final RegistryObject<Item> BAMBOO_SIGN = ITEMS.register("bamboo_sign",
-           () -> new SignItem(new Item.Properties().stacksTo(16).tab(CreativeModeTab.TAB_DECORATIONS),
+           () -> new SignItem(new Item.Properties().stacksTo(16),
                    ModBlocks.BAMBOO_SIGN.get(), ModBlocks.BAMBOO_WALL_SIGN.get()));
 
    //Boats and Rafts
    public static final RegistryObject<Item> CHERRY_BOAT = ITEMS.register("cherry_boat",
            () -> new ModBoatItem(false, ModBoatEntity.Type.CHERRY,
-                   new Item.Properties().stacksTo(1).tab(CreativeModeTab.TAB_TRANSPORTATION)));
+                   new Item.Properties().stacksTo(1)));
 
    public static final RegistryObject<Item> CHERRY_CHEST_BOAT = ITEMS.register("cherry_chest_boat",
            () -> new ModBoatItem(true, ModBoatEntity.Type.CHERRY,
-                   new Item.Properties().stacksTo(1).tab(CreativeModeTab.TAB_TRANSPORTATION)));
+                   new Item.Properties().stacksTo(1)));
 
    public static final RegistryObject<Item> BAMBOO_RAFT = ITEMS.register("bamboo_raft",
            () -> new ModBoatItem(false, ModBoatEntity.Type.BAMBOO,
-                   new Item.Properties().stacksTo(1).tab(CreativeModeTab.TAB_TRANSPORTATION)));
+                   new Item.Properties().stacksTo(1)));
 
    public static final RegistryObject<Item> BAMBOO_CHEST_RAFT = ITEMS.register("bamboo_chest_raft",
            () -> new ModBoatItem(true, ModBoatEntity.Type.BAMBOO,
-                   new Item.Properties().stacksTo(1).tab(CreativeModeTab.TAB_TRANSPORTATION)));
+                   new Item.Properties().stacksTo(1)));
 
    //Hanging Signs
    public static final RegistryObject<Item> OAK_HANGING_SIGN = registerHangingSignItem("oak_hanging_sign", ModBlocks.OAK_HANGING_SIGN, ModBlocks.OAK_WALL_HANGING_SIGN);
@@ -99,15 +100,15 @@ public class ModItems {
 
    //Archaeology, Piglin Head & Music Disc
    public static final RegistryObject<Item> BRUSH = ITEMS.register("brush",
-           () -> new BrushItem(new Item.Properties().durability(64).tab(CreativeModeTab.TAB_TOOLS)));
+           () -> new BrushItem(new Item.Properties().durability(64)));
 
    public static final RegistryObject<Item> PIGLIN_HEAD = ITEMS.register("piglin_head",
            () -> new StandingAndWallBlockItem(ModBlocks.PIGLIN_HEAD.get(), ModBlocks.PIGLIN_WALL_HEAD.get(),
-                   new Item.Properties().rarity(Rarity.UNCOMMON).tab(CreativeModeTab.TAB_DECORATIONS)));
+                   new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN));
 
    public static final RegistryObject<Item> MUSIC_DISC_RELIC = ITEMS.register("music_disc_relic",
            () -> new RecordItem(14, ModSounds.MUSIC_DISC_RELIC,
-                   new Item.Properties().stacksTo(1).rarity(Rarity.RARE).tab(CreativeModeTab.TAB_MISC), 4360));
+                   new Item.Properties().stacksTo(1).rarity(Rarity.RARE), 4360));
 
    //All 20 Pottery Sherds
    private static final List<RegistryObject<Item>> POTTERY_SHERDS = new ArrayList<>();
@@ -135,22 +136,22 @@ public class ModItems {
    //Ancient Seeds & Spawn Eggs
    public static final RegistryObject<Item> TORCHFLOWER_SEEDS = ITEMS.register("torchflower_seeds",
            () -> new ItemNameBlockItem(ModBlocks.TORCHFLOWER_CROP.get(),
-                   new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+                   new Item.Properties()));
 
    public static final RegistryObject<Item> PITCHER_POD = ITEMS.register("pitcher_pod",
            () -> new ItemNameBlockItem(ModBlocks.PITCHER_CROP.get(),
-                   new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+                   new Item.Properties()));
 
    public static final RegistryObject<Item> CAMEL_SPAWN_EGG = ITEMS.register("camel_spawn_egg",
            () -> new ForgeSpawnEggItem(ModEntityTypes.CAMEL, 0xFCC369, 0xCB9337,
-                   new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+                   new Item.Properties()));
 
    public static final RegistryObject<Item> SNIFFER_SPAWN_EGG = ITEMS.register("sniffer_spawn_egg",
            () -> new ForgeSpawnEggItem(ModEntityTypes.SNIFFER, 0x871E09, 0x25AB70,
-                   new Item.Properties().tab(CreativeModeTab.TAB_MISC)));
+                   new Item.Properties()));
 
    private static RegistryObject<Item> registerSherd(String name) {
-      RegistryObject<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties().tab(CreativeModeTab.TAB_MATERIALS)));
+      RegistryObject<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties()));
       POTTERY_SHERDS.add(item);
       return item;
    }
@@ -175,7 +176,7 @@ public class ModItems {
    private static RegistryObject<Item> registerHangingSignItem(String name, RegistryObject<net.minecraft.world.level.block.Block> ceiling, RegistryObject<net.minecraft.world.level.block.Block> wall) {
       return ITEMS.register(name, () -> new ModHangingSignItem(
               ceiling.get(), wall.get(),
-              new Item.Properties().stacksTo(16).tab(CreativeModeTab.TAB_DECORATIONS)));
+              new Item.Properties().stacksTo(16)));
    }
 
 

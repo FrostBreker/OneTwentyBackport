@@ -2,58 +2,72 @@ package fr.frostbreker.onetwenty.world;
 
 import fr.frostbreker.onetwenty.init.ModBlocks;
 import fr.frostbreker.onetwenty.utils.Reference;
-import net.minecraft.core.Registry;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 
 public class ModPlacedFeatures {
-    public static final DeferredRegister<PlacedFeature> PLACED_FEATURES =
-            DeferredRegister.create(Registry.PLACED_FEATURE_REGISTRY, Reference.MODID);
+    public static final ResourceKey<PlacedFeature> CHERRY_TREE_CHECKED_KEY = createKey("cherry_checked");
+    public static final ResourceKey<PlacedFeature> CHERRY_TREE_PLACED_KEY = createKey("cherry_placed");
+    public static final ResourceKey<PlacedFeature> PINK_PETALS_PLACED_KEY = createKey("pink_petals_placed");
+    public static final ResourceKey<PlacedFeature> SUSPICIOUS_SAND_PLACED_KEY = createKey("suspicious_sand_placed");
+    public static final ResourceKey<PlacedFeature> SUSPICIOUS_GRAVEL_PLACED_KEY = createKey("suspicious_gravel_placed");
 
-    public static final RegistryObject<PlacedFeature> CHERRY_TREE_CHECKED = PLACED_FEATURES.register("cherry_checked",
-            () -> new PlacedFeature(ModConfiguredFeatures.CHERRY_TREE.getHolder().get(),
-                    List.of(PlacementUtils.filteredByBlockSurvival(ModBlocks.CHERRY_SAPLING.get()))));
+    public static void bootstrap(BootstapContext<PlacedFeature> context) {
+        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
-    public static final RegistryObject<PlacedFeature> CHERRY_TREE_PLACED = PLACED_FEATURES.register("cherry_placed",
-            () -> new PlacedFeature(ModConfiguredFeatures.CHERRY_TREE_SPAWN.getHolder().get(),
-                    VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.1f, 2))));
+        register(context, CHERRY_TREE_CHECKED_KEY,
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.CHERRY_TREE_KEY),
+                List.of(PlacementUtils.filteredByBlockSurvival(ModBlocks.CHERRY_SAPLING.get())));
 
-    public static final RegistryObject<PlacedFeature> PINK_PETALS_PLACED = PLACED_FEATURES.register("pink_petals_placed",
-            () -> new PlacedFeature(ModConfiguredFeatures.PINK_PETALS_PATCH.getHolder().get(),
-                    List.of(
-                            NoiseThresholdCountPlacement.of(-0.8D, 5, 10),
-                            InSquarePlacement.spread(),
-                            PlacementUtils.HEIGHTMAP,
-                            BiomeFilter.biome()
-                    )));
+        register(context, CHERRY_TREE_PLACED_KEY,
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.CHERRY_TREE_SPAWN_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.1f, 2)));
 
-    public static final RegistryObject<PlacedFeature> SUSPICIOUS_SAND_PLACED = PLACED_FEATURES.register("suspicious_sand_placed",
-            () -> new PlacedFeature(ModConfiguredFeatures.SUSPICIOUS_SAND_ORE.getHolder().get(),
-                    List.of(
-                            CountPlacement.of(3),
-                            InSquarePlacement.spread(),
-                            HeightRangePlacement.uniform(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(40),
-                                    net.minecraft.world.level.levelgen.VerticalAnchor.absolute(90)),
-                            BiomeFilter.biome()
-                    )));
+        register(context, PINK_PETALS_PLACED_KEY,
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.PINK_PETALS_PATCH_KEY),
+                List.of(
+                        NoiseThresholdCountPlacement.of(-0.8D, 5, 10),
+                        InSquarePlacement.spread(),
+                        PlacementUtils.HEIGHTMAP,
+                        BiomeFilter.biome()
+                ));
 
-    public static final RegistryObject<PlacedFeature> SUSPICIOUS_GRAVEL_PLACED = PLACED_FEATURES.register("suspicious_gravel_placed",
-            () -> new PlacedFeature(ModConfiguredFeatures.SUSPICIOUS_GRAVEL_ORE.getHolder().get(),
-                    List.of(
-                            CountPlacement.of(3),
-                            InSquarePlacement.spread(),
-                            HeightRangePlacement.uniform(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(30),
-                                    net.minecraft.world.level.levelgen.VerticalAnchor.absolute(90)),
-                            BiomeFilter.biome()
-                    )));
+        register(context, SUSPICIOUS_SAND_PLACED_KEY,
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.SUSPICIOUS_SAND_ORE_KEY),
+                List.of(
+                        CountPlacement.of(3),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(40), VerticalAnchor.absolute(90)),
+                        BiomeFilter.biome()
+                ));
 
-    public static void register(IEventBus eventBus) {
-        PLACED_FEATURES.register(eventBus);
+        register(context, SUSPICIOUS_GRAVEL_PLACED_KEY,
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.SUSPICIOUS_GRAVEL_ORE_KEY),
+                List.of(
+                        CountPlacement.of(3),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(30), VerticalAnchor.absolute(90)),
+                        BiomeFilter.biome()
+                ));
+    }
+
+    private static ResourceKey<PlacedFeature> createKey(String name) {
+        return ResourceKey.create(Registries.PLACED_FEATURE, new ResourceLocation(Reference.MODID, name));
+    }
+
+    private static void register(BootstapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key,
+                                 Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {
+        context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     }
 }

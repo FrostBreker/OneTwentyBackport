@@ -45,7 +45,7 @@ public class ArmorTrimLayer<T extends LivingEntity, M extends HumanoidModel<T>, 
     private void renderArmorTrimPiece(PoseStack poseStack, MultiBufferSource bufferSource, T entity,
                                       EquipmentSlot slot, int packedLight, A model) {
         ItemStack stack = entity.getItemBySlot(slot);
-        if (!(stack.getItem() instanceof ArmorItem armorItem) || armorItem.getSlot() != slot) {
+        if (!(stack.getItem() instanceof ArmorItem armorItem) || armorItem.getEquipmentSlot() != slot) {
             return;
         }
         Optional<ArmorTrim> optionalTrim = ArmorTrim.getTrim(stack);

@@ -50,7 +50,7 @@ public class CherryFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected void createFoliage(LevelSimulatedReader level,
-                                 BiConsumer<BlockPos, BlockState> blockSetter,
+                                 FoliageSetter blockSetter,
                                  RandomSource random,
                                  TreeConfiguration config,
                                  int maxFreeTreeHeight,
@@ -70,38 +70,6 @@ public class CherryFoliagePlacer extends FoliagePlacer {
 
         this.placeLeavesRowWithHangingLeavesBelow(level, blockSetter, random, config, topPos, radius, -1, doubleTrunk, this.hangingLeavesChance, this.hangingLeavesExtensionChance);
         this.placeLeavesRowWithHangingLeavesBelow(level, blockSetter, random, config, topPos, radius - 1, -2, doubleTrunk, this.hangingLeavesChance, this.hangingLeavesExtensionChance);
-    }
-
-    private void placeLeavesRowWithHangingLeavesBelow(LevelSimulatedReader level,
-                                                      BiConsumer<BlockPos, BlockState> blockSetter,
-                                                      RandomSource random,
-                                                      TreeConfiguration config,
-                                                      BlockPos pos,
-                                                      int range,
-                                                      int localY,
-                                                      boolean large,
-                                                      float hangingChance,
-                                                      float extensionChance) {
-        this.placeLeavesRow(level, blockSetter, random, config, pos, range, localY, large);
-        int extra = large ? 1 : 0;
-        BlockPos layerPos = pos.below();
-        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
-
-        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-            net.minecraft.core.Direction cw = dir.getClockWise();
-            int maxAlong = cw.getAxisDirection() == net.minecraft.core.Direction.AxisDirection.POSITIVE ? range + extra : range;
-            mutablePos.setWithOffset(pos, 0, localY - 1, 0).move(cw, maxAlong).move(dir, -range);
-            for (int step = -range; step < range + extra; step++) {
-                boolean hasLeafAbove = level.isStateAtPosition(mutablePos.above(), state -> state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock);
-                if (hasLeafAbove && random.nextFloat() < hangingChance) {
-                    tryPlaceLeaf(level, blockSetter, random, config, mutablePos);
-                    if (random.nextFloat() < extensionChance) {
-                        tryPlaceLeaf(level, blockSetter, random, config, mutablePos.below());
-                    }
-                }
-                mutablePos.move(dir);
-            }
-        }
     }
 
     @Override

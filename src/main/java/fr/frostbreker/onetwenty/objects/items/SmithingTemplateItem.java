@@ -3,7 +3,6 @@ package fr.frostbreker.onetwenty.objects.items;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -21,7 +20,7 @@ public class SmithingTemplateItem extends Item {
     private final Component ingredients;
 
     public SmithingTemplateItem(Component upgradeDescription, Component appliesTo, Component ingredients) {
-        super(new Item.Properties().tab(CreativeModeTab.TAB_MATERIALS));
+        super(new Item.Properties());
         this.upgradeDescription = upgradeDescription;
         this.appliesTo = appliesTo;
         this.ingredients = ingredients;

@@ -1,7 +1,7 @@
 package fr.frostbreker.onetwenty.datagen;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -9,8 +9,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModBlockStateProvider extends BlockStateProvider {
 
-    public ModBlockStateProvider(DataGenerator gen, ExistingFileHelper exFileHelper) {
-        super(gen, OneTwentyMod.MOD_ID, exFileHelper);
+    public ModBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
+        super(output, OneTwentyMod.MOD_ID, exFileHelper);
     }
 
     @Override

@@ -3,13 +3,14 @@ package fr.frostbreker.onetwenty.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.datafixers.util.Pair;
-import com.mojang.math.Quaternion;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
+import org.joml.Quaternionf;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.client.model.ModRaftModel;
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
 import fr.frostbreker.onetwenty.entity.custom.ModChestBoatEntity;
 import net.minecraft.client.model.BoatModel;
+import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.ListModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -32,14 +33,16 @@ public class ModBoatRenderer extends BoatRenderer {
             new ModelLayerLocation(new ResourceLocation(OneTwentyMod.MOD_ID, "chest_boat/bamboo"), "main");
 
     private final ResourceLocation cherryTexture;
-    private final BoatModel cherryModel;
+    private final ListModel<Boat> cherryModel;
     private final ResourceLocation bambooTexture;
     private final ModRaftModel bambooModel;
 
     public ModBoatRenderer(EntityRendererProvider.Context context, boolean hasChest) {
         super(context, hasChest);
         this.cherryTexture = new ResourceLocation(OneTwentyMod.MOD_ID, getTextureLocation(ModBoatEntity.Type.CHERRY, hasChest));
-        this.cherryModel = new BoatModel(context.bakeLayer(hasChest ? CHERRY_CHEST_BOAT_LAYER : CHERRY_BOAT_LAYER), hasChest);
+        this.cherryModel = hasChest
+                ? new ChestBoatModel(context.bakeLayer(CHERRY_CHEST_BOAT_LAYER))
+                : new BoatModel(context.bakeLayer(CHERRY_BOAT_LAYER));
         this.bambooTexture = new ResourceLocation(OneTwentyMod.MOD_ID, getTextureLocation(ModBoatEntity.Type.BAMBOO, hasChest));
         this.bambooModel = new ModRaftModel(context.bakeLayer(hasChest ? BAMBOO_CHEST_RAFT_LAYER : BAMBOO_RAFT_LAYER), hasChest);
     }
@@ -60,7 +63,10 @@ public class ModBoatRenderer extends BoatRenderer {
     }
 
     @Override
-    public Pair<ResourceLocation, BoatModel> getModelWithLocation(Boat boat) {
+    public Pair<ResourceLocation, ListModel<Boat>> getModelWithLocation(Boat boat) {
+        if (getVariant(boat) == ModBoatEntity.Type.BAMBOO) {
+            return Pair.of(this.bambooTexture, this.bambooModel);
+        }
         return Pair.of(this.cherryTexture, this.cherryModel);
     }
 
@@ -75,22 +81,22 @@ public class ModBoatRenderer extends BoatRenderer {
         // Render authentic Bamboo Raft (using ModRaftModel, no waterPatch cutout)
         poseStack.pushPose();
         poseStack.translate(0.0D, 0.375D, 0.0D);
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0F - entityYaw));
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - entityYaw));
         float hurtTime = (float) boat.getHurtTime() - partialTicks;
         float damage = boat.getDamage() - partialTicks;
         if (damage < 0.0F) {
             damage = 0.0F;
         }
         if (hurtTime > 0.0F) {
-            poseStack.mulPose(Vector3f.XP.rotationDegrees(Mth.sin(hurtTime) * hurtTime * damage / 10.0F * (float) boat.getHurtDir()));
+            poseStack.mulPose(Axis.XP.rotationDegrees(Mth.sin(hurtTime) * hurtTime * damage / 10.0F * (float) boat.getHurtDir()));
         }
         float bubbleAngle = boat.getBubbleAngle(partialTicks);
         if (!Mth.equal(bubbleAngle, 0.0F)) {
-            poseStack.mulPose(new Quaternion(new Vector3f(1.0F, 0.0F, 1.0F), boat.getBubbleAngle(partialTicks), true));
+            poseStack.mulPose(new Quaternionf().setAngleAxis(boat.getBubbleAngle(partialTicks) * ((float) Math.PI / 180.0F), 1.0F, 0.0F, 1.0F));
         }
 
         poseStack.scale(-1.0F, -1.0F, 1.0F);
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(90.0F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
         ListModel<Boat> model = this.bambooModel;
         model.setupAnim(boat, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F);
         VertexConsumer consumer = bufferSource.getBuffer(model.renderType(this.bambooTexture));

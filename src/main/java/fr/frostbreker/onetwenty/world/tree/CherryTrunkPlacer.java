@@ -24,7 +24,7 @@ import java.util.function.Function;
 public class CherryTrunkPlacer extends TrunkPlacer {
     private static final Codec<UniformInt> BRANCH_START_CODEC = UniformInt.CODEC.flatXmap(
             uniformInt -> uniformInt.getMaxValue() - uniformInt.getMinValue() < 1
-                    ? DataResult.error("Need at least 2 blocks variation for the branch starts to fit both branches")
+                    ? DataResult.error(() -> "Need at least 2 blocks variation for the branch starts to fit both branches")
                     : DataResult.success(uniformInt),
             DataResult::success
     );

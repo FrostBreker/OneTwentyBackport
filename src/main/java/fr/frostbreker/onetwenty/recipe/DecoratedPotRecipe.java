@@ -3,12 +3,14 @@ package fr.frostbreker.onetwenty.recipe;
 import fr.frostbreker.onetwenty.init.ModBlocks;
 import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.objects.blocks.DecoratedPotBlockEntity;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -16,8 +18,8 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class DecoratedPotRecipe extends CustomRecipe {
-    public DecoratedPotRecipe(ResourceLocation id) {
-        super(id);
+    public DecoratedPotRecipe(ResourceLocation id, CraftingBookCategory category) {
+        super(id, category);
     }
 
     private static boolean isPotIngredient(ItemStack stack) {
@@ -43,7 +45,7 @@ public class DecoratedPotRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingContainer container) {
+    public ItemStack assemble(CraftingContainer container, RegistryAccess registryAccess) {
         List<Item> sherds = List.of(
                 container.getItem(1).getItem(),
                 container.getItem(3).getItem(),

@@ -63,7 +63,8 @@ public class ModSmithingScreen extends AbstractContainerScreen<ModSmithingMenu> 
 
         if (this.armorStandPreview != null) {
             updateArmorStandPreview(this.menu.getResultPreview());
-            InventoryScreen.renderEntityInInventory(
+            InventoryScreen.renderEntityInInventoryFollowsMouse(
+                    poseStack,
                     this.leftPos + 141, this.topPos + 75, 25,
                     -20.0F, 0.0F, this.armorStandPreview
             );
@@ -76,7 +77,7 @@ public class ModSmithingScreen extends AbstractContainerScreen<ModSmithingMenu> 
         }
         if (!stack.isEmpty()) {
             if (stack.getItem() instanceof ArmorItem armorItem) {
-                this.armorStandPreview.setItemSlot(armorItem.getSlot(), stack.copy());
+                this.armorStandPreview.setItemSlot(armorItem.getEquipmentSlot(), stack.copy());
             } else {
                 this.armorStandPreview.setItemSlot(EquipmentSlot.MAINHAND, stack.copy());
             }

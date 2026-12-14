@@ -14,7 +14,7 @@ public class ModSounds {
 
     public static final RegistryObject<SoundEvent> MUSIC_DISC_RELIC =
             SOUND_EVENTS.register("music_disc.relic",
-                    () -> new SoundEvent(new ResourceLocation(OneTwentyMod.MOD_ID, "music_disc.relic")));
+                    () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(OneTwentyMod.MOD_ID, "music_disc.relic")));
 
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);

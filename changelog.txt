@@ -1,8 +1,15 @@
-1.0.0-1.19.2:
-- Upgraded Forge to recommended 1.19.2-43.5.0 (compatible with Forge 43.x).
-- Added official Minecraft 1.20.1 textures, models, Relic disc audio, and en_us/fr_fr translations.
-- Milestone 1: Cherry Grove biome, authentic branching Cherry Trees, Cherry Petal particles, Pink Petals, Bamboo Rafts & Cherry Boats (with Chest variants), all 11 Hanging Signs, 1.20 Sign re-editing & Honeycomb waxing, DataGen & bug fixes.
-- Milestone 2: Revamped 3-slot Smithing Table 2.0 with live Armor Stand preview, all 16 Armor Trims + Netherite Upgrade, 10 Trim Materials, entity armor trim rendering, duplication recipes, and structure chest loot injection.
-- Milestone 3: Archaeology (Brush, Suspicious Sand & Gravel with worldgen), all 20 Pottery Sherds & Decorated Pots, Calibrated Sculk Sensor, Piglin Head & Mob Head Note Block sounds, Music Disc Relic.
-- Milestone 4: Camel (2-player riding, dash, cactus breeding, desert spawns), Sniffer (digging ancient seeds, breeding for Sniffer Eggs), Sniffer Egg hatching, Torchflower & Pitcher Plant crops and flowers.
-- Milestone 5: Trails & Tales Advancements, vanilla block/item tags, and final polish.
+1.0.2-1.19.4:
+- Fixed: Chiseled Bookshelf recipe now accepts any planks (#minecraft:planks) and wooden slabs (#minecraft:wooden_slabs) instead of only Bamboo.
+- Fixed: Added Cherry and Bamboo Planks and Slabs to the #minecraft:planks and #minecraft:wooden_slabs tags so they work in vanilla recipes (crafting tables, sticks, chests, etc.).
+- Fixed: Decorated Pot block model UV mapping (removed dark spots caused by displaying the full 32x32 atlas on each face).
+- Fixed: Bamboo and Cherry Doors and Trapdoors now use the "minecraft:cutout" render type instead of "translucent" (fixes transparency/sorting issues, especially with shaders).
+
+1.0.1-1.19.4:
+- Fixed: Cherry Grove biome never generated in new worlds. It now generates in the overworld like Minecraft 1.20 (mountain plateaus, cool/temperate and dry climates, next to Meadows).
+- Fixed: Cherry Trees and Pink Petals no longer spawn inside Meadow biomes.
+- Fixed: Cherry Grove feature order now matches vanilla Meadow, preventing a "Feature order cycle" crash on world generation.
+- Cherry Grove is now part of the #minecraft:is_overworld biome tag.
+
+1.0.0-1.19.4:
+- Ported OneTwentyBackport 1.0.0 to Minecraft 1.19.4 (Forge 45.4.0, compatible with Forge 45.x).
+- Full Minecraft 1.20 (Trails & Tales) backport: Cherry Grove & Bamboo wood sets, Hanging Signs, 1.20 Sign editing/waxing, Boats & Rafts, Smithing Table 2.0 & all 16 Armor Trims, Archaeology (Brush, Suspicious Sand/Gravel, 20 Pottery Sherds, Decorated Pots), Chiseled Bookshelf, Calibrated Sculk Sensor, Piglin Head & Note Block sounds, Music Disc Relic, Camel, Sniffer & Ancient Plants, Advancements, and en_us/fr_fr translations.

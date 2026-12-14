@@ -1,26 +1,34 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
 
-# idea
-out
+# Runtime / test directories
+run/
+eclipse/
+logs/
+crash-reports/
+
+# IDEs
+.idea/
+*.iml
 *.ipr
 *.iws
-*.iml
-.idea
+.vscode/
+.eclipse/
+.classpath
+.project
+.settings/
+.metadata/
+*.launch
+bin/
+out/
 
-# gradle
-build
-.gradle
-
-# other
-eclipse
-run
+# OS
 .DS_Store
+Thumbs.db
 
-# Files from Forge MDK
+# Forge MDK & local staging files
 forge*changelog.txt
+CURSEFORGE_CHANGELOG_*.md
+DESCRIPTION_*.md

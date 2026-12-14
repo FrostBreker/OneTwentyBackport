@@ -1,3 +1,17 @@
+1.0.2-1.19.2:
+- Fixed: Chiseled Bookshelf recipe now accepts any planks (#minecraft:planks) and wooden slabs (#minecraft:wooden_slabs) instead of only Bamboo.
+- Fixed: Added Cherry and Bamboo Planks and Slabs to the #minecraft:planks and #minecraft:wooden_slabs tags so they work in vanilla recipes (crafting tables, sticks, chests, etc.).
+- Fixed: Decorated Pot block model UV mapping (removed dark spots caused by displaying the full 32x32 atlas on each face).
+- Fixed: Bamboo and Cherry Doors and Trapdoors now use the "minecraft:cutout" render type instead of "translucent" (fixes transparency/sorting issues, especially with shaders).
+- Fixed: Cherry and Bamboo WoodTypes now use the "onetwenty:" namespace ("onetwenty:cherry", "onetwenty:bamboo"), preventing sign layer startup crashes with other mods (e.g., Regions Unexplored).
+
+1.0.1-1.19.2:
+- Fixed: Cherry Grove biome never generated in new worlds. It now generates in the overworld like Minecraft 1.20 (mountain plateaus, cool/temperate and dry climates, next to Meadows).
+- Fixed: Cherry Trees and Pink Petals no longer spawn inside Meadow biomes.
+- Fixed: Cherry Grove feature order now matches vanilla Meadow, preventing a "Feature order cycle" crash on world generation.
+- Cherry Grove is now part of the #minecraft:is_overworld biome tag.
+- Fixed: dedicated servers no longer log a FATAL error about loading the client-only class Sheets during setup.
+
 1.0.0-1.19.2:
 - Upgraded Forge to recommended 1.19.2-43.5.0 (compatible with Forge 43.x).
 - Added official Minecraft 1.20.1 textures, models, Relic disc audio, and en_us/fr_fr translations.

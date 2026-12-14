@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/door_bottom_left",
-  "render_type": "translucent",
+  "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "onetwenty:block/cherry_door_bottom",
     "top": "onetwenty:block/cherry_door_top"

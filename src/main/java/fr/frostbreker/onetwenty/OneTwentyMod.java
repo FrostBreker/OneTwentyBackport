@@ -99,8 +99,6 @@ public class OneTwentyMod {
         event.enqueueWork(() -> {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);
-            Sheets.addWoodType(ModWoodTypes.CHERRY);
-            Sheets.addWoodType(ModWoodTypes.BAMBOO);
         });
     }
 
@@ -111,7 +109,11 @@ public class OneTwentyMod {
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> MenuScreens.register(ModMenuTypes.SMITHING_MENU.get(), ModSmithingScreen::new));
+            event.enqueueWork(() -> {
+                MenuScreens.register(ModMenuTypes.SMITHING_MENU.get(), ModSmithingScreen::new);
+                Sheets.addWoodType(ModWoodTypes.CHERRY);
+                Sheets.addWoodType(ModWoodTypes.BAMBOO);
+            });
             WoodType.register(ModWoodTypes.CHERRY);
             WoodType.register(ModWoodTypes.BAMBOO);
             BlockEntityRenderers.register(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignRenderer::new);

@@ -2,7 +2,10 @@ package fr.frostbreker.onetwenty.world.biome;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.world.ModPlacedFeatures;
+import net.minecraft.core.Registry;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -22,6 +25,9 @@ public class ModBiomes {
     public static final DeferredRegister<Biome> BIOMES =
             DeferredRegister.create(ForgeRegistries.BIOMES, OneTwentyMod.MOD_ID);
 
+    public static final ResourceKey<Biome> CHERRY_GROVE_KEY =
+            ResourceKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(OneTwentyMod.MOD_ID, "cherry_grove"));
+
     public static final RegistryObject<Biome> CHERRY_GROVE =
             BIOMES.register("cherry_grove", ModBiomes::createCherryGrove);
 
@@ -40,13 +46,16 @@ public class ModBiomes {
         BiomeDefaultFeatures.addDefaultSprings(generationBuilder);
         BiomeDefaultFeatures.addSurfaceFreezing(generationBuilder);
 
-        BiomeDefaultFeatures.addDefaultOres(generationBuilder);
-        BiomeDefaultFeatures.addExtraEmeralds(generationBuilder);
-        BiomeDefaultFeatures.addDefaultSoftDisks(generationBuilder);
+        // Same feature order as vanilla meadow, to avoid feature order cycles
         BiomeDefaultFeatures.addPlainGrass(generationBuilder);
+        BiomeDefaultFeatures.addDefaultOres(generationBuilder);
+        BiomeDefaultFeatures.addDefaultSoftDisks(generationBuilder);
 
         generationBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.CHERRY_TREE_PLACED.getHolder().get());
         generationBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.PINK_PETALS_PLACED.getHolder().get());
+
+        BiomeDefaultFeatures.addExtraEmeralds(generationBuilder);
+        BiomeDefaultFeatures.addInfestedStone(generationBuilder);
 
         return new Biome.BiomeBuilder()
                 .precipitation(Biome.Precipitation.RAIN)

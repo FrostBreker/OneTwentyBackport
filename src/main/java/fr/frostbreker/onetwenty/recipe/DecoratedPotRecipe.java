@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwenty.recipe;
 
+import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.onetwenty.init.ModBlocks;
 import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.objects.blocks.DecoratedPotBlockEntity;
@@ -21,7 +22,7 @@ public class DecoratedPotRecipe extends CustomRecipe {
     }
 
     private static boolean isPotIngredient(ItemStack stack) {
-        return stack.is(Items.BRICK) || ModItems.isPotterySherd(stack.getItem());
+        return stack.is(Items.BRICK) || ModItems.isPotterySherd(stack.getItem()) || stack.is(BackportTags.Items.POTTERY_SHERDS);
     }
 
     @Override

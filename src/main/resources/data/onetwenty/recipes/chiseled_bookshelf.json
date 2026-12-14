@@ -3,10 +3,10 @@
   "category": "building",
   "key": {
     "#": {
-      "item": "onetwenty:bamboo_planks"
+      "tag": "minecraft:planks"
     },
     "E": {
-      "item": "onetwenty:bamboo_slab"
+      "tag": "minecraft:wooden_slabs"
     }
   },
   "pattern": [

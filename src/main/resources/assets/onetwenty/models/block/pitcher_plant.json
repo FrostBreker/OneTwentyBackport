@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "onetwenty:block/pitcher_plant_top"
+  }
+}

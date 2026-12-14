@@ -1,0 +1,6 @@
+{
+  "parent": "block/button_pressed",
+  "textures": {
+    "texture": "onetwenty:block/cherry_planks"
+  }
+}

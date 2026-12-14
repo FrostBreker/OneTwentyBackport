@@ -1,0 +1,72 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '5.1.+'
+}
+
+version = '2.0.0-1.12.2'
+group = 'fr.frostbreker.onetwenty'
+archivesBaseName = 'onetwenty'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                onetwenty {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    implementation fg.deobf('fr.frostbreker.frostbackport:frostbackport-1.12.2-forge:1.0.0-1.12.2')
+}
+
+configurations.configureEach {
+    exclude group: 'net.minecraftforge', module: 'mergetool'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    from('../1.16.5-forge/src/main/resources') {
+        include 'assets/onetwenty/textures/**'
+        include 'assets/onetwenty/sounds/**'
+        include 'assets/onetwenty/sounds.json'
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : 'onetwenty',
+                'Specification-Vendor'    : 'FrostBreker',
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.version,
+                'Implementation-Vendor'   : 'FrostBreker',
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+jar.finalizedBy('reobfJar')
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

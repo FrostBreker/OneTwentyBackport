@@ -1,0 +1,6 @@
+{
+  "parent": "block/button_pressed",
+  "textures": {
+    "texture": "onetwenty:block/bamboo_planks"
+  }
+}

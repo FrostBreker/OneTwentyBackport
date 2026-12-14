@@ -1,0 +1,17 @@
+[
+{
+  "modid": "onetwenty",
+  "name": "OneTwentyBackport",
+  "description": "Backports Minecraft 1.20 (Trails & Tales) features to Minecraft 1.12.2! Part of the FrostBackport ecosystem.",
+  "version": "2.0.0-1.12.2",
+  "mcversion": "1.12.2",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["FrostBreker"],
+  "credits": "",
+  "logoFile": "logo.png",
+  "screenshots": [],
+  "requiredMods": ["frostbackport"],
+  "dependencies": ["frostbackport"]
+}
+]

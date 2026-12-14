@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "onetwenty:stripped_cherry_wood"
+    },
+    "axis=z": {
+      "model": "onetwenty:stripped_cherry_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "onetwenty:stripped_cherry_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=none": {
+      "model": "onetwenty:stripped_cherry_wood"
+    }
+  }
+}

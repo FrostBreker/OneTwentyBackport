@@ -1,0 +1,26 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "onetwenty:block/sniffer_egg_not_cracked_north",
+    "north": "onetwenty:block/sniffer_egg_not_cracked_north",
+    "south": "onetwenty:block/sniffer_egg_not_cracked_south",
+    "east": "onetwenty:block/sniffer_egg_not_cracked_east",
+    "west": "onetwenty:block/sniffer_egg_not_cracked_west",
+    "up": "onetwenty:block/sniffer_egg_not_cracked_top",
+    "down": "onetwenty:block/sniffer_egg_not_cracked_bottom"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 2],
+      "to": [15, 16, 14],
+      "faces": {
+        "north": { "uv": [1, 0, 15, 16], "texture": "#north" },
+        "south": { "uv": [1, 0, 15, 16], "texture": "#south" },
+        "east":  { "uv": [2, 0, 14, 16], "texture": "#east" },
+        "west":  { "uv": [2, 0, 14, 16], "texture": "#west" },
+        "up":    { "uv": [1, 2, 15, 14], "texture": "#up" },
+        "down":  { "uv": [1, 2, 15, 14], "texture": "#down" }
+      }
+    }
+  ]
+}

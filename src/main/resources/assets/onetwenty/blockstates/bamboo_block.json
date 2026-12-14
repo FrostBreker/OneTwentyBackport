@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "onetwenty:bamboo_block"
+    },
+    "axis=z": {
+      "model": "onetwenty:bamboo_block",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "onetwenty:bamboo_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=none": {
+      "model": "onetwenty:bamboo_block"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "onetwenty:cherry_log"
+    }
+  ],
+  "result": {
+    "item": "onetwenty:cherry_planks",
+    "count": 4
+  }
+}

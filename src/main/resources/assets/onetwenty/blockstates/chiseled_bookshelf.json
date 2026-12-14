@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,occupied=false": {
+      "model": "onetwenty:chiseled_bookshelf",
+      "y": 0
+    },
+    "facing=north,occupied=true": {
+      "model": "onetwenty:chiseled_bookshelf_occupied",
+      "y": 0
+    },
+    "facing=east,occupied=false": {
+      "model": "onetwenty:chiseled_bookshelf",
+      "y": 90
+    },
+    "facing=east,occupied=true": {
+      "model": "onetwenty:chiseled_bookshelf_occupied",
+      "y": 90
+    },
+    "facing=south,occupied=false": {
+      "model": "onetwenty:chiseled_bookshelf",
+      "y": 180
+    },
+    "facing=south,occupied=true": {
+      "model": "onetwenty:chiseled_bookshelf_occupied",
+      "y": 180
+    },
+    "facing=west,occupied=false": {
+      "model": "onetwenty:chiseled_bookshelf",
+      "y": 270
+    },
+    "facing=west,occupied=true": {
+      "model": "onetwenty:chiseled_bookshelf_occupied",
+      "y": 270
+    }
+  }
+}

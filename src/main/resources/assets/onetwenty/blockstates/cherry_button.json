@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=up,powered=false": {
+      "model": "onetwenty:cherry_button",
+      "x": 0,
+      "y": 0
+    },
+    "facing=up,powered=true": {
+      "model": "onetwenty:cherry_button_pressed",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down,powered=false": {
+      "model": "onetwenty:cherry_button",
+      "x": 180,
+      "y": 0
+    },
+    "facing=down,powered=true": {
+      "model": "onetwenty:cherry_button_pressed",
+      "x": 180,
+      "y": 0
+    },
+    "facing=east,powered=false": {
+      "model": "onetwenty:cherry_button",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "onetwenty:cherry_button_pressed",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,powered=false": {
+      "model": "onetwenty:cherry_button",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "onetwenty:cherry_button_pressed",
+      "x": 90,
+      "y": 270
+    },
+    "facing=south,powered=false": {
+      "model": "onetwenty:cherry_button",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "onetwenty:cherry_button_pressed",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,powered=false": {
+      "model": "onetwenty:cherry_button",
+      "x": 90,
+      "y": 0
+    },
+    "facing=north,powered=true": {
+      "model": "onetwenty:cherry_button_pressed",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

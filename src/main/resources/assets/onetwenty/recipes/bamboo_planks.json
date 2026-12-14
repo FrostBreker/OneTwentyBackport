@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "onetwenty:bamboo_block"
+    }
+  ],
+  "result": {
+    "item": "onetwenty:bamboo_planks",
+    "count": 2
+  }
+}

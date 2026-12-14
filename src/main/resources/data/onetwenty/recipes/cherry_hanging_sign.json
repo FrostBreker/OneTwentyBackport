@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "hanging_sign",
+  "pattern": [
+    "X X",
+    "###",
+    "###"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:chain"
+    },
+    "#": {
+      "item": "onetwenty:stripped_cherry_log"
+    }
+  },
+  "result": {
+    "item": "onetwenty:cherry_hanging_sign",
+    "count": 6
+  }
+}

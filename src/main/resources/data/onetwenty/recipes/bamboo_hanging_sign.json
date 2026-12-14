@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "hanging_sign",
+  "pattern": [
+    "X X",
+    "###",
+    "###"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:chain"
+    },
+    "#": {
+      "item": "onetwenty:stripped_bamboo_block"
+    }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_hanging_sign",
+    "count": 6
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "onetwenty:block/decorated_pot"
+    },
+    "facing=east": {
+      "model": "onetwenty:block/decorated_pot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "onetwenty:block/decorated_pot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "onetwenty:block/decorated_pot",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "onetwenty:block/sniffer_egg",
+  "textures": {
+    "bottom": "onetwenty:block/sniffer_egg_not_cracked_bottom",
+    "east": "onetwenty:block/sniffer_egg_not_cracked_east",
+    "north": "onetwenty:block/sniffer_egg_not_cracked_north",
+    "south": "onetwenty:block/sniffer_egg_not_cracked_south",
+    "top": "onetwenty:block/sniffer_egg_not_cracked_top",
+    "west": "onetwenty:block/sniffer_egg_not_cracked_west"
+  }
+}

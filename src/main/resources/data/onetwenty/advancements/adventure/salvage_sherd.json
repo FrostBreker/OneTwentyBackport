@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "onetwenty:brush"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.salvage_sherd.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.salvage_sherd.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "brush": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:brush"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

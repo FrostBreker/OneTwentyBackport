@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "entries": [
+    "onetwenty:netherite_upgrade_bastion_treasure",
+    "onetwenty:netherite_upgrade_bastion_other",
+    "onetwenty:snout_bastion_treasure",
+    "onetwenty:sentry_pillager_outpost",
+    "onetwenty:dune_desert_pyramid",
+    "onetwenty:coast_shipwreck_treasure",
+    "onetwenty:wild_jungle_temple",
+    "onetwenty:ward_ancient_city",
+    "onetwenty:silence_ancient_city",
+    "onetwenty:vex_woodland_mansion",
+    "onetwenty:tide_elder_guardian",
+    "onetwenty:rib_nether_bridge",
+    "onetwenty:eye_stronghold_library",
+    "onetwenty:spire_end_city_treasure",
+    "onetwenty:wayfinder_village_cartographer",
+    "onetwenty:raiser_village_mason",
+    "onetwenty:shaper_village_toolsmith",
+    "onetwenty:host_village_tannery"
+  ]
+}

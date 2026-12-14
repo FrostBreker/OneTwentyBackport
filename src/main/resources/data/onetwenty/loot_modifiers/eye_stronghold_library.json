@@ -1,0 +1,12 @@
+{
+  "type": "onetwenty:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/stronghold_library"
+    }
+  ],
+  "item": "onetwenty:eye_armor_trim_smithing_template",
+  "chance": 1.0,
+  "count": 1
+}

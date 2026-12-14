@@ -1,0 +1,10 @@
+1.0.1-1.16.5:
+- Fixed: Cherry and Bamboo WoodTypes now use the "onetwenty:" namespace ("onetwenty:cherry", "onetwenty:bamboo"), preventing sign layer/material startup conflicts with other mods (e.g., Regions Unexplored).
+
+1.0.0-1.16.5:
+- Ported OneTwentyBackport to Minecraft 1.16.5 (Forge 36.2.39, compatible with Forge 36.x).
+- Full Minecraft 1.20 (Trails & Tales) backport: Cherry Grove biome & Bamboo wood sets, Hanging Signs, 1.20 Sign editing/waxing, Cherry Boat & Bamboo Raft, Smithing Table 2.0 & all 16 Armor Trims, Archaeology (Brush, Suspicious Sand/Gravel, 20 Pottery Sherds, Decorated Pots), Chiseled Bookshelf, Piglin Head & Note Block sounds, Music Disc Relic, Camel, Sniffer & Ancient Plants, Advancements, and en_us/fr_fr translations.
+- Cherry Grove is added to the warm and cool overworld biome lists (Forge BiomeManager, weight 6).
+- Not in this version: Calibrated Sculk Sensor, Copper and Amethyst trim materials, glowing sign text, Cherry Chest Boat, Bamboo Chest Raft and Mangrove Hanging Signs (the vanilla content they need does not exist in 1.16.5).
+- Brush recipe uses an Iron Ingot; Ward and Silence template copy recipes use Cobblestone.
+- Fixed: Chiseled Bookshelf recipe accepts any planks and wooden slabs; Cherry/Bamboo Planks and Slabs added to the minecraft:planks and minecraft:wooden_slabs tags; Decorated Pot block model texture mapping.

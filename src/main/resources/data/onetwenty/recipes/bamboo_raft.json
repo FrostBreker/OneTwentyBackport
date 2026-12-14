@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "boat",
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": { "item": "onetwenty:bamboo_planks" }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_raft"
+  }
+}

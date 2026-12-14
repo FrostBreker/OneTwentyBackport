@@ -1,0 +1,32 @@
+{
+  "parent": "onetwenty:adventure/salvage_sherd",
+  "display": {
+    "icon": {
+      "item": "onetwenty:decorated_pot"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.craft_decorated_pot.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.craft_decorated_pot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:decorated_pot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

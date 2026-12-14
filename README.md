@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="banner.png" alt="OneTwentyBackport Banner" width="760"/>
+</p>
+
 # 🌸 OneTwentyBackport (Trails & Tales)
 
 [![CurseForge](https://img.shields.io/badge/CurseForge-OneTwentyBackport-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/onetwenty-1-20-backport)
@@ -22,10 +26,23 @@
 
 ## ✨ Highlights
 
-- **Cherry Grove & Wood Sets**: Cherry Grove biome, branching Cherry Trees, Pink Petals, full Cherry & Bamboo wood sets (planks, mosaic, stairs, slabs, doors, trapdoors, signs, hanging signs, boats/rafts).
+- **Cherry Grove & Wood Sets**: Cherry Grove biome, branching Cherry Trees, Pink Petals, full Cherry & Bamboo wood sets (planks, mosaic, stairs, slabs, doors, trapdoors, fences, gates, signs, all 11 hanging signs, boats/rafts).
 - **Archaeology & Blocks**: Brush, Suspicious Sand & Suspicious Gravel, all 20 Pottery Sherds, 3D Decorated Pot, Chiseled Bookshelf, Calibrated Sculk Sensor, Piglin Head, Torchflower, Pitcher Plant, and Music Disc *Relic*.
 - **Mobs**: **Camel** and **Sniffer** (with 3D Sniffer Egg hatching & ancient seeds).
-- **Smithing Table & 3D Armor Trims**: All 16 1.20 Armor Trim patterns with 3D armor rendering on players, armor stands, and mobs — plus automatic cross-mod support for **Bolt & Flow** trims from **[OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport)** via **[FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib)**!
+- **Smithing Table & 3D Armor Trims**: All 16 1.20 Armor Trim patterns with 3D armor rendering on players, armor stands, and mobs — plus automatic cross-mod synergies via **[FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib)**:
+  - **Bolt & Flow** trims + **Flow/Guster/Scrape** sherds from **[OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport)** (1.21)
+  - **Netherite Upgrade**, **Netherite Trim Material**, and **Crimson/Warped Hanging Signs** from **[NetherUpdate](https://github.com/FrostBreker/NetherUpdate-Backport-Mod)** (1.16)
+
+---
+
+## 🔗 FrostBackport Ecosystem
+
+| Mod | Backports | Repository |
+| :--- | :--- | :--- |
+| **FrostBackportLib** *(Required for v2.0.0+)* | Shared APIs, tags & config | [FrostBreker/FrostBackportLib](https://github.com/FrostBreker/FrostBackportLib) |
+| **OneTwentyOneBackport** | Minecraft 1.21 *Tricky Trials* | [FrostBreker/OneTwentyOneBackport](https://github.com/FrostBreker/OneTwentyOneBackport) |
+| **OneTwentyBackport** *(this repo)* | Minecraft 1.20 *Trails & Tales* | [FrostBreker/OneTwentyBackport](https://github.com/FrostBreker/OneTwentyBackport) |
+| **NetherUpdate** | Minecraft 1.16 *Nether Update* | [FrostBreker/NetherUpdate-Backport-Mod](https://github.com/FrostBreker/NetherUpdate-Backport-Mod) |
 
 ---
 

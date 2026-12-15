@@ -11,6 +11,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.util.Direction;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.registry.Registry;
+import net.minecraft.world.gen.feature.NoFeatureConfig;
 import net.minecraft.util.registry.WorldGenRegistries;
 import net.minecraft.world.gen.blockplacer.SimpleBlockPlacer;
 import net.minecraft.world.gen.blockstateprovider.SimpleBlockStateProvider;
@@ -40,8 +41,8 @@ public class ModConfiguredFeatures {
     public static ConfiguredFeature<BaseTreeFeatureConfig, ?> CHERRY_TREE;
     public static ConfiguredFeature<?, ?> CHERRY_TREE_PLACED;
     public static ConfiguredFeature<?, ?> PINK_PETALS_PLACED;
-    public static ConfiguredFeature<?, ?> SUSPICIOUS_SAND_PLACED;
-    public static ConfiguredFeature<?, ?> SUSPICIOUS_GRAVEL_PLACED;
+    public static final net.minecraftforge.registries.DeferredRegister<Feature<?>> FEATURES =
+            net.minecraftforge.registries.DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.FEATURES, Reference.MODID);
 
     /** Call from common setup (enqueueWork), after blocks and tree placer types exist. */
     public static void register() {
@@ -86,17 +87,7 @@ public class ModConfiguredFeatures {
                 .decorated(Features.Placements.HEIGHTMAP_SQUARE)
                 .decorated(Placement.COUNT_NOISE.configured(new NoiseDependant(-0.8D, 5, 10))));
 
-        SUSPICIOUS_SAND_PLACED = register("suspicious_sand_placed", Feature.ORE.configured(
-                        new OreFeatureConfig(new BlockMatchRuleTest(Blocks.SAND), ModBlocks.SUSPICIOUS_SAND.get().defaultBlockState(), 4))
-                .decorated(Placement.RANGE.configured(new TopSolidRangeConfig(40, 40, 90)))
-                .squared()
-                .count(3));
-
-        SUSPICIOUS_GRAVEL_PLACED = register("suspicious_gravel_placed", Feature.ORE.configured(
-                        new OreFeatureConfig(new BlockMatchRuleTest(Blocks.GRAVEL), ModBlocks.SUSPICIOUS_GRAVEL.get().defaultBlockState(), 4))
-                .decorated(Placement.RANGE.configured(new TopSolidRangeConfig(30, 30, 90)))
-                .squared()
-                .count(3));
+        // About one buried ruin every 48 chunks in the trail ruins biomes.
     }
 
     private static <FC extends IFeatureConfig> ConfiguredFeature<FC, ?> register(String name, ConfiguredFeature<FC, ?> feature) {

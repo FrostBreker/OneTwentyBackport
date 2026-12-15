@@ -5,7 +5,13 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "onetwenty.refmap.json",
   "mixins": [
-    "TrunkPlacerTypeInvoker"
+    "TrunkPlacerTypeInvoker",
+    "StructureStartMixin",
+    "DesertWellFeatureMixin",
+    "OceanRuinPieceAccessor",
+    "DesertPyramidPieceMixin",
+    "StructureTemplateMixin",
+    "DimensionStructuresSettingsAccessor"
   ],
   "client": [],
   "injectors": {

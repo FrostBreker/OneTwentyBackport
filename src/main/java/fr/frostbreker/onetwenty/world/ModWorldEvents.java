@@ -10,6 +10,9 @@ import net.minecraft.entity.EntityClassification;
 import net.minecraft.world.biome.MobSpawnInfo;
 import net.minecraft.world.gen.GenerationStage;
 import net.minecraftforge.event.world.BiomeLoadingEvent;
+import net.minecraftforge.event.world.WorldEvent;
+import net.minecraft.world.server.ServerWorld;
+import fr.frostbreker.onetwenty.world.archaeology.TrailRuins;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -17,13 +20,14 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.Set;
 
 /**
- * 1.16.5 has no data-driven biome modifiers: adds Camel spawns, Suspicious Sand / Gravel
+ * 1.16.5 has no data-driven biome modifiers: adds Camel spawns, the trail ruins structure
  * and the Cherry Grove trees and petals here instead.
  */
 @Mod.EventBusSubscriber(modid = OneTwentyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModWorldEvents {
-    private static final Set<String> SUSPICIOUS_SAND_BIOMES = ImmutableSet.of("desert", "warm_ocean");
-    private static final Set<String> SUSPICIOUS_GRAVEL_BIOMES = ImmutableSet.of("cold_ocean", "taiga", "tall_birch_forest", "jungle");
+    /** Vanilla trail ruins biomes, with their 1.16 names (old growth birch forest is tall_birch_forest). */
+    private static final Set<String> TRAIL_RUINS_BIOMES = ImmutableSet.of("taiga", "snowy_taiga", "giant_tree_taiga",
+            "giant_spruce_taiga", "tall_birch_forest", "jungle");
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBiomeLoading(BiomeLoadingEvent event) {
@@ -42,15 +46,21 @@ public class ModWorldEvents {
         }
         String path = name.getPath();
 
-        if (SUSPICIOUS_SAND_BIOMES.contains(path)) {
-            event.getGeneration().addFeature(GenerationStage.Decoration.UNDERGROUND_ORES, ModConfiguredFeatures.SUSPICIOUS_SAND_PLACED);
-        }
-        if (SUSPICIOUS_GRAVEL_BIOMES.contains(path)) {
-            event.getGeneration().addFeature(GenerationStage.Decoration.UNDERGROUND_ORES, ModConfiguredFeatures.SUSPICIOUS_GRAVEL_PLACED);
+        if (TRAIL_RUINS_BIOMES.contains(path)) {
+            if (TrailRuins.CONFIGURED != null) {
+                event.getGeneration().getStructures().add(() -> TrailRuins.CONFIGURED);
+            }
         }
         if ("desert".equals(path)) {
             event.getSpawns().addSpawn(EntityClassification.CREATURE,
                     new MobSpawnInfo.Spawners(ModEntityTypes.CAMEL.get(), 4, 1, 2));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onWorldLoad(WorldEvent.Load event) {
+        if (event.getWorld() instanceof ServerWorld) {
+            TrailRuins.onWorldLoad((ServerWorld) event.getWorld());
         }
     }
 }

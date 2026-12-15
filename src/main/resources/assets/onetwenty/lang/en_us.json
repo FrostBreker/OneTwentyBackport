@@ -163,5 +163,6 @@
   "advancements.onetwenty.trim_armor.title": "Crafting a New Look",
   "advancements.onetwenty.trim_armor.description": "Obtain an Armor Trim Smithing Template",
   "advancements.onetwenty.power_of_books.title": "The Power of Books",
-  "advancements.onetwenty.power_of_books.description": "Craft a Chiseled Bookshelf"
+  "advancements.onetwenty.power_of_books.description": "Craft a Chiseled Bookshelf",
+  "itemGroup.onetwenty": "OneTwenty (1.20)"
 }

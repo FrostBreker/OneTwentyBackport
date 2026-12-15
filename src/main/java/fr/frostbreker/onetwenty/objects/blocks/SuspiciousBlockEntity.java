@@ -1,19 +1,20 @@
 package fr.frostbreker.onetwenty.objects.blocks;
 
-import fr.frostbreker.onetwenty.init.ModBlocks;
-import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.objects.blocks.custom.SuspiciousBlock;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.Direction;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.loot.LootContext;
+import net.minecraft.loot.LootParameterSets;
+import net.minecraft.loot.LootParameters;
+import net.minecraft.loot.LootTable;
+import net.minecraft.util.ResourceLocation;
+import javax.annotation.Nullable;
 import net.minecraft.world.server.ServerWorld;
-import java.util.Random;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.tileentity.TileEntity;
@@ -31,6 +32,9 @@ public class SuspiciousBlockEntity extends TileEntity {
     private long brushCountResetsAtTick = 0L;
     private long coolDownEndsAtTick = 0L;
     private ItemStack item = ItemStack.EMPTY;
+    @Nullable
+    private ResourceLocation lootTable;
+    private long lootTableSeed;
 
     public SuspiciousBlockEntity() {
         super(ModBlockEntities.SUSPICIOUS_BLOCK.get());
@@ -40,7 +44,7 @@ public class SuspiciousBlockEntity extends TileEntity {
         this.brushCountResetsAtTick = gameTime + BRUSH_RESET_TICKS;
         if (gameTime >= this.coolDownEndsAtTick && this.level instanceof ServerWorld) {
             this.coolDownEndsAtTick = gameTime + BRUSH_COOLDOWN_TICKS;
-            this.unpackLoot();
+            this.unpackLoot(player);
             int prevStage = this.getCompletionState();
             if (++this.brushCount >= REQUIRED_BRUSHES_TO_BREAK) {
                 this.brushingCompleted(player, hitDirection);
@@ -80,48 +84,51 @@ public class SuspiciousBlockEntity extends TileEntity {
         }
     }
 
-    private void unpackLoot() {
-        if (!this.item.isEmpty() || this.level == null || this.level.isClientSide) {
-            return;
-        }
-        Random random = this.level.getRandom();
-        boolean isGravel = this.getBlockState().is(ModBlocks.SUSPICIOUS_GRAVEL.get());
-        this.item = rollArchaeologyItem(random, isGravel);
+    /** Vanilla: worldgen gives the block a loot table; a block without one (player-placed) holds nothing. */
+    public void setLootTable(ResourceLocation lootTable, long seed) {
+        this.lootTable = lootTable;
+        this.lootTableSeed = seed;
         this.setChanged();
     }
 
-    private static ItemStack rollArchaeologyItem(Random random, boolean isGravel) {
-        int roll = random.nextInt(100);
-        if (roll < 35) {
-            // Pottery Sherd
-            List<Item> sherds = ModItems.getAllPotterySherds();
-            if (!sherds.isEmpty()) {
-                return new ItemStack(sherds.get(random.nextInt(sherds.size())));
-            }
+    private static final ResourceLocation TRAIL_RUINS_COMMON =
+            new ResourceLocation(fr.frostbreker.onetwenty.utils.Reference.MODID, "archaeology/trail_ruins_common");
+    private static final String[] TRAIL_RUINS_CANDLES = {"red", "green", "purple", "brown"};
+
+    /**
+     * 1.16 has no candles, so the trail ruins table leaves out its four candles (weight 2 each, 8 of 45).
+     * With Caves & Cliffs Backport installed, its candles take that share back, which gives the vanilla odds.
+     */
+    private static ItemStack rollCavesAndCliffsCandle(java.util.Random random) {
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("cavesandcliffs") || random.nextInt(45) >= 8) {
+            return ItemStack.EMPTY;
         }
-        if (!isGravel && roll < 45) {
-            return new ItemStack(ModBlocks.SNIFFER_EGG.get());
+        String color = TRAIL_RUINS_CANDLES[random.nextInt(TRAIL_RUINS_CANDLES.length)];
+        net.minecraft.item.Item candle = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new ResourceLocation("cavesandcliffs", color + "_candle"));
+        return candle == null || candle == net.minecraft.item.Items.AIR ? ItemStack.EMPTY : new ItemStack(candle);
+    }
+
+    private void unpackLoot(PlayerEntity player) {
+        if (this.lootTable == null || !(this.level instanceof ServerWorld)) {
+            return;
         }
-        if (isGravel) {
-            if (roll < 42) {
-                return new ItemStack(ModItems.MUSIC_DISC_RELIC.get());
-            }
-            if (roll < 52) {
-                Item[] trailTrims = new Item[]{
-                        ModItems.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
-                        ModItems.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
-                        ModItems.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
-                        ModItems.HOST_ARMOR_TRIM_SMITHING_TEMPLATE.get()
-                };
-                return new ItemStack(trailTrims[random.nextInt(trailTrims.length)]);
-            }
+        ServerWorld world = (ServerWorld) this.level;
+        LootTable table = world.getServer().getLootTables().get(this.lootTable);
+        LootContext context = new LootContext.Builder(world)
+                .withParameter(LootParameters.ORIGIN, Vector3d.atCenterOf(this.worldPosition))
+                .withLuck(player.getLuck())
+                .withParameter(LootParameters.THIS_ENTITY, player)
+                .withOptionalRandomSeed(this.lootTableSeed)
+                .create(LootParameterSets.CHEST);
+        List<ItemStack> items = table.getRandomItems(context);
+        this.item = items.isEmpty() ? ItemStack.EMPTY : items.get(0);
+        if (TRAIL_RUINS_COMMON.equals(this.lootTable)) {
+            ItemStack candle = rollCavesAndCliffsCandle(world.getRandom());
+            if (!candle.isEmpty()) this.item = candle;
         }
-        Item[] commonLoot = new Item[]{
-                Items.EMERALD, Items.DIAMOND, Items.GOLD_NUGGET, Items.BRICK,
-                Items.COAL, Items.WHEAT, Items.WOODEN_HOE,
-                Items.TERRACOTTA, Items.CLAY_BALL
-        };
-        return new ItemStack(commonLoot[random.nextInt(commonLoot.length)]);
+        this.lootTable = null;
+        this.setChanged();
     }
 
     private void brushingCompleted(PlayerEntity player, Direction hitDirection) {
@@ -166,6 +173,8 @@ public class SuspiciousBlockEntity extends TileEntity {
     @Override
     public void load(BlockState state, CompoundNBT tag) {
         super.load(state, tag);
+        this.lootTable = tag.contains("LootTable", 8) ? new ResourceLocation(tag.getString("LootTable")) : null;
+        this.lootTableSeed = tag.getLong("LootTableSeed");
         if (tag.contains("item", 10)) {
             this.item = ItemStack.of(tag.getCompound("item"));
         } else {
@@ -176,6 +185,10 @@ public class SuspiciousBlockEntity extends TileEntity {
     @Override
     public CompoundNBT save(CompoundNBT tag) {
         super.save(tag);
+        if (this.lootTable != null) {
+            tag.putString("LootTable", this.lootTable.toString());
+            if (this.lootTableSeed != 0L) tag.putLong("LootTableSeed", this.lootTableSeed);
+        }
         if (!this.item.isEmpty()) {
             tag.put("item", this.item.save(new CompoundNBT()));
         }

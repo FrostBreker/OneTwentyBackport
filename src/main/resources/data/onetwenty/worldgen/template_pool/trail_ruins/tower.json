@@ -1,0 +1,51 @@
+{
+  "name": "onetwenty:trail_ruins/tower",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/tower/tower_1",
+        "processors": "onetwenty:trail_ruins_houses_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/tower/tower_2",
+        "processors": "onetwenty:trail_ruins_houses_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/tower/tower_3",
+        "processors": "onetwenty:trail_ruins_houses_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/tower/tower_4",
+        "processors": "onetwenty:trail_ruins_houses_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/tower/tower_5",
+        "processors": "onetwenty:trail_ruins_houses_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

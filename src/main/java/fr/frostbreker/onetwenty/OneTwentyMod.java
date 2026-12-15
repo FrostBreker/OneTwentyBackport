@@ -60,6 +60,12 @@ import org.apache.logging.log4j.Logger;
 
 @Mod(Reference.MODID)
 public class OneTwentyMod {
+    public static final net.minecraft.item.ItemGroup TAB = new net.minecraft.item.ItemGroup("onetwenty") {
+        @Override
+        public net.minecraft.item.ItemStack makeIcon() {
+            return new net.minecraft.item.ItemStack(ModBlocks.CHERRY_SAPLING.get());
+        }
+    };
     public static final String MOD_ID = Reference.MODID;
     private static final Logger LOGGER = LogManager.getLogger();
 
@@ -79,7 +85,9 @@ public class OneTwentyMod {
         ModLootModifiers.register(modEventBus);
 
         ModFoliagePlacerTypes.register(modEventBus);
+        ModConfiguredFeatures.FEATURES.register(modEventBus);
         ModBiomes.register(modEventBus);
+        fr.frostbreker.onetwenty.world.archaeology.TrailRuins.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerAttributes);
@@ -96,6 +104,7 @@ public class OneTwentyMod {
         event.enqueueWork(() -> {
             ModTrunkPlacerTypes.register();
             ModConfiguredFeatures.register();
+            fr.frostbreker.onetwenty.world.archaeology.TrailRuins.setup();
             ModBiomes.addToOverworld();
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);

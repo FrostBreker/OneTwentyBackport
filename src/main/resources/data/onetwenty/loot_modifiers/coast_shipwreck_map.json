@@ -1,0 +1,12 @@
+{
+  "type": "onetwenty:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/shipwreck_map"
+    }
+  ],
+  "item": "onetwenty:coast_armor_trim_smithing_template",
+  "chance": 0.167,
+  "count": 2
+}

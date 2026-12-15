@@ -8,12 +8,12 @@
           "type": "minecraft:item",
           "name": "onetwenty:torchflower_seeds"
         }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
       ]
+    }
+  ],
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
     }
   ]
 }

@@ -59,13 +59,13 @@ public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, OneTwentyMod.MOD_ID);
 
     public static final RegistryObject<Block> CHISELED_BOOKSHELF = registerBlock("chiseled_bookshelf", () -> new ChiseledBookShelfBlock2(
-            AbstractBlock.Properties.of(Material.WOOD).strength(1.5F).sound(SoundType.WOOD)), ItemGroup.TAB_REDSTONE);
+            AbstractBlock.Properties.of(Material.WOOD).strength(1.5F).sound(SoundType.WOOD)), OneTwentyMod.TAB);
 
     //Bamboo
     public static final RegistryObject<Block> BAMBOO_BLOCK = registerBlock("bamboo_block", () -> new ModFlammableRotatedPillarBlock(
-            AbstractBlock.Properties.copy(Blocks.OAK_LOG).sound(SoundType.BAMBOO)), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(Blocks.OAK_LOG).sound(SoundType.BAMBOO)), OneTwentyMod.TAB);
     public static final RegistryObject<Block> STRIPPED_BAMBOO_BLOCK = registerBlock("stripped_bamboo_block", () -> new ModFlammableRotatedPillarBlock(
-            AbstractBlock.Properties.copy(Blocks.STRIPPED_OAK_LOG).sound(SoundType.BAMBOO)), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(Blocks.STRIPPED_OAK_LOG).sound(SoundType.BAMBOO)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_PLANKS = registerBlock("bamboo_planks", () -> new Block(
             AbstractBlock.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.BAMBOO)) {
@@ -83,7 +83,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_SLAB = registerBlock("bamboo_slab", () -> new SlabBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_SLAB).sound(SoundType.BAMBOO)) {
@@ -101,7 +101,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_STAIRS = registerBlock("bamboo_stairs", () -> new StairsBlock(
             () -> BAMBOO_PLANKS.get().defaultBlockState(),
@@ -120,7 +120,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_FENCE = registerBlock("bamboo_fence", () -> new FenceBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_FENCE).sound(SoundType.BAMBOO)) {
@@ -138,7 +138,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_FENCE_GATE = registerBlock("bamboo_fence_gate", () -> new FenceGateBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_FENCE_GATE).sound(SoundType.BAMBOO)) {
@@ -156,7 +156,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
     public static final RegistryObject<Block> BAMBOO_DOOR = registerBlock("bamboo_door", () -> new DoorBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_DOOR).sound(SoundType.BAMBOO)) {
         @Override
@@ -174,7 +174,7 @@ public class ModBlocks {
             return 20;
         }
 
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_TRAPDOOR = registerBlock("bamboo_trapdoor", () -> new TrapDoorBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_TRAPDOOR).sound(SoundType.BAMBOO)) {
@@ -192,13 +192,13 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
 
     public static final RegistryObject<Block> BAMBOO_PRESSURE_PLATE = registerBlock("bamboo_pressure_plate", () -> new PressurePlateBlock(
             PressurePlateBlock.Sensitivity.EVERYTHING,
             AbstractBlock.Properties.of(Material.WOOD, BAMBOO_PLANKS.get().defaultMaterialColor())
-                    .noCollission().strength(0.5F)), ItemGroup.TAB_REDSTONE);
+                    .noCollission().strength(0.5F)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_BUTTON = registerBlock("bamboo_button", () -> new AbstractButtonBlock(
             true,
@@ -208,21 +208,21 @@ public class ModBlocks {
         protected SoundEvent getSound(boolean isOn) {
             return isOn ? SoundEvents.WOODEN_BUTTON_CLICK_ON : SoundEvents.WOODEN_BUTTON_CLICK_OFF;
         }
-    }, ItemGroup.TAB_REDSTONE);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_MOSAIC = registerBlock("bamboo_mosaic", () -> new Block(
             AbstractBlock.Properties.of(Material.WOOD, MaterialColor.COLOR_YELLOW)
                     .strength(2.0F, 3.0F).sound(SoundType.BAMBOO)
-                    ), ItemGroup.TAB_BUILDING_BLOCKS);
+                    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_MOSAIC_STAIRS = registerBlock("bamboo_mosaic_stairs", () -> new StairsBlock(
             () -> BAMBOO_MOSAIC.get().defaultBlockState(),
-            AbstractBlock.Properties.copy(BAMBOO_MOSAIC.get())), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(BAMBOO_MOSAIC.get())), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_MOSAIC_SLAB = registerBlock("bamboo_mosaic_slab", () -> new SlabBlock(
             AbstractBlock.Properties.of(Material.WOOD, MaterialColor.COLOR_YELLOW)
                     .strength(2.0F, 3.0F).sound(SoundType.BAMBOO)
-                    ), ItemGroup.TAB_BUILDING_BLOCKS);
+                    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> BAMBOO_SAPLING = registerBlockWithoutBlockItem("bamboo_sapling", () -> new BambooSaplingBlock(
             AbstractBlock.Properties.of(Material.BAMBOO_SAPLING)
@@ -239,24 +239,24 @@ public class ModBlocks {
     //Cherry
 
     public static final RegistryObject<Block> CHERRY_LOG = registerBlock("cherry_log", () -> new ModFlammableRotatedPillarBlock(
-            AbstractBlock.Properties.copy(Blocks.OAK_LOG).sound(SoundType.WOOD)), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(Blocks.OAK_LOG).sound(SoundType.WOOD)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_WOOD = registerBlock("cherry_wood", () -> new ModFlammableRotatedPillarBlock(
-            AbstractBlock.Properties.copy(Blocks.OAK_WOOD).sound(SoundType.WOOD)), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(Blocks.OAK_WOOD).sound(SoundType.WOOD)), OneTwentyMod.TAB);
     public static final RegistryObject<Block> STRIPPED_CHERRY_LOG = registerBlock("stripped_cherry_log", () -> new ModFlammableRotatedPillarBlock(
-            AbstractBlock.Properties.copy(Blocks.STRIPPED_OAK_LOG).sound(SoundType.WOOD)), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(Blocks.STRIPPED_OAK_LOG).sound(SoundType.WOOD)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> STRIPPED_CHERRY_WOOD = registerBlock("stripped_cherry_wood", () -> new ModFlammableRotatedPillarBlock(
-            AbstractBlock.Properties.copy(Blocks.STRIPPED_OAK_WOOD).sound(SoundType.WOOD)), ItemGroup.TAB_BUILDING_BLOCKS);
+            AbstractBlock.Properties.copy(Blocks.STRIPPED_OAK_WOOD).sound(SoundType.WOOD)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_LEAVES = registerBlock("cherry_leaves", () -> new CherryLeavesBlock(
-            AbstractBlock.Properties.copy(Blocks.OAK_LEAVES).sound(SoundType.GRASS)), ItemGroup.TAB_DECORATIONS);
+            AbstractBlock.Properties.copy(Blocks.OAK_LEAVES).sound(SoundType.GRASS)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> PINK_PETALS = registerBlock("pink_petals", () -> new PinkPetalsBlock(
             AbstractBlock.Properties.of(Material.PLANT)
                     .noCollission()
                     .instabreak()
-                    .sound(SoundType.GRASS)), ItemGroup.TAB_DECORATIONS);
+                    .sound(SoundType.GRASS)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_PLANKS = registerBlock("cherry_planks", () -> new Block(
             AbstractBlock.Properties.copy(Blocks.OAK_PLANKS).sound(SoundType.WOOD)) {
@@ -275,7 +275,7 @@ public class ModBlocks {
             return 20;
         }
 
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_SLAB = registerBlock("cherry_slab", () -> new SlabBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_SLAB).sound(SoundType.WOOD)) {
@@ -293,7 +293,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_STAIRS = registerBlock("cherry_stairs", () -> new StairsBlock(
             () -> CHERRY_PLANKS.get().defaultBlockState(),
@@ -312,7 +312,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_FENCE = registerBlock("cherry_fence", () -> new FenceBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_FENCE).sound(SoundType.WOOD)) {
@@ -330,7 +330,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_FENCE_GATE = registerBlock("cherry_fence_gate", () -> new FenceGateBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_FENCE_GATE).sound(SoundType.WOOD)) {
@@ -348,7 +348,7 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
     public static final RegistryObject<Block> CHERRY_DOOR = registerBlock("cherry_door", () -> new DoorBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_DOOR).sound(SoundType.WOOD)) {
        @Override
@@ -366,7 +366,7 @@ public class ModBlocks {
             return 20;
         }
 
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_TRAPDOOR = registerBlock("cherry_trapdoor", () -> new TrapDoorBlock(
             AbstractBlock.Properties.copy(Blocks.OAK_TRAPDOOR).sound(SoundType.WOOD)) {
@@ -384,13 +384,13 @@ public class ModBlocks {
         public int getFireSpreadSpeed(BlockState state, IBlockReader world, BlockPos pos, Direction face) {
             return 20;
         }
-    }, ItemGroup.TAB_BUILDING_BLOCKS);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_PRESSURE_PLATE = registerBlock("cherry_pressure_plate", () -> new PressurePlateBlock(
             PressurePlateBlock.Sensitivity.EVERYTHING,
             AbstractBlock.Properties.of(Material.WOOD, CHERRY_PLANKS.get().defaultMaterialColor())
                     .noCollission().strength(0.5F).sound(SoundType.WOOD)
-    ), ItemGroup.TAB_REDSTONE);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_BUTTON = registerBlock("cherry_button", () -> new AbstractButtonBlock(
             true,
@@ -401,13 +401,13 @@ public class ModBlocks {
         protected SoundEvent getSound(boolean isOn) {
             return isOn ? SoundEvents.WOODEN_BUTTON_CLICK_ON : SoundEvents.WOODEN_BUTTON_CLICK_OFF;
         }
-    }, ItemGroup.TAB_REDSTONE);
+    }, OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> CHERRY_SAPLING = registerBlock("cherry_sapling", () -> new SaplingBlock(
             new CherryTreeGrower(),
             AbstractBlock.Properties.copy(Blocks.OAK_SAPLING)
                     .randomTicks().instabreak().noCollission()
-                    .sound(SoundType.GRASS)), ItemGroup.TAB_DECORATIONS);
+                    .sound(SoundType.GRASS)), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> POTTED_CHERRY = registerBlockWithoutBlockItem("potted_cherry", () -> new FlowerPotBlock(
             () -> (FlowerPotBlock) Blocks.FLOWER_POT,
@@ -460,20 +460,20 @@ public class ModBlocks {
             Blocks.SAND,
             AbstractBlock.Properties.copy(Blocks.SAND).strength(0.25F),
             SoundEvents.SAND_STEP, SoundEvents.SAND_BREAK
-    ), ItemGroup.TAB_BUILDING_BLOCKS);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> SUSPICIOUS_GRAVEL = registerBlock("suspicious_gravel", () -> new SuspiciousBlock(
             Blocks.GRAVEL,
             AbstractBlock.Properties.copy(Blocks.GRAVEL).strength(0.25F),
             SoundEvents.GRAVEL_STEP, SoundEvents.GRAVEL_BREAK
-    ), ItemGroup.TAB_BUILDING_BLOCKS);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> DECORATED_POT = registerBlock("decorated_pot", () -> new DecoratedPotBlock(
             AbstractBlock.Properties.of(Material.DECORATION)
                     .instabreak()
                     .noOcclusion()
                     .sound(SoundType.STONE)
-    ), ItemGroup.TAB_DECORATIONS);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> PIGLIN_HEAD = registerBlockWithoutBlockItem("piglin_head", () -> new PiglinHeadBlock(
             AbstractBlock.Properties.of(Material.DECORATION).strength(1.0F).noOcclusion()
@@ -489,12 +489,12 @@ public class ModBlocks {
                     .strength(0.5F)
                     .sound(SoundType.METAL)
                     .noOcclusion()
-    ), ItemGroup.TAB_DECORATIONS);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> TORCHFLOWER = registerBlock("torchflower", () -> new FlowerBlock(
             net.minecraft.potion.Effects.NIGHT_VISION, 5,
             AbstractBlock.Properties.copy(Blocks.DANDELION)
-    ), ItemGroup.TAB_DECORATIONS);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> POTTED_TORCHFLOWER = registerBlockWithoutBlockItem("potted_torchflower", () -> new FlowerPotBlock(
             () -> (FlowerPotBlock) Blocks.FLOWER_POT,
@@ -508,7 +508,7 @@ public class ModBlocks {
 
     public static final RegistryObject<Block> PITCHER_PLANT = registerBlock("pitcher_plant", () -> new DoublePlantBlock(
             AbstractBlock.Properties.copy(Blocks.SUNFLOWER)
-    ), ItemGroup.TAB_DECORATIONS);
+    ), OneTwentyMod.TAB);
 
     public static final RegistryObject<Block> PITCHER_CROP = registerBlockWithoutBlockItem("pitcher_crop", () -> new PitcherCropBlock(
             AbstractBlock.Properties.copy(Blocks.WHEAT)

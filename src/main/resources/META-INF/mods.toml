@@ -68,6 +68,6 @@ This mod is backport of Minecraft 1.20 to Minecraft 1.16.5
 [[dependencies.onetwenty]]
     modId="frostbackport"
     mandatory=true
-    versionRange="[1.0.0,)"
+    versionRange="[1.0.1,)"
     ordering="AFTER"
     side="BOTH"

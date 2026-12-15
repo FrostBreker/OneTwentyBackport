@@ -43,9 +43,15 @@ public class SnifferEggBlock extends Block {
         return SHAPE;
     }
 
+    private static final net.minecraft.util.ResourceLocation CAC_MOSS = new net.minecraft.util.ResourceLocation("cavesandcliffs", "moss_block");
+
+    /**
+     * Vanilla: an egg on a Moss Block hatches twice as fast. 1.16.5 has no Moss Block, so this uses
+     * the one from Caves &amp; Cliffs Backport when it is installed.
+     */
     public static boolean hatchBoost(IBlockReader level, BlockPos pos) {
-        // 1.16.5 has no Moss Block, so eggs always hatch at the normal speed
-        return false;
+        net.minecraft.block.Block below = level.getBlockState(pos.below()).getBlock();
+        return CAC_MOSS.equals(below.getRegistryName());
     }
 
     @Override
@@ -60,12 +66,12 @@ public class SnifferEggBlock extends Block {
     public void tick(BlockState state, ServerWorld level, BlockPos pos, Random random) {
         int hatch = state.getValue(HATCH);
         if (hatch < 2) {
-            level.playSound(null, pos, SoundEvents.TURTLE_EGG_CRACK, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+            level.playSound(null, pos, fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_EGG_CRACK.get(), SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             level.setBlock(pos, state.setValue(HATCH, hatch + 1), 2);
             int hatchTime = hatchBoost(level, pos) ? BOOSTED_HATCH_TIME_TICKS : REGULAR_HATCH_TIME_TICKS;
             level.getBlockTicks().scheduleTick(pos, this, hatchTime / 3 + random.nextInt(300));
         } else {
-            level.playSound(null, pos, SoundEvents.TURTLE_EGG_HATCH, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+            level.playSound(null, pos, fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_EGG_HATCH.get(), SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             level.destroyBlock(pos, false);
             SnifferEntity sniffer = ModEntityTypes.SNIFFER.get().create(level);
             if (sniffer != null) {

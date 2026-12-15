@@ -1,0 +1,69 @@
+{
+  "name": "onetwenty:trail_ruins/roads",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/long_road_end",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/road_end_1",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/road_section_1",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/road_section_2",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/road_section_3",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/road_section_4",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwenty:trail_ruins/roads/road_spacer_1",
+        "processors": "onetwenty:trail_ruins_roads_archaeology",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

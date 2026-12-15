@@ -15,9 +15,13 @@
     "onetwenty:rib_nether_bridge",
     "onetwenty:eye_stronghold_library",
     "onetwenty:spire_end_city_treasure",
-    "onetwenty:wayfinder_village_cartographer",
-    "onetwenty:raiser_village_mason",
-    "onetwenty:shaper_village_toolsmith",
-    "onetwenty:host_village_tannery"
+    "onetwenty:netherite_upgrade_bastion_bridge",
+    "onetwenty:netherite_upgrade_bastion_hoglin_stable",
+    "onetwenty:snout_bastion_bridge",
+    "onetwenty:snout_bastion_hoglin_stable",
+    "onetwenty:snout_bastion_other",
+    "onetwenty:coast_shipwreck_map",
+    "onetwenty:coast_shipwreck_supply",
+    "onetwenty:eye_stronghold_corridor"
   ]
 }

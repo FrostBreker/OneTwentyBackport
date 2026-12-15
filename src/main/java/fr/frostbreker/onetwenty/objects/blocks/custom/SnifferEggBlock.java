@@ -59,12 +59,12 @@ public class SnifferEggBlock extends Block {
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int hatch = state.getValue(HATCH);
         if (hatch < 2) {
-            level.playSound(null, pos, SoundEvents.TURTLE_EGG_CRACK, SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+            level.playSound(null, pos, fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_EGG_CRACK.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             level.setBlock(pos, state.setValue(HATCH, hatch + 1), 2);
             int hatchTime = hatchBoost(level, pos) ? BOOSTED_HATCH_TIME_TICKS : REGULAR_HATCH_TIME_TICKS;
             level.scheduleTick(pos, this, hatchTime / 3 + random.nextInt(300));
         } else {
-            level.playSound(null, pos, SoundEvents.TURTLE_EGG_HATCH, SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+            level.playSound(null, pos, fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_EGG_HATCH.get(), SoundSource.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             level.destroyBlock(pos, false);
             SnifferEntity sniffer = ModEntityTypes.SNIFFER.get().create(level);
             if (sniffer != null) {

@@ -5,7 +5,11 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "onetwenty.refmap.json",
   "mixins": [
-    "OverworldBiomeBuilderMixin"
+    "OverworldBiomeBuilderMixin",
+    "StructureStartMixin",
+    "DesertWellFeatureMixin",
+    "DesertPyramidPieceMixin",
+    "StructureTemplateMixin"
   ],
   "client": [],
   "injectors": {

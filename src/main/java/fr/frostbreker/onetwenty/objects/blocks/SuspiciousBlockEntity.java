@@ -1,19 +1,20 @@
 package fr.frostbreker.onetwenty.objects.blocks;
 
-import fr.frostbreker.onetwenty.init.ModBlocks;
-import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.objects.blocks.custom.SuspiciousBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -31,6 +32,9 @@ public class SuspiciousBlockEntity extends BlockEntity {
     private long brushCountResetsAtTick = 0L;
     private long coolDownEndsAtTick = 0L;
     private ItemStack item = ItemStack.EMPTY;
+    @Nullable
+    private ResourceLocation lootTable;
+    private long lootTableSeed;
 
     public SuspiciousBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SUSPICIOUS_BLOCK.get(), pos, state);
@@ -40,7 +44,7 @@ public class SuspiciousBlockEntity extends BlockEntity {
         this.brushCountResetsAtTick = gameTime + BRUSH_RESET_TICKS;
         if (gameTime >= this.coolDownEndsAtTick && this.level instanceof ServerLevel) {
             this.coolDownEndsAtTick = gameTime + BRUSH_COOLDOWN_TICKS;
-            this.unpackLoot();
+            this.unpackLoot(player);
             int prevStage = this.getCompletionState();
             if (++this.brushCount >= REQUIRED_BRUSHES_TO_BREAK) {
                 this.brushingCompleted(player, hitDirection);
@@ -80,48 +84,28 @@ public class SuspiciousBlockEntity extends BlockEntity {
         }
     }
 
-    private void unpackLoot() {
-        if (!this.item.isEmpty() || this.level == null || this.level.isClientSide) {
-            return;
-        }
-        RandomSource random = this.level.getRandom();
-        boolean isGravel = this.getBlockState().is(ModBlocks.SUSPICIOUS_GRAVEL.get());
-        this.item = rollArchaeologyItem(random, isGravel);
+    /** Vanilla: worldgen gives the block a loot table; a block without one (player-placed) holds nothing. */
+    public void setLootTable(ResourceLocation lootTable, long seed) {
+        this.lootTable = lootTable;
+        this.lootTableSeed = seed;
         this.setChanged();
     }
 
-    private static ItemStack rollArchaeologyItem(RandomSource random, boolean isGravel) {
-        int roll = random.nextInt(100);
-        if (roll < 35) {
-            // Pottery Sherd
-            List<Item> sherds = ModItems.getAllPotterySherds();
-            if (!sherds.isEmpty()) {
-                return new ItemStack(sherds.get(random.nextInt(sherds.size())));
-            }
+    private void unpackLoot(Player player) {
+        if (this.lootTable == null || this.level == null || this.level.isClientSide || this.level.getServer() == null) {
+            return;
         }
-        if (!isGravel && roll < 45) {
-            return new ItemStack(ModBlocks.SNIFFER_EGG.get());
-        }
-        if (isGravel) {
-            if (roll < 42) {
-                return new ItemStack(ModItems.MUSIC_DISC_RELIC.get());
-            }
-            if (roll < 52) {
-                Item[] trailTrims = new Item[]{
-                        ModItems.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
-                        ModItems.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
-                        ModItems.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
-                        ModItems.HOST_ARMOR_TRIM_SMITHING_TEMPLATE.get()
-                };
-                return new ItemStack(trailTrims[random.nextInt(trailTrims.length)]);
-            }
-        }
-        Item[] commonLoot = new Item[]{
-                Items.EMERALD, Items.DIAMOND, Items.GOLD_NUGGET, Items.BRICK,
-                Items.COAL, Items.WHEAT, Items.WOODEN_HOE, Items.CANDLE,
-                Items.TERRACOTTA, Items.CLAY_BALL
-        };
-        return new ItemStack(commonLoot[random.nextInt(commonLoot.length)]);
+        LootTable table = this.level.getServer().getLootTables().get(this.lootTable);
+        LootContext context = new LootContext.Builder((ServerLevel) this.level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.worldPosition))
+                .withLuck(player.getLuck())
+                .withParameter(LootContextParams.THIS_ENTITY, player)
+                .withOptionalRandomSeed(this.lootTableSeed)
+                .create(LootContextParamSets.CHEST);
+        List<ItemStack> items = table.getRandomItems(context);
+        this.item = items.isEmpty() ? ItemStack.EMPTY : items.get(0);
+        this.lootTable = null;
+        this.setChanged();
     }
 
     private void brushingCompleted(Player player, Direction hitDirection) {
@@ -165,6 +149,8 @@ public class SuspiciousBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        this.lootTable = tag.contains("LootTable", 8) ? new ResourceLocation(tag.getString("LootTable")) : null;
+        this.lootTableSeed = tag.getLong("LootTableSeed");
         if (tag.contains("item", 10)) {
             this.item = ItemStack.of(tag.getCompound("item"));
         } else {
@@ -175,6 +161,10 @@ public class SuspiciousBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        if (this.lootTable != null) {
+            tag.putString("LootTable", this.lootTable.toString());
+            if (this.lootTableSeed != 0L) tag.putLong("LootTableSeed", this.lootTableSeed);
+        }
         if (!this.item.isEmpty()) {
             tag.put("item", this.item.save(new CompoundTag()));
         }

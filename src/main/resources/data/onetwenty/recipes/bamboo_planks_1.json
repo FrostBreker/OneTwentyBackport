@@ -1,13 +1,10 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "key": {
-    "#": {
-      "item": "onetwenty:bamboo_block"
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "onetwenty:bamboo_blocks"
     }
-  },
-  "pattern": [
-    "#"
   ],
   "result": {
     "item": "onetwenty:bamboo_planks",

@@ -90,15 +90,11 @@ public class ModConfiguredFeatures {
                                         new SimpleBlockConfiguration(new WeightedStateProvider(stateList.build())))));
             });
 
-    public static final RegistryObject<ConfiguredFeature<?, ?>> SUSPICIOUS_SAND_ORE =
-            CONFIGURED_FEATURES.register("suspicious_sand_ore", () -> new ConfiguredFeature<>(Feature.ORE,
-                    new OreConfiguration(new BlockMatchTest(Blocks.SAND), ModBlocks.SUSPICIOUS_SAND.get().defaultBlockState(), 4)));
-
-    public static final RegistryObject<ConfiguredFeature<?, ?>> SUSPICIOUS_GRAVEL_ORE =
-            CONFIGURED_FEATURES.register("suspicious_gravel_ore", () -> new ConfiguredFeature<>(Feature.ORE,
-                    new OreConfiguration(new BlockMatchTest(Blocks.GRAVEL), ModBlocks.SUSPICIOUS_GRAVEL.get().defaultBlockState(), 4)));
+    public static final DeferredRegister<Feature<?>> FEATURES =
+            DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.FEATURES, Reference.MODID);
 
     public static void register(IEventBus eventBus) {
+        FEATURES.register(eventBus);
         CONFIGURED_FEATURES.register(eventBus);
     }
 }

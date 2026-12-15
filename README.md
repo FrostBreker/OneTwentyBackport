@@ -8,7 +8,7 @@
 [![Modrinth](https://img.shields.io/badge/Modrinth-Trails%20%26%20Tales-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/trailstales-backport)
 [![Requires](https://img.shields.io/badge/Requires-FrostBackportLib%201.0.0+-3B82F6?style=for-the-badge)](https://github.com/FrostBreker/FrostBackportLib)
 
-**OneTwentyBackport** (`onetwenty`) brings the **Minecraft 1.20 _Trails & Tales_** update to older versions of Minecraft Forge (`1.19.4`, `1.19.2`, `1.18.2`, `1.16.5`, and `1.12.2`) as part of the **FrostBackport Ecosystem**.
+**OneTwentyBackport** (`onetwenty`) brings the **Minecraft 1.20 _Trails & Tales_** update to older versions of Minecraft Forge (`1.19.2`, `1.18.2`, `1.16.5`, and `1.12.2`) as part of the **FrostBackport Ecosystem**.
 
 ---
 
@@ -16,7 +16,6 @@
 
 | Branch / Minecraft | Latest Version | Loader | Java | Required Library | Status |
 | :--- | :---: | :--- | :---: | :---: | :---: |
-| [`1.19.4`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.4) | `1.0.2` | Forge 45.x (rec. `45.4.0`) | 17 | *None (standalone)* | ✅ Supported |
 | [`1.19.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.2) | `2.0.0` | Forge 43.x (rec. `43.5.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
 | [`1.18.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.18.2) | `2.0.0` | Forge 40.x (rec. `40.2.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
 | [`1.16.5`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.16.5) | `2.0.0` | Forge 36.x (rec. `36.2.39`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |

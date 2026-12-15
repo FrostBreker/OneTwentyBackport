@@ -36,6 +36,30 @@ import java.util.EnumSet;
 
 public class SnifferEntity extends Animal {
     private int digCooldown = 200;
+    /** Vanilla: a sniffer remembers the last 20 spots it dug and never digs them again. */
+    private final java.util.List<BlockPos> exploredPositions = new java.util.ArrayList<>();
+
+    private void storeExplored(BlockPos pos) {
+        this.exploredPositions.add(pos.immutable());
+        if (this.exploredPositions.size() > 20) this.exploredPositions.remove(0);
+    }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        long[] explored = new long[this.exploredPositions.size()];
+        for (int i = 0; i < explored.length; i++) explored[i] = this.exploredPositions.get(i).asLong();
+        tag.putLongArray("ExploredPositions", explored);
+        tag.putInt("DigCooldown", this.digCooldown);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.exploredPositions.clear();
+        for (long l : tag.getLongArray("ExploredPositions")) this.exploredPositions.add(BlockPos.of(l));
+        if (tag.contains("DigCooldown")) this.digCooldown = tag.getInt("DigCooldown");
+    }
 
     public SnifferEntity(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -44,7 +68,7 @@ public class SnifferEntity extends Animal {
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 14.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.12D);
+                .add(Attributes.MOVEMENT_SPEED, 0.1D);
     }
 
     @Override
@@ -93,6 +117,9 @@ public class SnifferEntity extends Animal {
         if (this.isBaby() || this.digCooldown > 0 || !this.isOnGround()) {
             return false;
         }
+        if (this.exploredPositions.contains(this.blockPosition().below())) {
+            return false;
+        }
         BlockState below = this.level.getBlockState(this.blockPosition().below());
         return below.is(Blocks.GRASS_BLOCK) || below.is(Blocks.DIRT) || below.is(Blocks.PODZOL)
                 || below.is(Blocks.COARSE_DIRT) || below.is(Blocks.ROOTED_DIRT)
@@ -101,17 +128,17 @@ public class SnifferEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PANDA_AMBIENT;
+        return fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_IDLE.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.PANDA_HURT;
+        return fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PANDA_DEATH;
+        return fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_DEATH.get();
     }
 
     static class SnifferDigGoal extends Goal {
@@ -159,7 +186,8 @@ public class SnifferEntity extends Animal {
                 drop.setDefaultPickUpDelay();
                 this.sniffer.level.addFreshEntity(drop);
                 this.sniffer.playSound(SoundEvents.ITEM_PICKUP, 0.8F, 1.0F);
-                this.sniffer.digCooldown = 2400; // ~2 min cooldown
+                this.sniffer.storeExplored(this.sniffer.blockPosition().below());
+                this.sniffer.digCooldown = 9600; // vanilla: 8 minutes between digs
             }
         }
     }

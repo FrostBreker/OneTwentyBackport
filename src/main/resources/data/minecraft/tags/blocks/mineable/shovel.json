@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-
+    "onetwenty:suspicious_sand",
+    "onetwenty:suspicious_gravel"
   ]
 }

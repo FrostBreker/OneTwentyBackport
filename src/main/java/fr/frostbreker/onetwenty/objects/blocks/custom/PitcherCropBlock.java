@@ -73,7 +73,9 @@ public class PitcherCropBlock extends CropBlock {
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
-        if (level.getRawBrightness(pos, 0) >= 9 && random.nextInt(5) == 0) {
+        // Vanilla PitcherCropBlock: chance 1 / (25 / growthSpeed + 1) per random tick, needs light 8
+        float speed = getGrowthSpeed(this, level, pos);
+        if (level.getRawBrightness(pos, 0) >= 8 && random.nextInt((int) (25.0F / speed) + 1) == 0) {
             this.growCrops(level, pos, state);
         }
     }

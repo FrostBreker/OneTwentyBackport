@@ -15,7 +15,9 @@
                 {
                   "condition": "minecraft:block_state_property",
                   "block": "onetwenty:pink_petals",
-                  "properties": { "flower_amount": "2" }
+                  "properties": {
+                    "flower_amount": "2"
+                  }
                 }
               ]
             },
@@ -26,7 +28,9 @@
                 {
                   "condition": "minecraft:block_state_property",
                   "block": "onetwenty:pink_petals",
-                  "properties": { "flower_amount": "3" }
+                  "properties": {
+                    "flower_amount": "3"
+                  }
                 }
               ]
             },
@@ -37,15 +41,17 @@
                 {
                   "condition": "minecraft:block_state_property",
                   "block": "onetwenty:pink_petals",
-                  "properties": { "flower_amount": "4" }
+                  "properties": {
+                    "flower_amount": "4"
+                  }
                 }
               ]
+            },
+            {
+              "function": "minecraft:explosion_decay"
             }
           ]
         }
-      ],
-      "conditions": [
-        { "condition": "minecraft:survives_explosion" }
       ]
     }
   ]

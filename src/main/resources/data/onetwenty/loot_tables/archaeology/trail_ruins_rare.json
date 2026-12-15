@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:burn_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:danger_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:friend_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:heart_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:heartbreak_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:howl_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:sheaf_pottery_sherd"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:wayfinder_armor_trim_smithing_template"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:raiser_armor_trim_smithing_template"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:shaper_armor_trim_smithing_template"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:host_armor_trim_smithing_template"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "onetwenty:music_disc_relic"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

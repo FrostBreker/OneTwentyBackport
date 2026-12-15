@@ -6,7 +6,11 @@
   "refmap": "onetwenty.refmap.json",
   "mixins": [
     "OverworldBiomeBuilderMixin",
-    "TrunkPlacerTypeInvoker"
+    "TrunkPlacerTypeInvoker",
+    "StructureStartMixin",
+    "DesertWellFeatureMixin",
+    "DesertPyramidPieceMixin",
+    "StructureTemplateMixin"
   ],
   "client": [],
   "injectors": {

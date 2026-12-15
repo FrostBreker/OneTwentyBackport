@@ -18,7 +18,7 @@ plugins {
 
 apply plugin: 'org.spongepowered.mixin'
 
-version = '2.0.0-1.18.2'
+version = '2.0.1-1.18.2'
 group = 'fr.frostbreker.onetwenty' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'onetwenty'
 
@@ -145,7 +145,7 @@ dependencies {
     // that the dep is a ForgeGradle 'patcher' dependency, and its patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
     minecraft 'net.minecraftforge:forge:1.18.2-40.2.0'
-    implementation fg.deobf("fr.frostbreker.frostbackport:frostbackport-1.18.2-forge:1.0.0-1.18.2")
+    implementation fg.deobf("fr.frostbreker.frostbackport:frostbackport-1.18.2-forge:1.0.1-1.18.2")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     // Real mod deobf dependency examples - these get remapped to your current mappings

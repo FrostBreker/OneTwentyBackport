@@ -47,18 +47,18 @@ public class CamelEntity extends AbstractHorse {
     public static AttributeSupplier.Builder createAttributes() {
         return createBaseHorseAttributes()
                 .add(Attributes.MAX_HEALTH, 32.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.19D)
+                .add(Attributes.MOVEMENT_SPEED, 0.09D)
                 .add(Attributes.JUMP_STRENGTH, 0.42D);
     }
 
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1.4D));
+        this.goalSelector.addGoal(1, new PanicGoal(this, 4.0D));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0D, CamelEntity.class));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1D, Ingredient.of(Items.CACTUS), false));
-        this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1D));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8D));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 2.5D, Ingredient.of(Items.CACTUS), false));
+        this.goalSelector.addGoal(4, new FollowParentGoal(this, 2.5D));
+        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 2.0D));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
@@ -85,6 +85,44 @@ public class CamelEntity extends AbstractHorse {
         }
         if (this.isVehicle() && this.isCamelSitting()) {
             this.setCamelSitting(false);
+        }
+        if (!this.level.isClientSide) {
+            updateSprintBoost();
+            updateRandomSitting();
+        }
+    }
+
+    private static final java.util.UUID SPRINT_ID = java.util.UUID.fromString("5b0f3a2e-6c1d-4a49-9a3d-7f1f2b7c0c11");
+    private int sitTicks;
+
+    /** Vanilla: a ridden camel walks at 0.09 and gets +0.1 while the rider sprints. */
+    private void updateSprintBoost() {
+        net.minecraft.world.entity.ai.attributes.AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) return;
+        boolean sprint = this.getControllingPassenger() instanceof net.minecraft.world.entity.player.Player
+                && ((net.minecraft.world.entity.player.Player) this.getControllingPassenger()).isSprinting() && this.dashCooldown <= 0;
+        boolean has = speed.getModifier(SPRINT_ID) != null;
+        if (sprint && !has) {
+            speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SPRINT_ID, "Camel sprint", 0.1D, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+        } else if (!sprint && has) {
+            speed.removeModifier(SPRINT_ID);
+        }
+    }
+
+    /** Vanilla camels sit down from time to time when idle and stand up when disturbed. */
+    private void updateRandomSitting() {
+        if (this.isVehicle() || this.isLeashed() || this.hurtTime > 0 || !this.isOnGround()) {
+            if (this.isCamelSitting()) this.setCamelSitting(false);
+            this.sitTicks = 0;
+            return;
+        }
+        if (this.isCamelSitting()) {
+            this.getNavigation().stop();
+            if (--this.sitTicks <= 0) this.setCamelSitting(false);
+        } else if (this.random.nextInt(1200) == 0) {
+            this.setCamelSitting(true);
+            this.sitTicks = 400 + this.random.nextInt(800);
+            this.getNavigation().stop();
         }
     }
 
@@ -175,17 +213,17 @@ public class CamelEntity extends AbstractHorse {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.LLAMA_AMBIENT;
+        return fr.frostbreker.onetwenty.init.ModSounds.CAMEL_AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.LLAMA_HURT;
+        return fr.frostbreker.onetwenty.init.ModSounds.CAMEL_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.LLAMA_DEATH;
+        return fr.frostbreker.onetwenty.init.ModSounds.CAMEL_DEATH.get();
     }
 
     @Override

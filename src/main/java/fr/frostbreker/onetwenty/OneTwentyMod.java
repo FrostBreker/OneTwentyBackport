@@ -62,6 +62,12 @@ import org.slf4j.Logger;
 
 @Mod(Reference.MODID)
 public class OneTwentyMod {
+    public static final net.minecraft.world.item.CreativeModeTab TAB = new net.minecraft.world.item.CreativeModeTab("onetwenty") {
+        @Override
+        public net.minecraft.world.item.ItemStack makeIcon() {
+            return new net.minecraft.world.item.ItemStack(ModBlocks.CHERRY_SAPLING.get());
+        }
+    };
     public static final String MOD_ID = Reference.MODID;
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -85,6 +91,7 @@ public class OneTwentyMod {
         ModConfiguredFeatures.register(modEventBus);
         ModPlacedFeatures.register(modEventBus);
         ModBiomes.register(modEventBus);
+        fr.frostbreker.onetwenty.world.archaeology.TrailRuins.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::registerAttributes);

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-
+    "onetwenty:cherry_leaves",
+    "onetwenty:calibrated_sculk_sensor"
   ]
 }

@@ -164,5 +164,6 @@
   "advancements.onetwenty.trim_armor.title": "Un nouveau look",
   "advancements.onetwenty.trim_armor.description": "Obtenez un modèle de forge d'ornement d'armure",
   "advancements.onetwenty.power_of_books.title": "Le pouvoir des livres",
-  "advancements.onetwenty.power_of_books.description": "Fabriquez une bibliothèque sculptée"
+  "advancements.onetwenty.power_of_books.description": "Fabriquez une bibliothèque sculptée",
+  "itemGroup.onetwenty": "OneTwenty (1.20)"
 }

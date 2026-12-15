@@ -1,0 +1,10 @@
+{
+  "type": "onetwenty:trail_ruins",
+  "config": {
+    "start_pool": "onetwenty:trail_ruins/tower",
+    "size": 7
+  },
+  "biomes": "#onetwenty:has_structure/trail_ruins",
+  "adapt_noise": false,
+  "spawn_overrides": {}
+}

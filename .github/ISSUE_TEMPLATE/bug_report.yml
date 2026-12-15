@@ -8,7 +8,6 @@ body:
     attributes:
       label: Minecraft Version
       options:
-        - "1.19.4"
         - "1.19.2"
         - "1.18.2"
         - "1.16.5"

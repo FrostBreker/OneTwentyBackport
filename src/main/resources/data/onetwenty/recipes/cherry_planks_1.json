@@ -1,17 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "building",
-  "key": {
-    "#": {
-      "item": "onetwenty:cherry_log"
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "onetwenty:cherry_logs"
     }
-  },
-  "pattern": [
-    "#"
   ],
   "result": {
     "item": "onetwenty:cherry_planks",
     "count": 4
-
   }
 }

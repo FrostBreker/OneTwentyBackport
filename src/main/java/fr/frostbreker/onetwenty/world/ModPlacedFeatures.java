@@ -33,25 +33,6 @@ public class ModPlacedFeatures {
                             BiomeFilter.biome()
                     )));
 
-    public static final RegistryObject<PlacedFeature> SUSPICIOUS_SAND_PLACED = PLACED_FEATURES.register("suspicious_sand_placed",
-            () -> new PlacedFeature(ModConfiguredFeatures.SUSPICIOUS_SAND_ORE.getHolder().get(),
-                    List.of(
-                            CountPlacement.of(3),
-                            InSquarePlacement.spread(),
-                            HeightRangePlacement.uniform(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(40),
-                                    net.minecraft.world.level.levelgen.VerticalAnchor.absolute(90)),
-                            BiomeFilter.biome()
-                    )));
-
-    public static final RegistryObject<PlacedFeature> SUSPICIOUS_GRAVEL_PLACED = PLACED_FEATURES.register("suspicious_gravel_placed",
-            () -> new PlacedFeature(ModConfiguredFeatures.SUSPICIOUS_GRAVEL_ORE.getHolder().get(),
-                    List.of(
-                            CountPlacement.of(3),
-                            InSquarePlacement.spread(),
-                            HeightRangePlacement.uniform(net.minecraft.world.level.levelgen.VerticalAnchor.absolute(30),
-                                    net.minecraft.world.level.levelgen.VerticalAnchor.absolute(90)),
-                            BiomeFilter.biome()
-                    )));
 
     public static void register(IEventBus eventBus) {
         PLACED_FEATURES.register(eventBus);

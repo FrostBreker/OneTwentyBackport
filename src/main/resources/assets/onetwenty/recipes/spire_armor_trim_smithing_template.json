@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:trims"
+    }
+  ],
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "onetwenty:spire_armor_trim_smithing_template"
+    },
+    "C": {
+      "item": "minecraft:purpur_block"
+    }
+  },
+  "result": {
+    "item": "onetwenty:spire_armor_trim_smithing_template",
+    "count": 2
+  }
+}

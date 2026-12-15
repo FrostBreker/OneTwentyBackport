@@ -1,0 +1,50 @@
+{
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "onetwenty:archer_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:miner_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:prize_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:skull_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:diamond",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:tnt",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gunpowder",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

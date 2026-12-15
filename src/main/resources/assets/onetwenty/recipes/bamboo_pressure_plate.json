@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:bamboo_wood"
+    }
+  ],
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwenty:bamboo_planks"
+    }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_pressure_plate",
+    "count": 1
+  }
+}

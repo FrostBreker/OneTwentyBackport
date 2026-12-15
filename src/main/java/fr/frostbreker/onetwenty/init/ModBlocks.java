@@ -25,6 +25,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBlock;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -70,8 +71,8 @@ public final class ModBlocks {
     public static final Block BAMBOO_PRESSURE_PLATE = add(new BlockPressurePlate120("bamboo_pressure_plate"));
     public static final Block BAMBOO_BUTTON = add(new BlockButton120("bamboo_button"));
 
-    public static final Block SUSPICIOUS_SAND = add(new BlockSuspicious("suspicious_sand", SoundType.SAND));
-    public static final Block SUSPICIOUS_GRAVEL = add(new BlockSuspicious("suspicious_gravel", SoundType.GROUND));
+    public static final Block SUSPICIOUS_SAND = add(new BlockSuspicious("suspicious_sand", SoundType.SAND, Blocks.SAND));
+    public static final Block SUSPICIOUS_GRAVEL = add(new BlockSuspicious("suspicious_gravel", SoundType.GROUND, Blocks.GRAVEL));
     public static final Block DECORATED_POT = add(new BlockDecoratedPot());
     public static final Block CHISELED_BOOKSHELF = add(new BlockChiseledBookshelf());
     public static final Block SNIFFER_EGG = add(new BlockSnifferEgg());

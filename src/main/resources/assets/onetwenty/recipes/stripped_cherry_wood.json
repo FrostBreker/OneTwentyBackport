@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:cherry_grove"
+    }
+  ],
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwenty:stripped_cherry_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "onetwenty:stripped_cherry_wood"
+  }
+}

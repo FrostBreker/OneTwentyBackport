@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '5.1.+'
 }
 
-version = '2.0.0-1.12.2'
+version = '2.0.1-1.12.2'
 group = 'fr.frostbreker.onetwenty'
 archivesBaseName = 'onetwenty'
 
@@ -35,7 +35,7 @@ repositories {
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
-    implementation fg.deobf('fr.frostbreker.frostbackport:frostbackport-1.12.2-forge:1.0.0-1.12.2')
+    implementation fg.deobf('fr.frostbreker.frostbackport:frostbackport-1.12.2-forge:1.0.1-1.12.2')
 }
 
 configurations.configureEach {

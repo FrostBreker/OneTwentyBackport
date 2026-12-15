@@ -46,6 +46,8 @@ public final class ClientSetup {
                 m -> new RenderLiving<EntitySniffer>(m, new ModelSniffer(), 0.9F) {
                     @Override protected ResourceLocation getEntityTexture(EntitySniffer entity) { return SNIFFER_TEX; }
                 });
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(
+                fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign.class, new TileEntityHangingSignRenderer());
     }
 
     public static void registerArmorTrimLayers() {

@@ -1,0 +1,423 @@
+{
+  "block.sniffer_egg.crack": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_crack1",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_crack2",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_crack3",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_crack4",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_crack5",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.sniffer_egg.crack"
+  },
+  "block.sniffer_egg.hatch": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_break1",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:mob/turtle/egg/egg_break2",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.sniffer_egg.hatch"
+  },
+  "block.sniffer_egg.plop": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/chicken/plop",
+        "pitch": 0.6
+      },
+      {
+        "name": "onetwenty:mob/chicken/plop",
+        "pitch": 0.7
+      },
+      {
+        "name": "onetwenty:mob/chicken/plop",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.sniffer_egg.plop"
+  },
+  "entity.camel.ambient": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/ambient1",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient2",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient3",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient4",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient5",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient6",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient7",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/ambient8",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.ambient"
+  },
+  "entity.camel.dash": {
+    "sounds": [
+      "onetwenty:mob/camel/dash1",
+      "onetwenty:mob/camel/dash2",
+      "onetwenty:mob/camel/dash3",
+      "onetwenty:mob/camel/dash4",
+      "onetwenty:mob/camel/dash5",
+      "onetwenty:mob/camel/dash6"
+    ],
+    "subtitle": "subtitles.entity.camel.dash"
+  },
+  "entity.camel.dash_ready": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/dash_ready1",
+        "volume": 0.25
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.dash_ready"
+  },
+  "entity.camel.death": {
+    "sounds": [
+      "onetwenty:mob/camel/death1",
+      "onetwenty:mob/camel/death2"
+    ],
+    "subtitle": "subtitles.entity.camel.death"
+  },
+  "entity.camel.eat": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/eat1",
+        "volume": 0.2
+      },
+      {
+        "name": "onetwenty:mob/camel/eat2",
+        "volume": 0.2
+      },
+      {
+        "name": "onetwenty:mob/camel/eat3",
+        "volume": 0.2
+      },
+      {
+        "name": "onetwenty:mob/camel/eat4",
+        "volume": 0.2
+      },
+      {
+        "name": "onetwenty:mob/camel/eat5",
+        "volume": 0.2
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.eat"
+  },
+  "entity.camel.hurt": {
+    "sounds": [
+      "onetwenty:mob/camel/hurt1",
+      "onetwenty:mob/camel/hurt2",
+      "onetwenty:mob/camel/hurt3",
+      "onetwenty:mob/camel/hurt4"
+    ],
+    "subtitle": "subtitles.entity.camel.hurt"
+  },
+  "entity.camel.saddle": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.saddle",
+        "pitch": 0.8,
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.saddle"
+  },
+  "entity.camel.sit": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/sit1",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/sit2",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/sit3",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/sit4",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.sit"
+  },
+  "entity.camel.stand": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/stand1",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/stand2",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/stand3",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/stand4",
+        "volume": 0.3
+      },
+      {
+        "name": "onetwenty:mob/camel/stand5",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.stand"
+  },
+  "entity.camel.step": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/step1",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/step2",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/step3",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/step4",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/step5",
+        "volume": 0.5
+      },
+      {
+        "name": "onetwenty:mob/camel/step6",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.step"
+  },
+  "entity.camel.step_sand": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/camel/step_sand1",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/step_sand2",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/step_sand3",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/step_sand4",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/step_sand5",
+        "volume": 0.45
+      },
+      {
+        "name": "onetwenty:mob/camel/step_sand6",
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.entity.camel.step_sand"
+  },
+  "entity.sniffer.death": {
+    "sounds": [
+      "onetwenty:mob/sniffer/death1",
+      "onetwenty:mob/sniffer/death2"
+    ],
+    "subtitle": "subtitles.entity.sniffer.death"
+  },
+  "entity.sniffer.digging": {
+    "sounds": [
+      "onetwenty:mob/sniffer/longdig1",
+      "onetwenty:mob/sniffer/longdig2"
+    ],
+    "subtitle": "subtitles.entity.sniffer.digging"
+  },
+  "entity.sniffer.digging_stop": {
+    "sounds": [
+      "onetwenty:mob/sniffer/digging_stop1",
+      "onetwenty:mob/sniffer/digging_stop2"
+    ],
+    "subtitle": "subtitles.entity.sniffer.digging_stop"
+  },
+  "entity.sniffer.drop_seed": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/pop",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:random/pop",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:random/pop",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.sniffer.drop_seed"
+  },
+  "entity.sniffer.eat": {
+    "sounds": [
+      {
+        "name": "onetwenty:mob/sniffer/eat1",
+        "volume": 0.7
+      },
+      {
+        "name": "onetwenty:mob/sniffer/eat2",
+        "volume": 0.7
+      },
+      {
+        "name": "onetwenty:mob/sniffer/eat3",
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.entity.sniffer.eat"
+  },
+  "entity.sniffer.happy": {
+    "sounds": [
+      "onetwenty:mob/sniffer/happy1",
+      "onetwenty:mob/sniffer/happy2",
+      "onetwenty:mob/sniffer/happy3",
+      "onetwenty:mob/sniffer/happy4",
+      "onetwenty:mob/sniffer/happy5"
+    ],
+    "subtitle": "subtitles.entity.sniffer.happy"
+  },
+  "entity.sniffer.hurt": {
+    "sounds": [
+      "onetwenty:mob/sniffer/hurt1",
+      "onetwenty:mob/sniffer/hurt2",
+      "onetwenty:mob/sniffer/hurt3"
+    ],
+    "subtitle": "subtitles.entity.sniffer.hurt"
+  },
+  "entity.sniffer.idle": {
+    "sounds": [
+      "onetwenty:mob/sniffer/idle1",
+      "onetwenty:mob/sniffer/idle2",
+      "onetwenty:mob/sniffer/idle3",
+      "onetwenty:mob/sniffer/idle4",
+      "onetwenty:mob/sniffer/idle5",
+      "onetwenty:mob/sniffer/idle6",
+      "onetwenty:mob/sniffer/idle7",
+      "onetwenty:mob/sniffer/idle8",
+      "onetwenty:mob/sniffer/idle9",
+      "onetwenty:mob/sniffer/idle10",
+      "onetwenty:mob/sniffer/idle11"
+    ],
+    "subtitle": "subtitles.entity.sniffer.idle"
+  },
+  "entity.sniffer.scenting": {
+    "sounds": [
+      "onetwenty:mob/sniffer/scenting1",
+      "onetwenty:mob/sniffer/scenting2",
+      "onetwenty:mob/sniffer/scenting3"
+    ],
+    "subtitle": "subtitles.entity.sniffer.scenting"
+  },
+  "entity.sniffer.searching": {
+    "sounds": [
+      "onetwenty:mob/sniffer/searching1",
+      {
+        "name": "onetwenty:mob/sniffer/searching1",
+        "volume": 0.8
+      },
+      "onetwenty:mob/sniffer/searching2",
+      {
+        "name": "onetwenty:mob/sniffer/searching2",
+        "volume": 0.8
+      },
+      "onetwenty:mob/sniffer/searching3",
+      {
+        "name": "onetwenty:mob/sniffer/searching3",
+        "volume": 0.8
+      },
+      "onetwenty:mob/sniffer/searching4",
+      {
+        "name": "onetwenty:mob/sniffer/searching4",
+        "volume": 0.8
+      },
+      "onetwenty:mob/sniffer/searching5",
+      {
+        "name": "onetwenty:mob/sniffer/searching5",
+        "volume": 0.8
+      },
+      "onetwenty:mob/sniffer/searching6",
+      {
+        "name": "onetwenty:mob/sniffer/searching6",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.entity.sniffer.searching"
+  },
+  "entity.sniffer.sniffing": {
+    "sounds": [
+      "onetwenty:mob/sniffer/sniffing1",
+      "onetwenty:mob/sniffer/sniffing2",
+      "onetwenty:mob/sniffer/sniffing3"
+    ],
+    "subtitle": "subtitles.entity.sniffer.sniffing"
+  },
+  "entity.sniffer.step": {
+    "sounds": [
+      "onetwenty:mob/sniffer/step1",
+      "onetwenty:mob/sniffer/step2",
+      "onetwenty:mob/sniffer/step3",
+      "onetwenty:mob/sniffer/step4",
+      "onetwenty:mob/sniffer/step5",
+      "onetwenty:mob/sniffer/step6"
+    ],
+    "subtitle": "subtitles.entity.sniffer.step"
+  }
+}

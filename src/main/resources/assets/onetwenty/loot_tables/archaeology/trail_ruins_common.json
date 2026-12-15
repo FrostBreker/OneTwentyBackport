@@ -1,0 +1,217 @@
+{
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "minecraft:wheat",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "minecraft:wooden_hoe",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "minecraft:clay",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "minecraft:brick",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "minecraft:dye",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 11
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:dye",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:dye",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 12
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:dye",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 15
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:dye",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 6
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 11
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 3
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 14
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 4
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stained_glass_pane",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_data",
+              "data": 10
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:spruce_hanging_sign",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:oak_hanging_sign",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:gold_nugget",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:coal",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:wheat_seeds",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:beetroot_seeds",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:deadbush",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:flower_pot",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:string",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:lead",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

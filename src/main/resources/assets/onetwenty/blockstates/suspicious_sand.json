@@ -1,7 +1,16 @@
 {
   "variants": {
-    "normal": {
+    "dusted=0": {
       "model": "onetwenty:suspicious_sand"
+    },
+    "dusted=1": {
+      "model": "onetwenty:suspicious_sand_1"
+    },
+    "dusted=2": {
+      "model": "onetwenty:suspicious_sand_2"
+    },
+    "dusted=3": {
+      "model": "onetwenty:suspicious_sand_3"
     }
   }
 }

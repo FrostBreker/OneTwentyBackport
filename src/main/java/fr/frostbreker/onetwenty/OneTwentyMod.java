@@ -2,6 +2,7 @@ package fr.frostbreker.onetwenty;
 
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
+import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.onetwenty.block.tile.TileEntityChiseledBookshelf;
 import fr.frostbreker.onetwenty.entity.EntityCamel;
 import fr.frostbreker.onetwenty.gui.ModGuiHandler;
@@ -15,10 +16,13 @@ import net.minecraft.init.Biomes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
@@ -27,8 +31,8 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = OneTwentyMod.MOD_ID, name = "OneTwentyBackport", version = "2.0.0-1.12.2",
-        acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport")
+@Mod(modid = OneTwentyMod.MOD_ID, name = "OneTwentyBackport", version = "2.0.1-1.12.2",
+        acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport@[1.0.1,)")
 public class OneTwentyMod {
     public static final String MOD_ID = "onetwenty";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
@@ -46,6 +50,8 @@ public class OneTwentyMod {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         GameRegistry.registerTileEntity(TileEntityChiseledBookshelf.class, id("chiseled_bookshelf"));
+        GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntitySuspicious.class, id("suspicious_block"));
+        GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign.class, id("hanging_sign"));
         BackportCapabilities.registerFeature("onetwenty:cherry_grove");
         BackportCapabilities.registerFeature("onetwenty:bamboo_wood");
         BackportCapabilities.registerFeature("onetwenty:archaeology");
@@ -53,31 +59,21 @@ public class OneTwentyMod {
         BackportCapabilities.registerFeature("onetwenty:trims");
         BackportCapabilities.registerFeature("onetwenty:camel");
         BackportCapabilities.registerFeature("onetwenty:sniffer");
+        // Disabled mob features stop natural spawns (handled by FrostBackportLib)
+        BackportCapabilities.bindEntity("onetwenty:camel", id("camel"));
+        BackportCapabilities.bindEntity("onetwenty:sniffer", id("sniffer"));
     }
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new ModGuiHandler());
         ModBiomes.initBiomes();
-        GameRegistry.registerWorldGenerator(new ArchaeologyWorldGen(), 8);
+        ArchaeologyWorldGen archaeology = new ArchaeologyWorldGen();
+        GameRegistry.registerWorldGenerator(archaeology, 8);
+        net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(archaeology);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(archaeology);
 
-        OreDictionary.registerOre("plankWood", ModBlocks.CHERRY_PLANKS);
-        OreDictionary.registerOre("plankWood", ModBlocks.BAMBOO_PLANKS);
-        OreDictionary.registerOre("slabWood", ModBlocks.CHERRY_SLAB);
-        OreDictionary.registerOre("slabWood", ModBlocks.BAMBOO_SLAB);
-        OreDictionary.registerOre("slabWood", ModBlocks.BAMBOO_MOSAIC_SLAB);
-        OreDictionary.registerOre("logWood", ModBlocks.CHERRY_LOG);
-        OreDictionary.registerOre("logWood", ModBlocks.STRIPPED_CHERRY_LOG);
-        OreDictionary.registerOre("logWood", ModBlocks.CHERRY_WOOD);
-        OreDictionary.registerOre("logWood", ModBlocks.STRIPPED_CHERRY_WOOD);
-        OreDictionary.registerOre("treeLeaves", ModBlocks.CHERRY_LEAVES);
-        OreDictionary.registerOre("treeSapling", ModBlocks.CHERRY_SAPLING);
-
-        for (Item sherd : ModItems.POTTERY_SHERDS) {
-            OreDictionary.registerOre("potterySherd", sherd);
-        }
         for (Item tmpl : ModItems.TRIM_TEMPLATES) {
-            OreDictionary.registerOre("trimTemplate", tmpl);
             ResourceLocation reg = tmpl.getRegistryName();
             if (reg != null) {
                 String pName = reg.getPath().replace("_armor_trim_smithing_template", "");
@@ -86,7 +82,39 @@ public class OneTwentyMod {
         }
 
         EntityRegistry.addSpawn(EntityCamel.class, 6, 1, 2, EnumCreatureType.CREATURE, Biomes.DESERT, Biomes.DESERT_HILLS);
-        LOGGER.info("OneTwentyBackport 2.0.0-1.12.2 initialized with FrostBackportLib!");
+        LOGGER.info("OneTwentyBackport 2.0.1-1.12.2 initialized with FrostBackportLib!");
+    }
+
+    /**
+     * OreDictionary entries must exist before Forge loads JSON recipes (start of init),
+     * so FrostBackportLib's oredict_present conditions can see them.
+     */
+    @Mod.EventBusSubscriber(modid = MOD_ID)
+    public static final class OreDictRegistration {
+        private OreDictRegistration() {
+        }
+
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public static void onRegisterItems(RegistryEvent.Register<Item> event) {
+            OreDictionary.registerOre("plankWood", ModBlocks.CHERRY_PLANKS);
+            OreDictionary.registerOre("plankWood", ModBlocks.BAMBOO_PLANKS);
+            OreDictionary.registerOre("slabWood", ModBlocks.CHERRY_SLAB);
+            OreDictionary.registerOre("slabWood", ModBlocks.BAMBOO_SLAB);
+            OreDictionary.registerOre("slabWood", ModBlocks.BAMBOO_MOSAIC_SLAB);
+            OreDictionary.registerOre("logWood", ModBlocks.CHERRY_LOG);
+            OreDictionary.registerOre("logWood", ModBlocks.STRIPPED_CHERRY_LOG);
+            OreDictionary.registerOre("logWood", ModBlocks.CHERRY_WOOD);
+            OreDictionary.registerOre("logWood", ModBlocks.STRIPPED_CHERRY_WOOD);
+            OreDictionary.registerOre("treeLeaves", ModBlocks.CHERRY_LEAVES);
+            OreDictionary.registerOre("treeSapling", ModBlocks.CHERRY_SAPLING);
+
+            for (Item sherd : ModItems.POTTERY_SHERDS) {
+                OreDictionary.registerOre(BackportTags.POTTERY_SHERDS, sherd);
+            }
+            for (Item tmpl : ModItems.TRIM_TEMPLATES) {
+                OreDictionary.registerOre(BackportTags.ARMOR_TRIM_TEMPLATES, tmpl);
+            }
+        }
     }
 
     @Mod.EventHandler

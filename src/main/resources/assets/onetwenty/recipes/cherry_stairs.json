@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:cherry_grove"
+    }
+  ],
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwenty:cherry_planks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "item": "onetwenty:cherry_stairs"
+  }
+}

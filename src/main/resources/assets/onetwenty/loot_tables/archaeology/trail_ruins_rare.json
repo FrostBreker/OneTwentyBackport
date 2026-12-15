@@ -1,0 +1,70 @@
+{
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "onetwenty:burn_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:danger_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:friend_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:heart_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:heartbreak_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:howl_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:sheaf_pottery_sherd",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:wayfinder_armor_trim_smithing_template",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:raiser_armor_trim_smithing_template",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:shaper_armor_trim_smithing_template",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:host_armor_trim_smithing_template",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:music_disc_relic",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

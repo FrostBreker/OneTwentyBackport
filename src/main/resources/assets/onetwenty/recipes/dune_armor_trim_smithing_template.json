@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:trims"
+    }
+  ],
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "onetwenty:dune_armor_trim_smithing_template"
+    },
+    "C": {
+      "item": "minecraft:sandstone",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "onetwenty:dune_armor_trim_smithing_template",
+    "count": 2
+  }
+}

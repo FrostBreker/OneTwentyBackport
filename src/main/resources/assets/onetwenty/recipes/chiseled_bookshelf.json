@@ -1,5 +1,11 @@
 {
   "type": "forge:ore_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:chiseled_bookshelf"
+    }
+  ],
   "pattern": [
     "PPP",
     "SSS",

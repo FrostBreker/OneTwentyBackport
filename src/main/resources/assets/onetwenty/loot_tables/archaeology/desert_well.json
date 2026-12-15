@@ -1,0 +1,35 @@
+{
+  "pools": [
+    {
+      "name": "main",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "onetwenty:arms_up_pottery_sherd",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "onetwenty:brewer_pottery_sherd",
+          "weight": 2
+        },
+        {
+          "type": "item",
+          "name": "minecraft:brick",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:emerald",
+          "weight": 1
+        },
+        {
+          "type": "item",
+          "name": "minecraft:stick",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

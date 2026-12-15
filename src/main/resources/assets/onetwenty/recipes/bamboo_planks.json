@@ -1,5 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:bamboo_wood"
+    }
+  ],
   "ingredients": [
     {
       "item": "onetwenty:bamboo_block"

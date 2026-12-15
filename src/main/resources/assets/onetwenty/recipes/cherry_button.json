@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:cherry_grove"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "onetwenty:cherry_planks"
+    }
+  ],
+  "result": {
+    "item": "onetwenty:cherry_button"
+  }
+}

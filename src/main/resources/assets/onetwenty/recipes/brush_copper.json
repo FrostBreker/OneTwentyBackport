@@ -2,6 +2,10 @@
   "type": "forge:ore_shaped",
   "conditions": [
     {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:archaeology"
+    },
+    {
       "type": "frostbackport:oredict_present",
       "ore": "ingotCopper"
     }

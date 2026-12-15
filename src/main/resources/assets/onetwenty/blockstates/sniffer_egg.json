@@ -1,7 +1,13 @@
 {
   "variants": {
-    "normal": {
+    "hatch=0": {
       "model": "onetwenty:sniffer_egg"
+    },
+    "hatch=1": {
+      "model": "onetwenty:sniffer_egg_1"
+    },
+    "hatch=2": {
+      "model": "onetwenty:sniffer_egg_2"
     }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "parent": "onetwenty:block/sniffer_egg",
+  "textures": {
+    "particle": "onetwenty:block/sniffer_egg_very_cracked_north",
+    "north": "onetwenty:block/sniffer_egg_very_cracked_north",
+    "south": "onetwenty:block/sniffer_egg_very_cracked_south",
+    "east": "onetwenty:block/sniffer_egg_very_cracked_east",
+    "west": "onetwenty:block/sniffer_egg_very_cracked_west",
+    "up": "onetwenty:block/sniffer_egg_very_cracked_top",
+    "down": "onetwenty:block/sniffer_egg_very_cracked_bottom"
+  }
+}

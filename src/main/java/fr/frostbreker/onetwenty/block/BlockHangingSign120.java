@@ -79,7 +79,7 @@ public class BlockHangingSign120 extends BlockContainer {
     @Nullable
     @Override
     public TileEntity createNewTileEntity(World worldIn, int meta) {
-        return new TileEntitySign();
+        return new fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign();
     }
 
     @Override

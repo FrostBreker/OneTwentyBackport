@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:bamboo_wood"
+    }
+  ],
+  "pattern": [
+    "E#E",
+    "E#E"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwenty:bamboo_planks"
+    },
+    "E": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_fence_gate"
+  }
+}

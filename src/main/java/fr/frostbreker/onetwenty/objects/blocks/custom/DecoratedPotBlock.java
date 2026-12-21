@@ -25,6 +25,7 @@ import net.minecraft.block.IWaterLoggable;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.BlockRenderType;
 import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.state.BooleanProperty;
@@ -99,6 +100,12 @@ public class DecoratedPotBlock extends Block implements ITileEntityProvider, IWa
             }
         }
         super.playerWillDestroy(level, pos, state, player);
+    }
+
+    // The pot is drawn by DecoratedPotRenderer (base and sherd sides); the block model only gives the particle.
+    @Override
+    public BlockRenderType getRenderShape(BlockState state) {
+        return BlockRenderType.ENTITYBLOCK_ANIMATED;
     }
 
     @Override

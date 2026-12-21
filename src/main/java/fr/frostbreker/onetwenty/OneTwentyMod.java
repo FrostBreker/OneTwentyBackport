@@ -152,6 +152,7 @@ public class OneTwentyMod {
 
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignTileEntityRenderer::new);
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.HANGING_SIGN_BLOCK_ENTITIES.get(), ModHangingSignRenderer::new);
+            ClientRegistry.bindTileEntityRenderer(ModBlockEntities.DECORATED_POT.get(), fr.frostbreker.onetwenty.client.renderer.DecoratedPotRenderer::new);
 
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.MOD_BOAT.get(), ModBoatRenderer::new);
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.CAMEL.get(), CamelRenderer::new);

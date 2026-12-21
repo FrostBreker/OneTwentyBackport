@@ -144,6 +144,7 @@ public class OneTwentyMod {
             WoodType.register(ModWoodTypes.BAMBOO);
             BlockEntityRenderers.register(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignRenderer::new);
             BlockEntityRenderers.register(ModBlockEntities.HANGING_SIGN_BLOCK_ENTITIES.get(), ModHangingSignRenderer::new);
+            BlockEntityRenderers.register(ModBlockEntities.DECORATED_POT.get(), fr.frostbreker.onetwenty.client.renderer.DecoratedPotRenderer::new);
         }
 
         @SubscribeEvent

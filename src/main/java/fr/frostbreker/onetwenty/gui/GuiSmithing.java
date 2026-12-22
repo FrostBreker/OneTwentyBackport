@@ -34,7 +34,7 @@ public class GuiSmithing extends GuiContainer {
         this.mc.getTextureManager().bindTexture(ANVIL_BG);
         this.drawTexturedModalRect(x, y, 0, 0, this.xSize, this.ySize);
         // Cover anvil text bar & draw 3 clean slot frames
-        drawRect(x + 56, y + 18, x + 170, y + 34, 0xFFC6C6C6);
+        drawRect(x + 56, y + 18, x + 170, y + 36, 0xFFC6C6C6);
         drawRect(x + 25, y + 46, x + 43, y + 64, 0xFF8B8B8B);
         drawRect(x + 49, y + 46, x + 67, y + 64, 0xFF8B8B8B);
         drawRect(x + 73, y + 46, x + 91, y + 64, 0xFF8B8B8B);

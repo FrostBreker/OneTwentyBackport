@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwenty.block.tile;
 
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.ItemStackHelper;
@@ -7,12 +8,20 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.world.World;
 
 public class TileEntityChiseledBookshelf extends TileEntity implements IInventory {
     private NonNullList<ItemStack> books = NonNullList.withSize(6, ItemStack.EMPTY);
     private int lastSlot = 0;
+
+    /** Keep the books when only a property of the block changes. */
+    @Override
+    public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
+    }
 
     public boolean insertBook(ItemStack stack) {
         for (int i = 0; i < 6; i++) {

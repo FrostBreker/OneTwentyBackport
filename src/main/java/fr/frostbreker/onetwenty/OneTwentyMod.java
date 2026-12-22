@@ -31,7 +31,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = OneTwentyMod.MOD_ID, name = "OneTwentyBackport", version = "2.0.1-1.12.2",
+@Mod(modid = OneTwentyMod.MOD_ID, name = "OneTwentyBackport", version = "2.0.2-1.12.2",
         acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport@[1.0.1,)")
 public class OneTwentyMod {
     public static final String MOD_ID = "onetwenty";
@@ -82,7 +82,7 @@ public class OneTwentyMod {
         }
 
         EntityRegistry.addSpawn(EntityCamel.class, 6, 1, 2, EnumCreatureType.CREATURE, Biomes.DESERT, Biomes.DESERT_HILLS);
-        LOGGER.info("OneTwentyBackport 2.0.1-1.12.2 initialized with FrostBackportLib!");
+        LOGGER.info("OneTwentyBackport 2.0.2-1.12.2 initialized with FrostBackportLib!");
     }
 
     /**

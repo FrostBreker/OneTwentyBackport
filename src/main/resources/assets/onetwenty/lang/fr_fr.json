@@ -1,4 +1,9 @@
 {
+  "block.onetwenty.bamboo_sapling": "Pousse de bambou",
+  "block.onetwenty.pitcher_crop": "Plant de planturne",
+  "block.onetwenty.potted_bamboo": "Bambou en pot",
+  "block.onetwenty.potted_cherry": "Pousse de cerisier en pot",
+  "block.onetwenty.torchflower_crop": "Plant de torche-fleur",
   "item.onetwenty.netherite_upgrade_smithing_template": "Modèle de forge",
   "item.onetwenty.dune_armor_trim_smithing_template": "Modèle de forge",
   "item.onetwenty.coast_armor_trim_smithing_template": "Modèle de forge",

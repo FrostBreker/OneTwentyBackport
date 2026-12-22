@@ -1,4 +1,9 @@
 {
+  "block.onetwenty.bamboo_sapling": "Bamboo Shoot",
+  "block.onetwenty.pitcher_crop": "Pitcher Crop",
+  "block.onetwenty.potted_bamboo": "Potted Bamboo",
+  "block.onetwenty.potted_cherry": "Potted Cherry Sapling",
+  "block.onetwenty.torchflower_crop": "Torchflower Crop",
   "item.onetwenty.netherite_upgrade_smithing_template": "Netherite Upgrade Smithing Template",
   "item.onetwenty.dune_armor_trim_smithing_template": "Dune Armor Trim Smithing Template",
   "item.onetwenty.coast_armor_trim_smithing_template": "Coast Armor Trim Smithing Template",

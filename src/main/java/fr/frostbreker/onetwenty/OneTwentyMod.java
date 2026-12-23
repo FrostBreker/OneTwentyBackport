@@ -101,6 +101,7 @@ public class OneTwentyMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
+        fr.frostbreker.onetwenty.network.ModNetwork.register();
         event.enqueueWork(() -> {
             ModTrunkPlacerTypes.register();
             ModConfiguredFeatures.register();
@@ -108,6 +109,14 @@ public class OneTwentyMod {
             ModBiomes.addToOverworld();
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);
+            net.minecraft.block.DispenserBlock.registerBehavior(ModItems.CHERRY_BOAT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.CHERRY, false));
+            net.minecraft.block.DispenserBlock.registerBehavior(ModItems.CHERRY_CHEST_BOAT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.CHERRY, true));
+            net.minecraft.block.DispenserBlock.registerBehavior(ModItems.BAMBOO_RAFT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.BAMBOO, false));
+            net.minecraft.block.DispenserBlock.registerBehavior(ModItems.BAMBOO_CHEST_RAFT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.BAMBOO, true));
         });
     }
 
@@ -132,6 +141,7 @@ public class OneTwentyMod {
                 RenderTypeLookup.setRenderLayer(ModBlocks.CHERRY_SAPLING.get(), RenderType.cutout());
                 RenderTypeLookup.setRenderLayer(ModBlocks.POTTED_CHERRY.get(), RenderType.cutout());
                 RenderTypeLookup.setRenderLayer(ModBlocks.PINK_PETALS.get(), RenderType.cutout());
+                RenderTypeLookup.setRenderLayer(ModBlocks.CALIBRATED_SCULK_SENSOR.get(), RenderType.cutout());
                 RenderTypeLookup.setRenderLayer(ModBlocks.TORCHFLOWER.get(), RenderType.cutout());
                 RenderTypeLookup.setRenderLayer(ModBlocks.POTTED_TORCHFLOWER.get(), RenderType.cutout());
                 RenderTypeLookup.setRenderLayer(ModBlocks.TORCHFLOWER_CROP.get(), RenderType.cutout());
@@ -154,7 +164,8 @@ public class OneTwentyMod {
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.HANGING_SIGN_BLOCK_ENTITIES.get(), ModHangingSignRenderer::new);
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.DECORATED_POT.get(), fr.frostbreker.onetwenty.client.renderer.DecoratedPotRenderer::new);
 
-            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.MOD_BOAT.get(), ModBoatRenderer::new);
+            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.MOD_BOAT.get(), manager -> new ModBoatRenderer(manager, false));
+            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.MOD_CHEST_BOAT.get(), manager -> new ModBoatRenderer(manager, true));
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.CAMEL.get(), CamelRenderer::new);
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.SNIFFER.get(), SnifferRenderer::new);
         }

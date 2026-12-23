@@ -126,7 +126,7 @@ dependencies {
     // that the dep is a ForgeGradle 'patcher' dependency, and its patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.39'
-    implementation fg.deobf("fr.frostbreker.frostbackport:frostbackport-1.16.5-forge:1.0.1-1.16.5")
+    implementation fg.deobf("fr.frostbreker.frostbackport:frostbackport-1.16.5-forge:1.0.2-1.16.5")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     // Real mod deobf dependency examples - these get remapped to your current mappings

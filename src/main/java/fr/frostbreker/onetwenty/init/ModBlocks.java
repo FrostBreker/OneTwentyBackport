@@ -3,6 +3,7 @@ package fr.frostbreker.onetwenty.init;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.objects.blocks.ModFlammableRotatedPillarBlock;
 import fr.frostbreker.onetwenty.objects.blocks.ModWoodTypes;
+import fr.frostbreker.onetwenty.objects.blocks.custom.CalibratedSculkSensorBlock;
 import fr.frostbreker.onetwenty.objects.blocks.custom.CherryLeavesBlock;
 import fr.frostbreker.onetwenty.objects.blocks.custom.DecoratedPotBlock;
 import fr.frostbreker.onetwenty.objects.blocks.custom.PiglinHeadBlock;
@@ -484,6 +485,11 @@ public class ModBlocks {
     ));
 
     //Sniffer Egg & Ancient Plants
+    public static final RegistryObject<Block> CALIBRATED_SCULK_SENSOR = registerBlock("calibrated_sculk_sensor", () -> new CalibratedSculkSensorBlock(
+            AbstractBlock.Properties.of(Material.STONE, MaterialColor.COLOR_CYAN).strength(1.5F).noOcclusion()
+                    .harvestTool(net.minecraftforge.common.ToolType.HOE).lightLevel(state -> 1)
+    ), OneTwentyMod.TAB);
+
     public static final RegistryObject<Block> SNIFFER_EGG = registerBlock("sniffer_egg", () -> new SnifferEggBlock(
             AbstractBlock.Properties.of(Material.EGG)
                     .strength(0.5F)

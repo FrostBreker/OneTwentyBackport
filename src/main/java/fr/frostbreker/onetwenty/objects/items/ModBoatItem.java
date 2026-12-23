@@ -1,6 +1,7 @@
 package fr.frostbreker.onetwenty.objects.items;
 
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
+import fr.frostbreker.onetwenty.entity.custom.ModChestBoatEntity;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ActionResult;
@@ -23,9 +24,11 @@ public class ModBoatItem extends Item {
     private static final Predicate<Entity> ENTITY_PREDICATE =
             EntityPredicates.NO_SPECTATORS.and(Entity::isPickable);
     private final ModBoatEntity.Type type;
+    private final boolean hasChest;
 
-    public ModBoatItem(ModBoatEntity.Type type, Properties properties) {
+    public ModBoatItem(boolean hasChest, ModBoatEntity.Type type, Properties properties) {
         super(properties);
+        this.hasChest = hasChest;
         this.type = type;
     }
 
@@ -52,7 +55,9 @@ public class ModBoatItem extends Item {
         }
 
         if (hitResult.getType() == RayTraceResult.Type.BLOCK) {
-            ModBoatEntity boat = new ModBoatEntity(level, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z);
+            ModBoatEntity boat = this.hasChest
+                    ? new ModChestBoatEntity(level, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z)
+                    : new ModBoatEntity(level, hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z);
             boat.setVariant(this.type);
             boat.yRot = player.yRot;
             if (!level.noCollision(boat, boat.getBoundingBox())) {

@@ -1,0 +1,6 @@
+{
+  "parent": "onetwenty:block/calibrated_sculk_sensor",
+  "textures": {
+    "tendrils": "minecraft:block/sculk_sensor_tendril_inactive"
+  }
+}

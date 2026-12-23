@@ -1,8 +1,10 @@
 package fr.frostbreker.onetwenty.objects.blocks.custom;
 
+import fr.frostbreker.onetwenty.objects.blocks.CalibratedSculkSensorBlockEntity;
+import fr.frostbreker.onetwenty.objects.blocks.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -14,22 +16,30 @@ import net.minecraft.world.level.block.SculkSensorBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SculkSensorBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.gameevent.GameEventListener;
-import net.minecraft.world.level.gameevent.vibrations.VibrationListener;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
+
+import javax.annotation.Nullable;
+import java.util.Random;
 
 public class CalibratedSculkSensorBlock extends SculkSensorBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    private static final int RANGE = 16;
+    private static final int ACTIVE_TICKS = 10;
+    private static final int COOLDOWN_TICKS = 10;
 
     public CalibratedSculkSensorBlock(BlockBehaviour.Properties properties) {
-        super(properties, 16);
+        super(properties, RANGE);
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(FACING);
     }
 
     @Nullable
@@ -39,14 +49,35 @@ public class CalibratedSculkSensorBlock extends SculkSensorBlock {
         return state != null ? state.setValue(FACING, context.getHorizontalDirection()) : null;
     }
 
+    /** The strength of the redstone signal that enters by the back, which selects the frequency; 0 lets everything in. */
+    public static int getBackSignal(Level level, BlockPos pos, BlockState state) {
+        Direction back = state.getValue(FACING).getOpposite();
+        return level.getSignal(pos.relative(back), back);
+    }
+
+    /** Schedules the end of the activation first: the longer delay of the vanilla sensor is then ignored. */
+    public static void shortenActivation(Level level, BlockPos pos, BlockState state) {
+        if (canActivate(state)) {
+            level.scheduleTick(pos, state.getBlock(), ACTIVE_TICKS);
+        }
+    }
+
+    @Override
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
+        if (getPhase(state) == SculkSensorPhase.ACTIVE) {
+            level.scheduleTick(pos, this, COOLDOWN_TICKS);
+        }
+        super.tick(state, level, pos, random);
+    }
+
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return direction != state.getValue(FACING) ? super.getSignal(state, level, pos, direction) : 0;
     }
 
-    public int getInputSignal(Level level, BlockPos pos, BlockState state) {
-        Direction back = state.getValue(FACING).getOpposite();
-        return level.getSignal(pos.relative(back), back);
+    @Override
+    public int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return direction == Direction.UP ? state.getSignal(level, pos, direction) : 0;
     }
 
     @Override
@@ -59,49 +90,16 @@ public class CalibratedSculkSensorBlock extends SculkSensorBlock {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(FACING);
-    }
-
     @Nullable
     @Override
-    public <T extends BlockEntity> GameEventListener getListener(Level level, T blockEntity) {
-        if (blockEntity instanceof SculkSensorBlockEntity sensor) {
-            VibrationListener baseListener = sensor.getListener();
-            return new GameEventListener() {
-                @Override
-                public net.minecraft.world.level.gameevent.PositionSource getListenerSource() {
-                    return baseListener.getListenerSource();
-                }
-
-                @Override
-                public int getListenerRadius() {
-                    return 16;
-                }
-
-                @Override
-                public boolean handleGameEvent(Level eventLevel, GameEvent gameEvent, @Nullable Entity entity, BlockPos eventPos) {
-                    BlockPos pos = sensor.getBlockPos();
-                    BlockState state = eventLevel.getBlockState(pos);
-                    if (state.getBlock() instanceof CalibratedSculkSensorBlock calibrated) {
-                        int filterFrequency = calibrated.getInputSignal(eventLevel, pos, state);
-                        int eventFrequency = SculkSensorBlock.VIBRATION_STRENGTH_FOR_EVENT.getInt(gameEvent);
-                        if (filterFrequency != 0 && filterFrequency != eventFrequency) {
-                            return false;
-                        }
-                    }
-                    return baseListener.handleGameEvent(eventLevel, gameEvent, entity, eventPos);
-                }
-            };
-        }
-        return super.getListener(level, blockEntity);
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CalibratedSculkSensorBlockEntity(pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return super.getTicker(level, state, type);
+        return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.CALIBRATED_SCULK_SENSOR.get(),
+                (tickLevel, pos, tickState, sensor) -> sensor.getListener().tick(tickLevel));
     }
 }

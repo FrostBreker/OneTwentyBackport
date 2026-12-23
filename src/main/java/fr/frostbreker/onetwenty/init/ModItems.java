@@ -71,11 +71,19 @@ public class ModItems {
 
    //Boats and Rafts
    public static final RegistryObject<Item> CHERRY_BOAT = ITEMS.register("cherry_boat",
-           () -> new ModBoatItem(ModBoatEntity.Type.CHERRY,
+           () -> new ModBoatItem(false, ModBoatEntity.Type.CHERRY,
                    new Item.Properties().stacksTo(1).tab(OneTwentyMod.TAB)));
 
    public static final RegistryObject<Item> BAMBOO_RAFT = ITEMS.register("bamboo_raft",
-           () -> new ModBoatItem(ModBoatEntity.Type.BAMBOO,
+           () -> new ModBoatItem(false, ModBoatEntity.Type.BAMBOO,
+                   new Item.Properties().stacksTo(1).tab(OneTwentyMod.TAB)));
+
+   public static final RegistryObject<Item> CHERRY_CHEST_BOAT = ITEMS.register("cherry_chest_boat",
+           () -> new ModBoatItem(true, ModBoatEntity.Type.CHERRY,
+                   new Item.Properties().stacksTo(1).tab(OneTwentyMod.TAB)));
+
+   public static final RegistryObject<Item> BAMBOO_CHEST_RAFT = ITEMS.register("bamboo_chest_raft",
+           () -> new ModBoatItem(true, ModBoatEntity.Type.BAMBOO,
                    new Item.Properties().stacksTo(1).tab(OneTwentyMod.TAB)));
 
    //Hanging Signs

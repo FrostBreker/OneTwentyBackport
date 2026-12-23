@@ -2,6 +2,7 @@ package fr.frostbreker.onetwenty.entity;
 
 import fr.frostbreker.onetwenty.entity.custom.CamelEntity;
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
+import fr.frostbreker.onetwenty.entity.custom.ModChestBoatEntity;
 import fr.frostbreker.onetwenty.entity.custom.SnifferEntity;
 import fr.frostbreker.onetwenty.utils.Reference;
 import net.minecraft.world.entity.EntityType;
@@ -20,6 +21,12 @@ public class ModEntityTypes {
                     .sized(1.375f, 0.5625f)
                     .clientTrackingRange(10)
                     .build("mod_boat"));
+
+    public static final RegistryObject<EntityType<ModChestBoatEntity>> MOD_CHEST_BOAT =
+            ENTITY_TYPES.register("mod_chest_boat", () -> EntityType.Builder.<ModChestBoatEntity>of(ModChestBoatEntity::new, MobCategory.MISC)
+                    .sized(1.375f, 0.5625f)
+                    .clientTrackingRange(10)
+                    .build("mod_chest_boat"));
 
     public static final RegistryObject<EntityType<CamelEntity>> CAMEL =
             ENTITY_TYPES.register("camel", () -> EntityType.Builder.of(CamelEntity::new, MobCategory.CREATURE)

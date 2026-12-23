@@ -16,15 +16,18 @@ public class ModRaftModel extends ListModel<Boat> {
     private final ModelPart rightPaddle;
     private final ImmutableList<ModelPart> parts;
 
-    public ModRaftModel(ModelPart root) {
+    public ModRaftModel(ModelPart root, boolean hasChest) {
         this.leftPaddle = root.getChild("left_paddle");
         this.rightPaddle = root.getChild("right_paddle");
         ImmutableList.Builder<ModelPart> builder = ImmutableList.builder();
         builder.add(root.getChild("bottom"), this.leftPaddle, this.rightPaddle);
+        if (hasChest) {
+            builder.add(root.getChild("chest_bottom"), root.getChild("chest_lid"), root.getChild("chest_lock"));
+        }
         this.parts = builder.build();
     }
 
-    public static LayerDefinition createBodyModel() {
+    public static LayerDefinition createBodyModel(boolean hasChest) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
@@ -46,8 +49,19 @@ public class ModRaftModel extends ListModel<Boat> {
                         .addBox(0.001F, -3.0F, 8.0F, 1.0F, 6.0F, 7.0F),
                 PartPose.offsetAndRotation(3.0F, -4.0F, -9.0F, 0.0F, (float) Math.PI, 0.19634955F));
 
+        if (hasChest) {
+            root.addOrReplaceChild("chest_bottom",
+                    CubeListBuilder.create().texOffs(0, 76).addBox(0.0F, 0.0F, 0.0F, 12.0F, 8.0F, 12.0F),
+                    PartPose.offsetAndRotation(-2.0F, -10.1F, -6.0F, 0.0F, (float) (-Math.PI / 2.0D), 0.0F));
+            root.addOrReplaceChild("chest_lid",
+                    CubeListBuilder.create().texOffs(0, 59).addBox(0.0F, 0.0F, 0.0F, 12.0F, 4.0F, 12.0F),
+                    PartPose.offsetAndRotation(-2.0F, -14.1F, -6.0F, 0.0F, (float) (-Math.PI / 2.0D), 0.0F));
+            root.addOrReplaceChild("chest_lock",
+                    CubeListBuilder.create().texOffs(0, 59).addBox(0.0F, 0.0F, 0.0F, 2.0F, 4.0F, 1.0F),
+                    PartPose.offsetAndRotation(-1.0F, -11.1F, -1.0F, 0.0F, (float) (-Math.PI / 2.0D), 0.0F));
+        }
 
-        return LayerDefinition.create(mesh, 128, 64);
+        return LayerDefinition.create(mesh, 128, hasChest ? 128 : 64);
     }
 
     @Override

@@ -105,9 +105,18 @@ public class OneTwentyMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
+        fr.frostbreker.onetwenty.network.ModNetwork.register();
         event.enqueueWork(() -> {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.CHERRY_BOAT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.CHERRY, false));
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.CHERRY_CHEST_BOAT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.CHERRY, true));
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.BAMBOO_RAFT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.BAMBOO, false));
+            net.minecraft.world.level.block.DispenserBlock.registerBehavior(ModItems.BAMBOO_CHEST_RAFT.get(),
+                    new fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior(fr.frostbreker.onetwenty.entity.custom.ModBoatEntity.Type.BAMBOO, true));
         });
     }
 
@@ -155,7 +164,9 @@ public class OneTwentyMod {
         @SubscribeEvent
         public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(ModBoatRenderer.CHERRY_BOAT_LAYER, BoatModel::createBodyModel);
-            event.registerLayerDefinition(ModBoatRenderer.BAMBOO_RAFT_LAYER, ModRaftModel::createBodyModel);
+            event.registerLayerDefinition(ModBoatRenderer.BAMBOO_RAFT_LAYER, () -> ModRaftModel.createBodyModel(false));
+            event.registerLayerDefinition(ModBoatRenderer.BAMBOO_CHEST_RAFT_LAYER, () -> ModRaftModel.createBodyModel(true));
+            event.registerLayerDefinition(ModBoatRenderer.CHERRY_CHEST_BOAT_LAYER, fr.frostbreker.onetwenty.client.model.ModChestBoatModel::createChestBoatLayer);
             event.registerLayerDefinition(ModHangingSignRenderer.HANGING_SIGN_LAYER, ModHangingSignRenderer::createHangingSignLayer);
             event.registerLayerDefinition(CamelModel.LAYER_LOCATION, CamelModel::createBodyLayer);
             event.registerLayerDefinition(SnifferModel.LAYER_LOCATION, SnifferModel::createBodyLayer);
@@ -163,7 +174,8 @@ public class OneTwentyMod {
 
         @SubscribeEvent
         public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerEntityRenderer(ModEntityTypes.MOD_BOAT.get(), context -> new ModBoatRenderer(context));
+            event.registerEntityRenderer(ModEntityTypes.MOD_BOAT.get(), context -> new ModBoatRenderer(context, false));
+            event.registerEntityRenderer(ModEntityTypes.MOD_CHEST_BOAT.get(), context -> new ModBoatRenderer(context, true));
             event.registerEntityRenderer(ModEntityTypes.CAMEL.get(), CamelRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.SNIFFER.get(), SnifferRenderer::new);
         }

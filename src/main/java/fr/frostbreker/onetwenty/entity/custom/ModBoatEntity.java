@@ -46,6 +46,12 @@ public class ModBoatEntity extends Boat {
         return this.getModVariant() == Type.BAMBOO ? 0.25D : -0.1D;
     }
 
+    /** A boat that breaks in a fall drops the planks of its own wood; the vanilla type of this entity is always oak. */
+    @Override
+    public net.minecraft.world.entity.item.ItemEntity spawnAtLocation(net.minecraft.world.level.ItemLike item) {
+        return super.spawnAtLocation(item.asItem() == net.minecraft.world.item.Items.OAK_PLANKS ? this.getModVariant().getPlanks() : item);
+    }
+
     public void setVariant(Type variant) {
         this.entityData.set(DATA_ID_TYPE, variant.ordinal());
     }

@@ -6,6 +6,7 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.math.Quaternion;
 import com.mojang.math.Vector3f;
 import fr.frostbreker.onetwenty.OneTwentyMod;
+import fr.frostbreker.onetwenty.client.model.ModChestBoatModel;
 import fr.frostbreker.onetwenty.client.model.ModRaftModel;
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
 import net.minecraft.client.model.BoatModel;
@@ -23,20 +24,32 @@ import net.minecraft.world.entity.vehicle.Boat;
 public class ModBoatRenderer extends BoatRenderer {
     public static final ModelLayerLocation CHERRY_BOAT_LAYER =
             new ModelLayerLocation(new ResourceLocation(OneTwentyMod.MOD_ID, "boat/cherry"), "main");
+    public static final ModelLayerLocation CHERRY_CHEST_BOAT_LAYER =
+            new ModelLayerLocation(new ResourceLocation(OneTwentyMod.MOD_ID, "chest_boat/cherry"), "main");
     public static final ModelLayerLocation BAMBOO_RAFT_LAYER =
             new ModelLayerLocation(new ResourceLocation(OneTwentyMod.MOD_ID, "boat/bamboo"), "main");
+    public static final ModelLayerLocation BAMBOO_CHEST_RAFT_LAYER =
+            new ModelLayerLocation(new ResourceLocation(OneTwentyMod.MOD_ID, "chest_boat/bamboo"), "main");
 
     private final ResourceLocation cherryTexture;
     private final BoatModel cherryModel;
     private final ResourceLocation bambooTexture;
     private final ModRaftModel bambooModel;
 
-    public ModBoatRenderer(EntityRendererProvider.Context context) {
+    public ModBoatRenderer(EntityRendererProvider.Context context, boolean hasChest) {
         super(context);
-        this.cherryTexture = new ResourceLocation(OneTwentyMod.MOD_ID, "textures/entity/boat/cherry.png");
-        this.cherryModel = new BoatModel(context.bakeLayer(CHERRY_BOAT_LAYER));
-        this.bambooTexture = new ResourceLocation(OneTwentyMod.MOD_ID, "textures/entity/boat/bamboo.png");
-        this.bambooModel = new ModRaftModel(context.bakeLayer(BAMBOO_RAFT_LAYER));
+        this.cherryTexture = new ResourceLocation(OneTwentyMod.MOD_ID, getTextureLocation(ModBoatEntity.Type.CHERRY, hasChest));
+        this.cherryModel = hasChest
+                ? new ModChestBoatModel(context.bakeLayer(CHERRY_CHEST_BOAT_LAYER))
+                : new BoatModel(context.bakeLayer(CHERRY_BOAT_LAYER));
+        this.bambooTexture = new ResourceLocation(OneTwentyMod.MOD_ID, getTextureLocation(ModBoatEntity.Type.BAMBOO, hasChest));
+        this.bambooModel = new ModRaftModel(context.bakeLayer(hasChest ? BAMBOO_CHEST_RAFT_LAYER : BAMBOO_RAFT_LAYER), hasChest);
+    }
+
+    private static String getTextureLocation(ModBoatEntity.Type type, boolean hasChest) {
+        return hasChest
+                ? "textures/entity/chest_boat/" + type.getName() + ".png"
+                : "textures/entity/boat/" + type.getName() + ".png";
     }
 
     private ModBoatEntity.Type getVariant(Boat boat) {

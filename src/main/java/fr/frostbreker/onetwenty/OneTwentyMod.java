@@ -1,5 +1,8 @@
 package fr.frostbreker.onetwenty;
 
+import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
+import fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior;
+import net.minecraft.world.level.block.DispenserBlock;
 import fr.frostbreker.onetwenty.client.model.CamelModel;
 import fr.frostbreker.onetwenty.client.model.ModRaftModel;
 import fr.frostbreker.onetwenty.client.model.SnifferModel;
@@ -106,6 +109,10 @@ public class OneTwentyMod {
         event.enqueueWork(() -> {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);
+            DispenserBlock.registerBehavior(ModItems.CHERRY_BOAT.get(), new ModBoatDispenseBehavior(ModBoatEntity.Type.CHERRY, false));
+            DispenserBlock.registerBehavior(ModItems.CHERRY_CHEST_BOAT.get(), new ModBoatDispenseBehavior(ModBoatEntity.Type.CHERRY, true));
+            DispenserBlock.registerBehavior(ModItems.BAMBOO_RAFT.get(), new ModBoatDispenseBehavior(ModBoatEntity.Type.BAMBOO, false));
+            DispenserBlock.registerBehavior(ModItems.BAMBOO_CHEST_RAFT.get(), new ModBoatDispenseBehavior(ModBoatEntity.Type.BAMBOO, true));
         });
     }
 

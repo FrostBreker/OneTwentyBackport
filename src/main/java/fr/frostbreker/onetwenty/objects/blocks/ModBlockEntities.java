@@ -56,6 +56,11 @@ public class ModBlockEntities {
                             ModBlocks.DECORATED_POT.get()
                     ).build(null));
 
+    public static final RegistryObject<BlockEntityType<CalibratedSculkSensorBlockEntity>> CALIBRATED_SCULK_SENSOR =
+            BLOCK_ENTITIES.register("calibrated_sculk_sensor", () ->
+                    BlockEntityType.Builder.of(CalibratedSculkSensorBlockEntity::new,
+                            ModBlocks.CALIBRATED_SCULK_SENSOR.get()
+                    ).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

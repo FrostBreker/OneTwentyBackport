@@ -1,0 +1,7 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "onetwenty:block/pitcher_crop_top"
+  }
+}

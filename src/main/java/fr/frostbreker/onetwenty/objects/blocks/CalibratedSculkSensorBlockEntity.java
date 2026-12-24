@@ -26,6 +26,8 @@ public class CalibratedSculkSensorBlockEntity extends TileEntity implements Game
     private int travelTicks;
     private int travellingFrequency;
     private int travellingPower;
+    @Nullable
+    private Entity cause;
 
     public CalibratedSculkSensorBlockEntity() {
         super(ModBlockEntities.CALIBRATED_SCULK_SENSOR.get());
@@ -97,6 +99,7 @@ public class CalibratedSculkSensorBlockEntity extends TileEntity implements Game
         if (this.isMuffled(level, from, to)) {
             return false;
         }
+        this.cause = source;
         this.travellingFrequency = frequency;
         this.travellingPower = Math.max(1, 15 - MathHelper.floor(from.distanceTo(to) / RANGE * 15.0D));
         this.travelTicks = MathHelper.floor(from.distanceTo(to));
@@ -115,7 +118,8 @@ public class CalibratedSculkSensorBlockEntity extends TileEntity implements Game
         BlockState state = this.getBlockState();
         if (state.getBlock() instanceof CalibratedSculkSensorBlock
                 && state.getValue(CalibratedSculkSensorBlock.PHASE) == CalibratedSculkSensorBlock.Phase.INACTIVE) {
-            ((CalibratedSculkSensorBlock) state.getBlock()).activate(this.level, this.worldPosition, state, this.travellingPower);
+            ((CalibratedSculkSensorBlock) state.getBlock()).activate(this.level, this.worldPosition, state, this.travellingPower, this.lastVibrationFrequency, this.cause);
+            this.cause = null;
         }
     }
 

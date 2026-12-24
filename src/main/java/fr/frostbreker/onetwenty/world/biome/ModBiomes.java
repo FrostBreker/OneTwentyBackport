@@ -70,7 +70,7 @@ public class ModBiomes {
                         .waterColor(0x5DB7EF)
                         .waterFogColor(0x5DB7EF)
                         .fogColor(0xC0D8FF)
-                        .skyColor(0xB6DBFF)
+                        .skyColor(0x7BA5FF)
                         .grassColorOverride(0xB6DB61)
                         .foliageColorOverride(0xB6DB61)
                         .ambientMoodSound(MoodSoundAmbience.LEGACY_CAVE_SETTINGS)

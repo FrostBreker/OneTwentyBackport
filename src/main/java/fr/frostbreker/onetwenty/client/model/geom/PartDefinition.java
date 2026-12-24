@@ -32,7 +32,7 @@ public final class PartDefinition {
                     cube.deformation.growX, cube.deformation.growY, cube.deformation.growZ);
         }
         part.mirror = false;
-        part.loadPose(this.pose);
+        part.setInitialPose(this.pose);
         for (Map.Entry<String, PartDefinition> entry : this.children.entrySet()) {
             part.addChild(entry.getKey(), entry.getValue().bake(texWidth, texHeight));
         }

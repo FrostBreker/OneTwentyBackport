@@ -1,32 +1,29 @@
 package fr.frostbreker.onetwenty.client.renderer;
 
-import java.util.List;
-
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
-import net.minecraft.util.math.vector.Vector3f;
 import fr.frostbreker.onetwenty.OneTwentyMod;
-import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
-import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModCeilingHangingSignBlock;
-import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModWallHangingSignBlock;
-import net.minecraft.client.gui.FontRenderer;
-import net.minecraft.client.renderer.model.Model;
-import fr.frostbreker.onetwenty.client.model.geom.ModelLayerLocation;
-import fr.frostbreker.onetwenty.client.model.geom.ModelPart;
-import fr.frostbreker.onetwenty.client.model.geom.PartPose;
+import fr.frostbreker.onetwenty.client.SignText;
 import fr.frostbreker.onetwenty.client.model.geom.CubeListBuilder;
 import fr.frostbreker.onetwenty.client.model.geom.LayerDefinition;
 import fr.frostbreker.onetwenty.client.model.geom.MeshDefinition;
+import fr.frostbreker.onetwenty.client.model.geom.ModelLayerLocation;
+import fr.frostbreker.onetwenty.client.model.geom.ModelPart;
 import fr.frostbreker.onetwenty.client.model.geom.PartDefinition;
-import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.tileentity.TileEntityRenderer;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.IReorderingProcessor;
+import fr.frostbreker.onetwenty.client.model.geom.PartPose;
+import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
+import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModCeilingHangingSignBlock;
+import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModWallHangingSignBlock;
 import net.minecraft.block.AbstractSignBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.WoodType;
+import net.minecraft.client.renderer.IRenderTypeBuffer;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.model.Model;
+import net.minecraft.client.renderer.tileentity.TileEntityRenderer;
+import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.vector.Vector3f;
 
 public class ModHangingSignRenderer extends TileEntityRenderer<ModHangingSignBlockEntity> {
     public static final ModelLayerLocation HANGING_SIGN_LAYER =
@@ -86,24 +83,9 @@ public class ModHangingSignRenderer extends TileEntityRenderer<ModHangingSignBlo
         if (!front) {
             poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0F));
         }
-        poseStack.translate(0.0D, -0.3125D, 0.075D);
-        float scale = 0.010416667F;
-        poseStack.scale(scale, -scale, scale);
-
-        int textColor = blockEntity.getColor().getTextColor();
-        // The font is only set on the dispatcher after renderers are built, so read it here
-        FontRenderer font = this.renderer.getFont();
-        // 1.16.5 signs have no glowing text
-        int light = packedLight;
-        for (int i = 0; i < 4; i++) {
-            IReorderingProcessor line = blockEntity.getRenderMessage(i, component -> {
-                List<IReorderingProcessor> split = font.split(component, 60);
-                return split.isEmpty() ? IReorderingProcessor.EMPTY : split.get(0);
-            });
-            float x = (float) (-font.width(line) / 2);
-            float y = (float) (i * 10 - 20);
-            font.drawInBatch(line, x, y, textColor, false, poseStack.last().pose(), bufferSource, false, 0, light);
-        }
+        poseStack.translate(0.0D, -0.32D, 0.073D);
+        poseStack.scale(0.0140625F, -0.0140625F, 0.0140625F);
+        SignText.render(blockEntity, front, poseStack, bufferSource, packedLight);
         poseStack.popPose();
     }
 

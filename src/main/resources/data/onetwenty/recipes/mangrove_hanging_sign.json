@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "wildupdate"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "group": "hanging_sign",
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "key": {
+          "X": {
+            "item": "minecraft:chain"
+          },
+          "#": {
+            "item": "wildupdate:stripped_mangrove_log"
+          }
+        },
+        "result": {
+          "item": "onetwenty:mangrove_hanging_sign",
+          "count": 6
+        }
+      }
+    }
+  ]
+}

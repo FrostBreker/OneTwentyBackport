@@ -7,11 +7,9 @@ import fr.frostbreker.onetwenty.utils.Reference;
 import fr.frostbreker.onetwenty.world.tree.CherryFoliagePlacer;
 import fr.frostbreker.onetwenty.world.tree.CherryTrunkPlacer;
 import fr.frostbreker.onetwenty.world.tree.IntRange;
-import net.minecraft.block.Blocks;
 import net.minecraft.util.Direction;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.registry.Registry;
-import net.minecraft.world.gen.feature.NoFeatureConfig;
 import net.minecraft.util.registry.WorldGenRegistries;
 import net.minecraft.world.gen.blockplacer.SimpleBlockPlacer;
 import net.minecraft.world.gen.blockstateprovider.SimpleBlockStateProvider;
@@ -24,13 +22,10 @@ import net.minecraft.world.gen.feature.FeatureSpread;
 import net.minecraft.world.gen.feature.Features;
 import net.minecraft.world.gen.feature.IFeatureConfig;
 import net.minecraft.world.gen.feature.MultipleRandomFeatureConfig;
-import net.minecraft.world.gen.feature.OreFeatureConfig;
 import net.minecraft.world.gen.feature.TwoLayerFeature;
-import net.minecraft.world.gen.feature.template.BlockMatchRuleTest;
 import net.minecraft.world.gen.placement.AtSurfaceWithExtraConfig;
 import net.minecraft.world.gen.placement.NoiseDependant;
 import net.minecraft.world.gen.placement.Placement;
-import net.minecraft.world.gen.placement.TopSolidRangeConfig;
 import net.minecraft.world.gen.treedecorator.BeehiveTreeDecorator;
 
 /**
@@ -71,7 +66,7 @@ public class ModConfiguredFeatures {
         CHERRY_TREE_PLACED = register("cherry_placed", Feature.RANDOM_SELECTOR.configured(
                         new MultipleRandomFeatureConfig(ImmutableList.of(CHERRY_TREE.weighted(0.5F)), CHERRY_TREE))
                 .decorated(Features.Placements.HEIGHTMAP_SQUARE)
-                .decorated(Placement.COUNT_EXTRA.configured(new AtSurfaceWithExtraConfig(4, 0.1F, 2))));
+                .decorated(Placement.COUNT_EXTRA.configured(new AtSurfaceWithExtraConfig(10, 0.1F, 1))));
 
         WeightedBlockStateProvider petals = new WeightedBlockStateProvider();
         for (int amount = 1; amount <= 4; amount++) {

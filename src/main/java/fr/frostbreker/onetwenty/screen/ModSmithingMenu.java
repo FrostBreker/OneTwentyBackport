@@ -1,26 +1,25 @@
 package fr.frostbreker.onetwenty.screen;
 
 import com.google.common.collect.ImmutableMap;
-
 import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.trim.ArmorTrim;
 import fr.frostbreker.onetwenty.trim.TrimMaterial;
 import fr.frostbreker.onetwenty.trim.TrimPattern;
-import net.minecraft.network.PacketBuffer;
+import net.minecraft.block.Blocks;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.CraftResultInventory;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.container.Container;
-import net.minecraft.util.IWorldPosCallable;
-import net.minecraft.inventory.CraftResultInventory;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.util.IWorldPosCallable;
 import net.minecraft.world.World;
-import net.minecraft.block.Blocks;
 
 import java.util.Map;
 import java.util.Optional;
@@ -66,9 +65,24 @@ public class ModSmithingMenu extends Container {
         this.level = playerInventory.player.level;
 
         // 3 Input slots matching Minecraft 1.20 smithing.png
-        this.addSlot(new Slot(this.inputSlots, TEMPLATE_SLOT, 8, 48));
-        this.addSlot(new Slot(this.inputSlots, BASE_SLOT, 26, 48));
-        this.addSlot(new Slot(this.inputSlots, ADDITIONAL_SLOT, 44, 48));
+        this.addSlot(new Slot(this.inputSlots, TEMPLATE_SLOT, 8, 48) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return isTemplate(stack);
+            }
+        });
+        this.addSlot(new Slot(this.inputSlots, BASE_SLOT, 26, 48) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return !isTemplate(stack);
+            }
+        });
+        this.addSlot(new Slot(this.inputSlots, ADDITIONAL_SLOT, 44, 48) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return isAddition(stack);
+            }
+        });
 
         // Result slot
         this.addSlot(new Slot(this.resultSlots, 0, 98, 48) {
@@ -85,6 +99,10 @@ public class ModSmithingMenu extends Container {
             @Override
             public ItemStack onTake(PlayerEntity player, ItemStack stack) {
                 stack.onCraftedBy(player.level, player, stack.getCount());
+                TrimPattern pattern = TrimPattern.fromTemplate(ModSmithingMenu.this.inputSlots.getItem(TEMPLATE_SLOT));
+                if (pattern != null) {
+                    fr.frostbreker.onetwenty.events.ModAdvancements.trimmed(player, pattern.getId());
+                }
                 ModSmithingMenu.this.shrinkStackInSlot(TEMPLATE_SLOT);
                 ModSmithingMenu.this.shrinkStackInSlot(BASE_SLOT);
                 ModSmithingMenu.this.shrinkStackInSlot(ADDITIONAL_SLOT);
@@ -122,13 +140,30 @@ public class ModSmithingMenu extends Container {
         }
     }
 
+    private static boolean isTemplate(ItemStack stack) {
+        return stack.getItem() == ModItems.NETHERITE_UPGRADE_SMITHING_TEMPLATE.get() || TrimPattern.fromTemplate(stack) != null;
+    }
+
+    private boolean isAddition(ItemStack stack) {
+        return stack.getItem() == Items.NETHERITE_INGOT || TrimMaterial.fromIngredient(stack) != null
+                || this.level.getRecipeManager().getAllRecipesFor(net.minecraft.item.crafting.IRecipeType.SMITHING).stream().anyMatch(recipe -> recipe.isAdditionIngredient(stack));
+    }
+
+    /** Smithing recipes of other mods have no template. The ones of the game need the netherite upgrade since 1.20. */
+    private ItemStack resultWithoutTemplate(ItemStack base, ItemStack addition) {
+        Inventory input = new Inventory(base, addition);
+        java.util.Optional<net.minecraft.item.crafting.SmithingRecipe> recipe = this.level.getRecipeManager().getRecipeFor(net.minecraft.item.crafting.IRecipeType.SMITHING, input, this.level);
+        return recipe.isPresent() && !recipe.get().getId().getNamespace().equals("minecraft") ? recipe.get().assemble(input) : ItemStack.EMPTY;
+    }
+
     private void createResult() {
         ItemStack template = this.inputSlots.getItem(TEMPLATE_SLOT);
         ItemStack base = this.inputSlots.getItem(BASE_SLOT);
         ItemStack addition = this.inputSlots.getItem(ADDITIONAL_SLOT);
 
         if (template.isEmpty() || base.isEmpty() || addition.isEmpty()) {
-            this.resultSlots.setItem(0, ItemStack.EMPTY);
+            boolean noTemplate = template.isEmpty() && !base.isEmpty() && !addition.isEmpty();
+            this.resultSlots.setItem(0, noTemplate ? this.resultWithoutTemplate(base, addition) : ItemStack.EMPTY);
             return;
         }
 
@@ -192,7 +227,9 @@ public class ModSmithingMenu extends Container {
                 }
                 slot.onQuickCraft(slotStack, resultCopy);
             } else if (index >= 4) {
-                if (!this.moveItemStackTo(slotStack, 0, 3, false)) {
+                boolean addition = this.isAddition(slotStack);
+                if (!(addition && this.moveItemStackTo(slotStack, ADDITIONAL_SLOT, ADDITIONAL_SLOT + 1, false))
+                        && !this.moveItemStackTo(slotStack, 0, addition ? BASE_SLOT : ADDITIONAL_SLOT, false)) {
                     if (index < 31) {
                         if (!this.moveItemStackTo(slotStack, 31, 40, false)) {
                             return ItemStack.EMPTY;

@@ -1,6 +1,8 @@
 package fr.frostbreker.onetwenty.objects.blocks.custom;
 
 import fr.frostbreker.onetwenty.objects.blocks.CalibratedSculkSensorBlockEntity;
+import fr.frostbreker.onetwenty.sculk.Resonance;
+import fr.frostbreker.onetwenty.sculk.WildUpdateSculk;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
@@ -8,6 +10,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.ContainerBlock;
 import net.minecraft.block.HorizontalBlock;
 import net.minecraft.block.IWaterLoggable;
+import net.minecraft.entity.Entity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.BlockItemUseContext;
@@ -145,10 +148,14 @@ public class CalibratedSculkSensorBlock extends ContainerBlock implements IWater
                 ? ((CalibratedSculkSensorBlockEntity) sensor).getLastVibrationFrequency() : 0;
     }
 
-    public void activate(World level, BlockPos pos, BlockState state, int power) {
+    public void activate(World level, BlockPos pos, BlockState state, int power, int frequency, @Nullable Entity cause) {
         level.setBlock(pos, state.setValue(PHASE, Phase.ACTIVE).setValue(POWER, power), 3);
         level.getBlockTicks().scheduleTick(pos, this, ACTIVE_TICKS);
         this.updateNeighbours(level, pos);
+        if (level instanceof ServerWorld) {
+            Resonance.resonate((ServerWorld) level, pos, frequency, cause);
+            WildUpdateSculk.click((ServerWorld) level, pos, cause);
+        }
         playSound(level, pos, state, "block.sculk_sensor.clicking");
     }
 

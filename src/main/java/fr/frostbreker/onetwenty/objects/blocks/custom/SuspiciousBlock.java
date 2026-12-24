@@ -1,33 +1,34 @@
 package fr.frostbreker.onetwenty.objects.blocks.custom;
 
 import fr.frostbreker.onetwenty.objects.blocks.SuspiciousBlockEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.Direction;
-import net.minecraft.world.server.ServerWorld;
-import net.minecraft.util.SoundEvent;
-import java.util.Random;
-import net.minecraft.entity.item.FallingBlockEntity;
-import net.minecraft.world.World;
-import net.minecraft.world.IWorld;
-import net.minecraft.block.Block;
-import net.minecraft.block.ITileEntityProvider;
-import net.minecraft.block.FallingBlock;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.state.StateContainer;
+import net.minecraft.block.FallingBlock;
+import net.minecraft.block.ITileEntityProvider;
+import net.minecraft.entity.item.FallingBlockEntity;
 import net.minecraft.state.IntegerProperty;
+import net.minecraft.state.StateContainer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.Direction;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IWorld;
+import net.minecraft.world.World;
+import net.minecraft.world.server.ServerWorld;
+
 import javax.annotation.Nullable;
+import java.util.Random;
 
 public class SuspiciousBlock extends FallingBlock implements ITileEntityProvider {
     public static final IntegerProperty DUSTED = IntegerProperty.create("dusted", 0, 3);
 
     private final Block turnsInto;
-    private final SoundEvent brushSound;
-    private final SoundEvent brushCompletedSound;
+    private final java.util.function.Supplier<SoundEvent> brushSound;
+    private final java.util.function.Supplier<SoundEvent> brushCompletedSound;
 
     public SuspiciousBlock(Block turnsInto, AbstractBlock.Properties properties,
-                           SoundEvent brushSound, SoundEvent brushCompletedSound) {
+                           java.util.function.Supplier<SoundEvent> brushSound, java.util.function.Supplier<SoundEvent> brushCompletedSound) {
         super(properties);
         this.turnsInto = turnsInto;
         this.brushSound = brushSound;
@@ -76,11 +77,11 @@ public class SuspiciousBlock extends FallingBlock implements ITileEntityProvider
     }
 
     public SoundEvent getBrushSound() {
-        return this.brushSound;
+        return this.brushSound.get();
     }
 
     public SoundEvent getBrushCompletedSound() {
-        return this.brushCompletedSound;
+        return this.brushCompletedSound.get();
     }
 
     @Nullable

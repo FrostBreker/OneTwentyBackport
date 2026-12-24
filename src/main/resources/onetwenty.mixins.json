@@ -6,14 +6,23 @@
   "refmap": "onetwenty.refmap.json",
   "mixins": [
     "TrunkPlacerTypeInvoker",
+    "NetherWoodSoundMixin",
+    "NoteBlockMixin",
     "StructureStartMixin",
     "DesertWellFeatureMixin",
     "OceanRuinPieceAccessor",
     "DesertPyramidPieceMixin",
     "StructureTemplateMixin",
-    "DimensionStructuresSettingsAccessor"
+    "DimensionStructuresSettingsAccessor",
+    "SignBlockEntityMixin",
+    "ChickenAccessor",
+    "ParrotAccessor"
   ],
-  "client": [],
+  "client": [
+    "SignRendererMixin",
+    "SignEditScreenAccessor",
+    "SkullTileEntityRendererAccessor"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

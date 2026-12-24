@@ -1,30 +1,29 @@
 package fr.frostbreker.onetwenty.objects.items;
 
+import fr.frostbreker.onetwenty.init.ModSounds;
 import fr.frostbreker.onetwenty.objects.blocks.SuspiciousBlockEntity;
 import fr.frostbreker.onetwenty.objects.blocks.custom.SuspiciousBlock;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.Direction;
-import net.minecraft.particles.BlockParticleData;
-import net.minecraft.particles.ParticleTypes;
-import net.minecraft.util.SoundEvent;
-import net.minecraft.util.SoundEvents;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.util.Hand;
-import net.minecraft.util.ActionResultType;
-import net.minecraft.inventory.EquipmentSlotType;
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.UseAction;
 import net.minecraft.item.ItemUseContext;
-import net.minecraft.util.math.RayTraceContext;
-import net.minecraft.world.World;
+import net.minecraft.item.UseAction;
+import net.minecraft.particles.BlockParticleData;
+import net.minecraft.particles.ParticleTypes;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.block.BlockState;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Direction;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.RayTraceContext;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.world.World;
 
 public class BrushItem extends Item {
     public static final int ANIMATION_DURATION = 10;
@@ -72,8 +71,8 @@ public class BrushItem extends Item {
 
                     SoundEvent brushSound = state.getBlock() instanceof SuspiciousBlock
                             ? ((SuspiciousBlock) state.getBlock()).getBrushSound()
-                            : SoundEvents.SAND_STEP;
-                    level.playSound(player, pos, brushSound, SoundCategory.BLOCKS, 0.8F, 1.1F);
+                            : ModSounds.BRUSH_GENERIC.get();
+                    level.playSound(player, pos, brushSound, SoundCategory.BLOCKS, 1.0F, 1.0F);
 
                     if (!level.isClientSide) {
                         TileEntity be = level.getBlockEntity(pos);
@@ -83,7 +82,7 @@ public class BrushItem extends Item {
                             if (finished) {
                                 SoundEvent doneSound = state.getBlock() instanceof SuspiciousBlock
                                         ? ((SuspiciousBlock) state.getBlock()).getBrushCompletedSound()
-                                        : SoundEvents.SAND_BREAK;
+                                        : ModSounds.BRUSH_SAND_COMPLETED.get();
                                 level.playSound(null, pos, doneSound, SoundCategory.BLOCKS, 1.0F, 1.0F);
                                 EquipmentSlotType slot = stack == player.getItemBySlot(EquipmentSlotType.OFFHAND)
                                         ? EquipmentSlotType.OFFHAND

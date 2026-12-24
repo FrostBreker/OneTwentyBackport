@@ -5,9 +5,9 @@ import fr.frostbreker.onetwenty.init.ModBlocks;
 import fr.frostbreker.onetwenty.objects.blocks.custom.chiseledbookshelf.ChiseledBookShelfBlockEntity2;
 import net.minecraft.tileentity.TileEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.fml.RegistryObject;
 
 public class ModBlockEntities {
     public static final DeferredRegister<TileEntityType<?>> BLOCK_ENTITIES =
@@ -36,7 +36,7 @@ public class ModBlockEntities {
                             ModBlocks.JUNGLE_HANGING_SIGN.get(), ModBlocks.JUNGLE_WALL_HANGING_SIGN.get(),
                             ModBlocks.ACACIA_HANGING_SIGN.get(), ModBlocks.ACACIA_WALL_HANGING_SIGN.get(),
                             ModBlocks.DARK_OAK_HANGING_SIGN.get(), ModBlocks.DARK_OAK_WALL_HANGING_SIGN.get(),
-                            
+                            ModBlocks.MANGROVE_HANGING_SIGN.get(), ModBlocks.MANGROVE_WALL_HANGING_SIGN.get(),
                             ModBlocks.CRIMSON_HANGING_SIGN.get(), ModBlocks.CRIMSON_WALL_HANGING_SIGN.get(),
                             ModBlocks.WARPED_HANGING_SIGN.get(), ModBlocks.WARPED_WALL_HANGING_SIGN.get(),
                             ModBlocks.BAMBOO_HANGING_SIGN.get(), ModBlocks.BAMBOO_WALL_HANGING_SIGN.get(),
@@ -60,6 +60,12 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("calibrated_sculk_sensor", () ->
                     TileEntityType.Builder.of(CalibratedSculkSensorBlockEntity::new,
                             ModBlocks.CALIBRATED_SCULK_SENSOR.get()
+                    ).build(null));
+
+    public static final RegistryObject<TileEntityType<PiglinHeadBlockEntity>> PIGLIN_HEAD =
+            BLOCK_ENTITIES.register("piglin_head", () ->
+                    TileEntityType.Builder.of(PiglinHeadBlockEntity::new,
+                            ModBlocks.PIGLIN_HEAD.get(), ModBlocks.PIGLIN_WALL_HEAD.get()
                     ).build(null));
 
     public static void register(IEventBus eventBus) {

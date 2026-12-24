@@ -1,7 +1,6 @@
 package fr.frostbreker.onetwenty.init;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
-
 import fr.frostbreker.onetwenty.entity.ModEntityTypes;
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
 import fr.frostbreker.onetwenty.objects.items.BrushItem;
@@ -11,16 +10,15 @@ import fr.frostbreker.onetwenty.objects.items.SmithingTemplateItem;
 import fr.frostbreker.onetwenty.utils.Reference;
 import net.minecraft.item.BlockNamedItem;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
 import net.minecraft.item.MusicDiscItem;
 import net.minecraft.item.Rarity;
 import net.minecraft.item.SignItem;
 import net.minecraft.item.WallOrFloorItem;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.fml.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -99,6 +97,7 @@ public class ModItems {
    public static final RegistryObject<Item> JUNGLE_HANGING_SIGN = registerHangingSignItem("jungle_hanging_sign", ModBlocks.JUNGLE_HANGING_SIGN, ModBlocks.JUNGLE_WALL_HANGING_SIGN);
    public static final RegistryObject<Item> ACACIA_HANGING_SIGN = registerHangingSignItem("acacia_hanging_sign", ModBlocks.ACACIA_HANGING_SIGN, ModBlocks.ACACIA_WALL_HANGING_SIGN);
    public static final RegistryObject<Item> DARK_OAK_HANGING_SIGN = registerHangingSignItem("dark_oak_hanging_sign", ModBlocks.DARK_OAK_HANGING_SIGN, ModBlocks.DARK_OAK_WALL_HANGING_SIGN);
+   public static final RegistryObject<Item> MANGROVE_HANGING_SIGN = registerHangingSignItem("mangrove_hanging_sign", ModBlocks.MANGROVE_HANGING_SIGN, ModBlocks.MANGROVE_WALL_HANGING_SIGN);
    public static final RegistryObject<Item> CRIMSON_HANGING_SIGN = registerHangingSignItem("crimson_hanging_sign", ModBlocks.CRIMSON_HANGING_SIGN, ModBlocks.CRIMSON_WALL_HANGING_SIGN);
    public static final RegistryObject<Item> WARPED_HANGING_SIGN = registerHangingSignItem("warped_hanging_sign", ModBlocks.WARPED_HANGING_SIGN, ModBlocks.WARPED_WALL_HANGING_SIGN);
    public static final RegistryObject<Item> BAMBOO_HANGING_SIGN = registerHangingSignItem("bamboo_hanging_sign", ModBlocks.BAMBOO_HANGING_SIGN, ModBlocks.BAMBOO_WALL_HANGING_SIGN);

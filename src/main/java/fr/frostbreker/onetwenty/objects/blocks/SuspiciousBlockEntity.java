@@ -1,26 +1,26 @@
 package fr.frostbreker.onetwenty.objects.blocks;
 
 import fr.frostbreker.onetwenty.objects.blocks.custom.SuspiciousBlock;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.Direction;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.loot.LootContext;
-import net.minecraft.loot.LootParameterSets;
-import net.minecraft.loot.LootParameters;
-import net.minecraft.loot.LootTable;
-import net.minecraft.util.ResourceLocation;
-import javax.annotation.Nullable;
-import net.minecraft.world.server.ServerWorld;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
+import net.minecraft.loot.LootContext;
+import net.minecraft.loot.LootParameterSets;
+import net.minecraft.loot.LootParameters;
+import net.minecraft.loot.LootTable;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.block.BlockState;
+import net.minecraft.util.Direction;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.world.server.ServerWorld;
 
+import javax.annotation.Nullable;
 import java.util.List;
 
 public class SuspiciousBlockEntity extends TileEntity {
@@ -145,6 +145,9 @@ public class SuspiciousBlockEntity extends TileEntity {
 
     private void dropContent(PlayerEntity player, Direction hitDirection) {
         if (this.level != null && !this.item.isEmpty()) {
+            if (fr.frostbreker.onetwenty.init.ModItems.isPotterySherd(this.item.getItem())) {
+                fr.frostbreker.onetwenty.events.ModAdvancements.grant(player, "adventure/salvage_sherd", "has_sherd");
+            }
             double width = EntityType.ITEM.getWidth();
             double offset = 1.0D - width;
             double half = width / 2.0D;

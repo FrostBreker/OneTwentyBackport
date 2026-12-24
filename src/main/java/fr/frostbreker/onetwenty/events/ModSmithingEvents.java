@@ -1,17 +1,17 @@
 package fr.frostbreker.onetwenty.events;
 
-import net.minecraft.util.text.TranslationTextComponent;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.screen.ModSmithingMenu;
 import fr.frostbreker.onetwenty.trim.ArmorTrim;
+import net.minecraft.block.Blocks;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.inventory.container.SimpleNamedContainerProvider;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.IWorldPosCallable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.util.ActionResultType;
-import net.minecraft.inventory.container.SimpleNamedContainerProvider;
-import net.minecraft.util.IWorldPosCallable;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
-import net.minecraft.block.Blocks;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -32,6 +32,7 @@ public class ModSmithingEvents {
         if (level.getBlockState(pos).is(Blocks.SMITHING_TABLE)) {
             if (!level.isClientSide && event.getEntity() instanceof ServerPlayerEntity) {
                 ServerPlayerEntity serverPlayer = (ServerPlayerEntity) event.getEntity();
+                serverPlayer.awardStat(net.minecraft.stats.Stats.INTERACT_WITH_SMITHING_TABLE);
                 NetworkHooks.openGui(serverPlayer,
                         new SimpleNamedContainerProvider(
                                 (id, inv, player) -> new ModSmithingMenu(id, inv, IWorldPosCallable.create(level, pos)),

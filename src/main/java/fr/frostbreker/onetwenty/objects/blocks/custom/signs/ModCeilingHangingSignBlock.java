@@ -3,31 +3,31 @@ package fr.frostbreker.onetwenty.objects.blocks.custom.signs;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.Direction;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.item.BlockItemUseContext;
-import net.minecraft.world.IBlockReader;
-import net.minecraft.world.IWorld;
-import net.minecraft.world.IWorldReader;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.util.Mirror;
-import net.minecraft.util.Rotation;
-import net.minecraft.block.AbstractSignBlock;
-import net.minecraft.util.BlockVoxelShape;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.AbstractSignBlock;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.state.StateContainer;
-import net.minecraft.state.properties.BlockStateProperties;
-import net.minecraft.state.BooleanProperty;
-import net.minecraft.state.IntegerProperty;
+import net.minecraft.block.Blocks;
 import net.minecraft.block.WoodType;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
+import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.state.BooleanProperty;
+import net.minecraft.state.IntegerProperty;
+import net.minecraft.state.StateContainer;
+import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.BlockVoxelShape;
+import net.minecraft.util.Direction;
+import net.minecraft.util.Mirror;
+import net.minecraft.util.Rotation;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.shapes.ISelectionContext;
 import net.minecraft.util.math.shapes.VoxelShape;
+import net.minecraft.world.IBlockReader;
+import net.minecraft.world.IWorld;
+import net.minecraft.world.IWorldReader;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -68,21 +68,14 @@ public class ModCeilingHangingSignBlock extends AbstractSignBlock {
         BlockState aboveState = level.getBlockState(abovePos);
         boolean isHangingAbove = aboveState.getBlock() instanceof ModCeilingHangingSignBlock
                 || aboveState.getBlock() instanceof ModWallHangingSignBlock;
-        boolean attached = !aboveState.isFaceSturdy(level, abovePos, Direction.DOWN, BlockVoxelShape.FULL) || context.isSecondaryUseActive();
-        int rotation;
+        Direction direction = Direction.fromYRot(context.getRotation());
+        boolean attached = !Block.isFaceFull(aboveState.getCollisionShape(level, abovePos), Direction.DOWN) || context.isSecondaryUseActive();
         if (isHangingAbove && !context.isSecondaryUseActive()) {
-            if (aboveState.hasProperty(ModWallHangingSignBlock.FACING)) {
-                Direction dir = aboveState.getValue(ModWallHangingSignBlock.FACING);
-                rotation = dir.get2DDataValue() * 4;
-            } else {
-                rotation = aboveState.getValue(ROTATION);
-            }
-        } else {
-            rotation = MathHelper.floor((double) ((180.0F + context.getRotation()) * 16.0F / 360.0F) + 0.5D) & 15;
-            if (!attached) {
-                rotation = (rotation + 2) / 4 * 4 & 15;
-            }
+            // Below a sign that looks the same way the chains hang straight.
+            int above = aboveState.hasProperty(ROTATION) ? aboveState.getValue(ROTATION) : aboveState.getValue(ModWallHangingSignBlock.FACING).get2DDataValue() * 4;
+            attached &= above % 4 != 0 || Direction.from2DDataValue(above / 4).getAxis() != direction.getAxis();
         }
+        int rotation = attached ? MathHelper.floor((180.0F + context.getRotation()) * 16.0F / 360.0F + 0.5D) & 15 : direction.getOpposite().get2DDataValue() * 4;
         return this.defaultBlockState()
                 .setValue(ATTACHED, attached)
                 .setValue(ROTATION, rotation)
@@ -93,6 +86,12 @@ public class ModCeilingHangingSignBlock extends AbstractSignBlock {
     public VoxelShape getShape(BlockState state, IBlockReader level, BlockPos pos, ISelectionContext context) {
         VoxelShape shape = AABBS.get(state.getValue(ROTATION));
         return shape == null ? SHAPE_DEFAULT : shape;
+    }
+
+    /** Another hanging sign can hang here. */
+    @Override
+    public VoxelShape getBlockSupportShape(BlockState state, IBlockReader level, BlockPos pos) {
+        return this.getShape(state, level, pos, ISelectionContext.empty());
     }
 
     @Override

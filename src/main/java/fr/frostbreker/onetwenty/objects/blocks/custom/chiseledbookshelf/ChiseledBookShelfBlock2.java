@@ -1,39 +1,37 @@
 package fr.frostbreker.onetwenty.objects.blocks.custom.chiseledbookshelf;
 
 import com.google.common.collect.ImmutableList;
-
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.Direction;
-import net.minecraft.util.SoundEvent;
-import net.minecraft.util.SoundEvents;
-import net.minecraft.util.SoundCategory;
-import net.minecraft.stats.Stats;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.inventory.InventoryHelper;
-import net.minecraft.util.Hand;
-import net.minecraft.util.ActionResultType;
+import fr.frostbreker.onetwenty.init.ModSounds;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockRenderType;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.ContainerBlock;
+import net.minecraft.block.HorizontalBlock;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.inventory.InventoryHelper;
+import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.item.BlockItemUseContext;
-import net.minecraft.world.World;
-import net.minecraft.block.ContainerBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.HorizontalBlock;
-import net.minecraft.util.Mirror;
-import net.minecraft.block.BlockRenderType;
-import net.minecraft.util.Rotation;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.BlockState;
-import net.minecraft.state.StateContainer;
-import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.state.BooleanProperty;
+import net.minecraft.state.StateContainer;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Direction;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Mirror;
+import net.minecraft.util.Rotation;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.util.math.vector.Vector2f;
 import net.minecraft.util.math.vector.Vector3d;
-import javax.annotation.Nullable;
+import net.minecraft.world.World;
 
+import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
 
@@ -154,7 +152,7 @@ public class ChiseledBookShelfBlock2 extends ContainerBlock {
     private static void addBook(World level, BlockPos pos, PlayerEntity player, ChiseledBookShelfBlockEntity2 chiseledBookShelfBlockEntity2, ItemStack itemStack, int i) {
         if (!level.isClientSide) {
             player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
-            SoundEvent soundevent = SoundEvents.BOOK_PUT;
+            SoundEvent soundevent = (itemStack.getItem() == Items.ENCHANTED_BOOK ? ModSounds.CHISELED_BOOKSHELF_INSERT_ENCHANTED : ModSounds.CHISELED_BOOKSHELF_INSERT).get();
             chiseledBookShelfBlockEntity2.setItem(i, itemStack.split(1));
             level.playSound((PlayerEntity)null, pos, soundevent, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (player.isCreative()) {
@@ -167,7 +165,7 @@ public class ChiseledBookShelfBlock2 extends ContainerBlock {
     private static void removeBook(World p_262654_, BlockPos p_262601_, PlayerEntity p_262636_, ChiseledBookShelfBlockEntity2 p_262605_, int p_262673_) {
         if (!p_262654_.isClientSide) {
             ItemStack itemstack = p_262605_.removeItem(p_262673_, 1);
-            SoundEvent soundevent = SoundEvents.BOOK_PAGE_TURN;
+            SoundEvent soundevent = (itemstack.getItem() == Items.ENCHANTED_BOOK ? ModSounds.CHISELED_BOOKSHELF_PICKUP_ENCHANTED : ModSounds.CHISELED_BOOKSHELF_PICKUP).get();
             p_262654_.playSound((PlayerEntity)null, p_262601_, soundevent, SoundCategory.BLOCKS, 1.0F, 1.0F);
             if (!p_262636_.inventory.add(itemstack)) {
                 p_262636_.drop(itemstack, false);

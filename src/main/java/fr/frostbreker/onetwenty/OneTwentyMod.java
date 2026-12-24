@@ -3,6 +3,7 @@ package fr.frostbreker.onetwenty;
 import fr.frostbreker.onetwenty.client.model.CamelModel;
 import fr.frostbreker.onetwenty.client.model.ModRaftModel;
 import fr.frostbreker.onetwenty.client.model.SnifferModel;
+import fr.frostbreker.onetwenty.client.model.geom.ModelLayerLocation;
 import fr.frostbreker.onetwenty.client.particle.CherryParticle;
 import fr.frostbreker.onetwenty.client.renderer.ArmorTrimLayer;
 import fr.frostbreker.onetwenty.client.renderer.CamelRenderer;
@@ -23,39 +24,38 @@ import fr.frostbreker.onetwenty.recipe.ModRecipeSerializers;
 import fr.frostbreker.onetwenty.screen.ModMenuTypes;
 import fr.frostbreker.onetwenty.screen.ModSmithingScreen;
 import fr.frostbreker.onetwenty.utils.Reference;
-import org.apache.logging.log4j.LogManager;
 import fr.frostbreker.onetwenty.world.ModConfiguredFeatures;
 import fr.frostbreker.onetwenty.world.biome.ModBiomes;
 import fr.frostbreker.onetwenty.world.tree.ModFoliagePlacerTypes;
 import fr.frostbreker.onetwenty.world.tree.ModTrunkPlacerTypes;
-import net.minecraft.client.gui.ScreenManager;
-import net.minecraft.client.renderer.entity.model.ArmorStandArmorModel;
-import net.minecraft.client.renderer.entity.model.BipedModel;
-import net.minecraft.client.renderer.RenderTypeLookup;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.Atlases;
-import net.minecraft.client.renderer.tileentity.SignTileEntityRenderer;
-import net.minecraft.client.renderer.entity.LivingRenderer;
-import net.minecraft.client.renderer.entity.PlayerRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererManager;
-import fr.frostbreker.onetwenty.client.model.geom.ModelLayerLocation;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.client.registry.RenderingRegistry;
-import net.minecraft.entity.EntityType;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.FlowerPotBlock;
 import net.minecraft.block.WoodType;
+import net.minecraft.client.gui.ScreenManager;
+import net.minecraft.client.renderer.Atlases;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderTypeLookup;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererManager;
+import net.minecraft.client.renderer.entity.LivingRenderer;
+import net.minecraft.client.renderer.entity.PlayerRenderer;
+import net.minecraft.client.renderer.entity.model.ArmorStandArmorModel;
+import net.minecraft.client.renderer.entity.model.BipedModel;
+import net.minecraft.client.renderer.tileentity.SignTileEntityRenderer;
+import net.minecraft.entity.EntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ParticleFactoryRegisterEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 @Mod(Reference.MODID)
@@ -67,7 +67,7 @@ public class OneTwentyMod {
         }
     };
     public static final String MOD_ID = Reference.MODID;
-    private static final Logger LOGGER = LogManager.getLogger();
+    public static final Logger LOGGER = LogManager.getLogger();
 
     public OneTwentyMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -103,6 +103,8 @@ public class OneTwentyMod {
     private void commonSetup(final FMLCommonSetupEvent event) {
         fr.frostbreker.onetwenty.network.ModNetwork.register();
         event.enqueueWork(() -> {
+            fr.frostbreker.onetwenty.sculk.Frequencies.apply();
+            fr.frostbreker.onetwenty.entity.BirdFood.addSniffedSeeds();
             ModTrunkPlacerTypes.register();
             ModConfiguredFeatures.register();
             fr.frostbreker.onetwenty.world.archaeology.TrailRuins.setup();
@@ -128,6 +130,7 @@ public class OneTwentyMod {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
+                fr.frostbreker.onetwenty.client.TrimTexture.registerItemProperty();
                 ScreenManager.register(ModMenuTypes.SMITHING_MENU.get(), ModSmithingScreen::new);
                 Atlases.addWoodType(ModWoodTypes.CHERRY);
                 Atlases.addWoodType(ModWoodTypes.BAMBOO);
@@ -161,6 +164,8 @@ public class OneTwentyMod {
             ModelLayerLocation.register(SnifferModel.LAYER_LOCATION, SnifferModel::createBodyLayer);
 
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignTileEntityRenderer::new);
+            fr.frostbreker.onetwenty.client.model.PiglinHeadModel.register();
+            ClientRegistry.bindTileEntityRenderer(ModBlockEntities.PIGLIN_HEAD.get(), net.minecraft.client.renderer.tileentity.SkullTileEntityRenderer::new);
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.HANGING_SIGN_BLOCK_ENTITIES.get(), ModHangingSignRenderer::new);
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.DECORATED_POT.get(), fr.frostbreker.onetwenty.client.renderer.DecoratedPotRenderer::new);
 
@@ -173,6 +178,7 @@ public class OneTwentyMod {
         @SubscribeEvent
         public static void registerParticles(ParticleFactoryRegisterEvent event) {
             net.minecraft.client.Minecraft.getInstance().particleEngine.register(ModParticles.CHERRY_LEAVES.get(), CherryParticle.Provider::new);
+            net.minecraft.client.Minecraft.getInstance().particleEngine.register(ModParticles.DUST_PLUME.get(), fr.frostbreker.onetwenty.client.particle.DustPlumeParticle.Provider::new);
         }
 
         /** Adds the armor trim layer to players, armor stands and humanoid mobs (vanilla renderers exist by client setup). */

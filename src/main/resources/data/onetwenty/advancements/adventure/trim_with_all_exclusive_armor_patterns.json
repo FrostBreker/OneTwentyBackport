@@ -1,0 +1,47 @@
+{
+  "parent": "onetwenty:adventure/trim_with_any_armor_pattern",
+  "display": {
+    "icon": {
+      "item": "onetwenty:silence_armor_trim_smithing_template"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.trim_all.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.trim_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rib": {
+      "trigger": "minecraft:impossible"
+    },
+    "silence": {
+      "trigger": "minecraft:impossible"
+    },
+    "snout": {
+      "trigger": "minecraft:impossible"
+    },
+    "spire": {
+      "trigger": "minecraft:impossible"
+    },
+    "tide": {
+      "trigger": "minecraft:impossible"
+    },
+    "vex": {
+      "trigger": "minecraft:impossible"
+    },
+    "ward": {
+      "trigger": "minecraft:impossible"
+    },
+    "wayfinder": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,9 +1,5 @@
 package fr.frostbreker.onetwenty.client.renderer;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import fr.frostbreker.onetwenty.OneTwentyMod;
@@ -21,6 +17,10 @@ import net.minecraft.util.math.vector.Matrix3f;
 import net.minecraft.util.math.vector.Matrix4f;
 import net.minecraft.util.math.vector.Vector3f;
 import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Renders a placed decorated pot like 1.20: the base (neck, top, bottom) from decorated_pot_base and one
@@ -63,6 +63,7 @@ public class DecoratedPotRenderer extends TileEntityRenderer<DecoratedPotBlockEn
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.0D, 0.5D);
         poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0F - facing.toYRot()));
+        wobble(pot, partialTicks, poseStack);
         poseStack.translate(-0.5D, 0.0D, -0.5D);
 
         IVertexBuilder base = buffers.getBuffer(RenderType.entitySolid(BASE));
@@ -97,6 +98,26 @@ public class DecoratedPotRenderer extends TileEntityRenderer<DecoratedPotBlockEn
             poseStack.popPose();
         }
         poseStack.popPose();
+    }
+
+    /** Around the middle of the pot: it swings when it takes an item and shakes when it refuses one. */
+    private static void wobble(DecoratedPotBlockEntity pot, float partialTicks, MatrixStack poseStack) {
+        DecoratedPotBlockEntity.WobbleStyle style = pot.lastWobbleStyle;
+        if (style == null || pot.getLevel() == null) {
+            return;
+        }
+        float progress = ((float) (pot.getLevel().getGameTime() - pot.wobbleStartedAtTick) + partialTicks) / (float) style.duration;
+        if (progress < 0.0F || progress > 1.0F) {
+            return;
+        }
+        if (style == DecoratedPotBlockEntity.WobbleStyle.POSITIVE) {
+            float angle = progress * PI * 2.0F;
+            float tilt = -1.5F * (net.minecraft.util.math.MathHelper.cos(angle) + 0.5F) * net.minecraft.util.math.MathHelper.sin(angle / 2.0F);
+            poseStack.mulPose(Vector3f.XP.rotation(tilt * 0.015625F));
+            poseStack.mulPose(Vector3f.ZP.rotation(net.minecraft.util.math.MathHelper.sin(angle) * 0.015625F));
+        } else {
+            poseStack.mulPose(Vector3f.YP.rotation(net.minecraft.util.math.MathHelper.sin(-progress * 3.0F * PI) * 0.125F * (1.0F - progress)));
+        }
     }
 
     /** ModelPart.translateAndRotate: offset in pixels, then Z, Y and X rotations. */

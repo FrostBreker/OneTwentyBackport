@@ -2,20 +2,20 @@ package fr.frostbreker.onetwenty.client.renderer;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
+import fr.frostbreker.onetwenty.client.TrimTexture;
 import fr.frostbreker.onetwenty.trim.ArmorTrim;
-import fr.frostbreker.onetwenty.trim.TrimMaterial;
-import net.minecraft.client.renderer.entity.model.BipedModel;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ItemRenderer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.IEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
+import net.minecraft.client.renderer.entity.model.BipedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -59,13 +59,12 @@ public class ArmorTrimLayer<T extends LivingEntity, M extends BipedModel<T>, A e
         this.getParentModel().copyPropertiesTo(model);
         setPartVisibility(model, slot);
 
-        ResourceLocation texture = trim.pattern().getArmorTexture(isLeggings);
-        TrimMaterial material = trim.material();
+        ResourceLocation texture = TrimTexture.get(trim, armorItem, isLeggings);
         IVertexBuilder consumer = ItemRenderer.getArmorFoilBuffer(
                 bufferSource, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
 
         model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY,
-                material.r(), material.g(), material.b(), 1.0F);
+                1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private void setPartVisibility(A model, EquipmentSlotType slot) {

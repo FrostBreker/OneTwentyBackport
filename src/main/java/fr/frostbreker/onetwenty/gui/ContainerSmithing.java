@@ -1,8 +1,10 @@
 package fr.frostbreker.onetwenty.gui;
 
-import fr.frostbreker.frostbackport.api.ArmorTrimApi;
-import fr.frostbreker.frostbackport.api.BackportTags;
+import com.google.common.collect.ImmutableMap;
+import fr.frostbreker.onetwenty.init.ModAdvancements;
 import fr.frostbreker.onetwenty.init.ModItems;
+import fr.frostbreker.onetwenty.trim.ArmorTrim;
+import fr.frostbreker.onetwenty.trim.TrimMaterial;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Items;
@@ -15,231 +17,222 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
+import javax.annotation.Nullable;
+import java.util.Map;
+
+/** The smithing table of 1.20: a template, a piece of equipment and a material. */
 public class ContainerSmithing extends Container {
-    private final IInventory inputSlots;
-    private final InventoryCraftResult resultSlot = new InventoryCraftResult();
+    public static final int TEMPLATE_SLOT = 0;
+    public static final int BASE_SLOT = 1;
+    public static final int ADDITION_SLOT = 2;
+    public static final int RESULT_SLOT = 3;
+    private static final int INVENTORY_START = 4;
+    private static final int HOTBAR_START = 31;
+    private static final int INVENTORY_END = 40;
+    /** The netherite equipment belongs to the Nether mod. */
+    private static final Map<Item, String> UPGRADES = ImmutableMap.<Item, String>builder()
+            .put(Items.DIAMOND_SWORD, "netherite_sword")
+            .put(Items.DIAMOND_PICKAXE, "netherite_pickaxe")
+            .put(Items.DIAMOND_AXE, "netherite_axe")
+            .put(Items.DIAMOND_SHOVEL, "netherite_shovel")
+            .put(Items.DIAMOND_HOE, "netherite_hoe")
+            .put(Items.DIAMOND_HELMET, "netherite_helmet")
+            .put(Items.DIAMOND_CHESTPLATE, "netherite_chestplate")
+            .put(Items.DIAMOND_LEGGINGS, "netherite_leggings")
+            .put(Items.DIAMOND_BOOTS, "netherite_boots")
+            .build();
+
+    private final IInventory input = new InventoryBasic("Smithing", true, 3) {
+        @Override
+        public void markDirty() {
+            super.markDirty();
+            ContainerSmithing.this.onCraftMatrixChanged(this);
+        }
+    };
+    private final InventoryCraftResult result = new InventoryCraftResult();
     private final World world;
     private final BlockPos pos;
-    private int usedTmplSlot = -1;
-    private int usedBaseSlot = -1;
-    private int usedMatSlot = -1;
 
-    public ContainerSmithing(InventoryPlayer playerInv, World world, BlockPos pos) {
+    public ContainerSmithing(InventoryPlayer inventory, World world, BlockPos pos) {
         this.world = world;
         this.pos = pos;
-        this.inputSlots = new InventoryBasic("Smithing", true, 3) {
+        this.addSlotToContainer(new Slot(this.input, TEMPLATE_SLOT, 8, 48) {
             @Override
-            public void markDirty() {
-                super.markDirty();
-                ContainerSmithing.this.onCraftMatrixChanged(this);
+            public boolean isItemValid(ItemStack stack) {
+                return isTemplate(stack);
             }
-        };
-
-        // 3 Input slots (order-independent!) + Result slot
-        this.addSlotToContainer(new Slot(inputSlots, 0, 26, 47));
-        this.addSlotToContainer(new Slot(inputSlots, 1, 50, 47));
-        this.addSlotToContainer(new Slot(inputSlots, 2, 74, 47));
-        this.addSlotToContainer(new Slot(resultSlot, 0, 134, 47) {
-            @Override public boolean isItemValid(ItemStack stack) { return false; }
+        });
+        this.addSlotToContainer(new Slot(this.input, BASE_SLOT, 26, 48) {
+            @Override
+            public boolean isItemValid(ItemStack stack) {
+                return isBase(stack);
+            }
+        });
+        this.addSlotToContainer(new Slot(this.input, ADDITION_SLOT, 44, 48) {
+            @Override
+            public boolean isItemValid(ItemStack stack) {
+                return TrimMaterial.fromIngredient(stack) != null;
+            }
+        });
+        this.addSlotToContainer(new Slot(this.result, 0, 98, 48) {
+            @Override
+            public boolean isItemValid(ItemStack stack) {
+                return false;
+            }
 
             @Override
             public ItemStack onTake(EntityPlayer player, ItemStack stack) {
-                if (usedTmplSlot >= 0) inputSlots.decrStackSize(usedTmplSlot, 1);
-                if (usedBaseSlot >= 0) inputSlots.decrStackSize(usedBaseSlot, 1);
-                if (usedMatSlot >= 0) inputSlots.decrStackSize(usedMatSlot, 1);
-                world.playSound(null, pos, SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, 0.8F, 1.1F);
-                updateResult();
+                ContainerSmithing.this.onTakeResult(player, stack);
                 return stack;
             }
         });
-
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                this.addSlotToContainer(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+            for (int column = 0; column < 9; column++) {
+                this.addSlotToContainer(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
             }
         }
-        for (int col = 0; col < 9; col++) {
-            this.addSlotToContainer(new Slot(playerInv, col, 8 + col * 18, 142));
+        for (int column = 0; column < 9; column++) {
+            this.addSlotToContainer(new Slot(inventory, column, 8 + column * 18, 142));
+        }
+    }
+
+    private void onTakeResult(EntityPlayer player, ItemStack stack) {
+        stack.onCrafting(player.world, player, stack.getCount());
+        ResourceLocation pattern = ArmorTrim.patternOf(this.input.getStackInSlot(TEMPLATE_SLOT));
+        if (pattern != null) {
+            ModAdvancements.trimmed(player, pattern.getPath());
+        }
+        for (int slot = 0; slot < 3; slot++) {
+            this.input.decrStackSize(slot, 1);
+        }
+        if (!this.world.isRemote) {
+            SoundEvent sound = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("netherite", "block.smithing_table.use"));
+            this.world.playSound(null, this.pos, sound == null ? SoundEvents.BLOCK_ANVIL_USE : sound, SoundCategory.BLOCKS, 1.0F, this.world.rand.nextFloat() * 0.1F + 0.9F);
         }
     }
 
     @Override
-    public void onCraftMatrixChanged(IInventory inventoryIn) {
-        super.onCraftMatrixChanged(inventoryIn);
-        updateResult();
-    }
-
-    private void updateResult() {
-        usedTmplSlot = -1;
-        usedBaseSlot = -1;
-        usedMatSlot = -1;
-
-        int tmplIdx = -1, baseIdx = -1, matIdx = -1;
-        for (int i = 0; i < 3; i++) {
-            ItemStack s = inputSlots.getStackInSlot(i);
-            if (s.isEmpty()) continue;
-            if (tmplIdx < 0 && isTrimTemplate(s)) {
-                tmplIdx = i;
-            } else if (baseIdx < 0 && (s.getItem() instanceof ItemArmor || getNetheriteUpgrade(s.getItem()) != null)) {
-                baseIdx = i;
-            } else if (matIdx < 0 && resolveTrimMaterial(s) != null) {
-                matIdx = i;
-            }
-        }
-
-        if (baseIdx < 0 || matIdx < 0) {
-            resultSlot.setInventorySlotContents(0, ItemStack.EMPTY);
+    public void onCraftMatrixChanged(IInventory inventory) {
+        super.onCraftMatrixChanged(inventory);
+        if (inventory == this.input) {
+            this.result.setInventorySlotContents(0, craft(this.input.getStackInSlot(TEMPLATE_SLOT), this.input.getStackInSlot(BASE_SLOT), this.input.getStackInSlot(ADDITION_SLOT)));
             this.detectAndSendChanges();
-            return;
         }
+    }
 
-        ItemStack tmpl = tmplIdx >= 0 ? inputSlots.getStackInSlot(tmplIdx) : ItemStack.EMPTY;
-        ItemStack base = inputSlots.getStackInSlot(baseIdx);
-        ItemStack mat = inputSlots.getStackInSlot(matIdx);
+    public static boolean isTemplate(ItemStack stack) {
+        return stack.getItem() == ModItems.NETHERITE_UPGRADE_TEMPLATE || ArmorTrim.patternOf(stack) != null;
+    }
 
-        // 1. Cross-mod synergy: 1.20 Netherite Upgrade (requires Netherite Upgrade Template + Diamond Gear + Netherite Ingot)
-        if (!tmpl.isEmpty() && tmpl.getItem() == ModItems.NETHERITE_UPGRADE_TEMPLATE && isNetheriteIngot(mat)) {
-            Item upgraded = getNetheriteUpgrade(base.getItem());
-            if (upgraded != null) {
-                ItemStack out = new ItemStack(upgraded, 1);
-                if (base.hasTagCompound()) {
-                    out.setTagCompound(base.getTagCompound().copy());
-                }
-                usedTmplSlot = tmplIdx;
-                usedBaseSlot = baseIdx;
-                usedMatSlot = matIdx;
-                resultSlot.setInventorySlotContents(0, out);
-                this.detectAndSendChanges();
-                return;
+    private static boolean isBase(ItemStack stack) {
+        return stack.getItem() instanceof ItemArmor || upgradeOf(stack.getItem()) != null;
+    }
+
+    @Nullable
+    private static Item upgradeOf(Item item) {
+        String name = UPGRADES.get(item);
+        return name == null ? null : Item.getByNameOrId("netherite:" + name);
+    }
+
+    /** The upgraded or trimmed equipment, empty when these items do nothing together. */
+    public static ItemStack craft(ItemStack template, ItemStack base, ItemStack addition) {
+        if (template.isEmpty() || base.isEmpty() || addition.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        if (template.getItem() == ModItems.NETHERITE_UPGRADE_TEMPLATE) {
+            Item upgrade = TrimMaterial.isNetheriteIngot(addition) ? upgradeOf(base.getItem()) : null;
+            if (upgrade == null) {
+                return ItemStack.EMPTY;
             }
-        }
-
-        // 2. Armor Trim (requires Template + Armor + Trim Material)
-        if (!tmpl.isEmpty() && base.getItem() instanceof ItemArmor) {
-            String matName = resolveTrimMaterial(mat);
-            if (matName != null) {
-                for (ArmorTrimApi.TrimPatternEntry entry : ArmorTrimApi.getPatterns()) {
-                    if (tmpl.getItem() == entry.templateItem().get()) {
-                        ItemStack out = base.copy();
-                        out.setCount(1);
-                        NBTTagCompound tag = out.hasTagCompound() ? out.getTagCompound() : new NBTTagCompound();
-                        NBTTagCompound trim = new NBTTagCompound();
-                        trim.setString("pattern", entry.id().toString());
-                        trim.setString("material", matName);
-                        tag.setTag("Trim", trim);
-                        out.setTagCompound(tag);
-                        usedTmplSlot = tmplIdx;
-                        usedBaseSlot = baseIdx;
-                        usedMatSlot = matIdx;
-                        resultSlot.setInventorySlotContents(0, out);
-                        this.detectAndSendChanges();
-                        return;
-                    }
-                }
+            ItemStack upgraded = new ItemStack(upgrade, 1, base.getItemDamage());
+            if (base.hasTagCompound()) {
+                upgraded.setTagCompound(base.getTagCompound().copy());
             }
+            return upgraded;
         }
-
-        resultSlot.setInventorySlotContents(0, ItemStack.EMPTY);
-        this.detectAndSendChanges();
+        ResourceLocation pattern = ArmorTrim.patternOf(template);
+        TrimMaterial material = TrimMaterial.fromIngredient(addition);
+        if (pattern == null || material == null || !(base.getItem() instanceof ItemArmor)) {
+            return ItemStack.EMPTY;
+        }
+        ArmorTrim trim = new ArmorTrim(pattern, material);
+        if (trim.equals(ArmorTrim.of(base))) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack trimmed = base.copy();
+        trimmed.setCount(1);
+        trim.applyTo(trimmed);
+        return trimmed;
     }
 
-    private static boolean isTrimTemplate(ItemStack stack) {
-        if (stack.getItem() == ModItems.NETHERITE_UPGRADE_TEMPLATE) return true;
-        for (ArmorTrimApi.TrimPatternEntry entry : ArmorTrimApi.getPatterns()) {
-            if (stack.getItem() == entry.templateItem().get()) return true;
-        }
-        return false;
-    }
-
-    private static boolean isNetheriteIngot(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        ResourceLocation reg = stack.getItem().getRegistryName();
-        if (reg != null && "netherite".equals(reg.getNamespace()) && "netherite_ingot".equals(reg.getPath())) {
-            return true;
-        }
-        for (int id : OreDictionary.getOreIDs(stack)) {
-            if ("ingotNetherite".equals(OreDictionary.getOreName(id))) return true;
-        }
-        return false;
-    }
-
-    private static Item getNetheriteUpgrade(Item diamondItem) {
-        String target = null;
-        if (diamondItem == Items.DIAMOND_SWORD) target = "netherite:netherite_sword";
-        else if (diamondItem == Items.DIAMOND_PICKAXE) target = "netherite:netherite_pickaxe";
-        else if (diamondItem == Items.DIAMOND_AXE) target = "netherite:netherite_axe";
-        else if (diamondItem == Items.DIAMOND_SHOVEL) target = "netherite:netherite_shovel";
-        else if (diamondItem == Items.DIAMOND_HOE) target = "netherite:netherite_hoe";
-        else if (diamondItem == Items.DIAMOND_HELMET) target = "netherite:netherite_helmet";
-        else if (diamondItem == Items.DIAMOND_CHESTPLATE) target = "netherite:netherite_chestplate";
-        else if (diamondItem == Items.DIAMOND_LEGGINGS) target = "netherite:netherite_leggings";
-        else if (diamondItem == Items.DIAMOND_BOOTS) target = "netherite:netherite_boots";
-        return target != null ? Item.getByNameOrId(target) : null;
-    }
-
-    private static String resolveTrimMaterial(ItemStack stack) {
-        Item item = stack.getItem();
-        if (item == Items.IRON_INGOT) return "Iron";
-        if (item == Items.GOLD_INGOT) return "Gold";
-        if (item == Items.DIAMOND) return "Diamond";
-        if (item == Items.EMERALD) return "Emerald";
-        if (item == Items.QUARTZ) return "Quartz";
-        if (item == Items.REDSTONE) return "Redstone";
-        if (item == Items.DYE && stack.getMetadata() == 4) return "Lapis";
-        if (isNetheriteIngot(stack)) return "Netherite";
-        if (BackportTags.matches(stack, BackportTags.COPPER_INGOTS)) return "Copper";
-        if (BackportTags.matches(stack, BackportTags.AMETHYST_SHARDS)) return "Amethyst";
-        return null;
+    /** The items in the table do nothing together. */
+    public boolean hasInvalidInput() {
+        return !this.input.getStackInSlot(TEMPLATE_SLOT).isEmpty() && !this.input.getStackInSlot(BASE_SLOT).isEmpty()
+                && !this.input.getStackInSlot(ADDITION_SLOT).isEmpty() && this.result.getStackInSlot(0).isEmpty();
     }
 
     @Override
-    public void onContainerClosed(EntityPlayer playerIn) {
-        super.onContainerClosed(playerIn);
-        if (!world.isRemote) {
-            this.clearContainer(playerIn, world, inputSlots);
+    public void onContainerClosed(EntityPlayer player) {
+        super.onContainerClosed(player);
+        if (!this.world.isRemote) {
+            this.clearContainer(player, this.world, this.input);
         }
     }
 
+    /** A double click does not take the result. */
     @Override
-    public ItemStack transferStackInSlot(EntityPlayer playerIn, int index) {
-        ItemStack copy = ItemStack.EMPTY;
+    public boolean canMergeSlot(ItemStack stack, Slot slot) {
+        return slot.inventory != this.result && super.canMergeSlot(stack, slot);
+    }
+
+    @Override
+    public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         Slot slot = this.inventorySlots.get(index);
-        if (slot != null && slot.getHasStack()) {
-            ItemStack stack = slot.getStack();
-            copy = stack.copy();
-            if (index == 3) {
-                if (!this.mergeItemStack(stack, 4, 40, true)) return ItemStack.EMPTY;
-                slot.onSlotChange(stack, copy);
-            } else if (index < 3) {
-                if (!this.mergeItemStack(stack, 4, 40, false)) return ItemStack.EMPTY;
-            } else {
-                if (isTrimTemplate(stack)) {
-                    if (!this.mergeItemStack(stack, 0, 1, false)) return ItemStack.EMPTY;
-                } else if (stack.getItem() instanceof ItemArmor || getNetheriteUpgrade(stack.getItem()) != null) {
-                    if (!this.mergeItemStack(stack, 1, 2, false)) return ItemStack.EMPTY;
-                } else if (resolveTrimMaterial(stack) != null) {
-                    if (!this.mergeItemStack(stack, 2, 3, false)) return ItemStack.EMPTY;
-                } else {
+        if (slot == null || !slot.getHasStack()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack stack = slot.getStack();
+        ItemStack before = stack.copy();
+        if (index == RESULT_SLOT) {
+            if (!this.mergeItemStack(stack, INVENTORY_START, INVENTORY_END, true)) {
+                return ItemStack.EMPTY;
+            }
+            slot.onSlotChange(stack, before);
+        } else if (index < RESULT_SLOT) {
+            if (!this.mergeItemStack(stack, INVENTORY_START, INVENTORY_END, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else {
+            int target = isTemplate(stack) ? TEMPLATE_SLOT : TrimMaterial.fromIngredient(stack) != null ? ADDITION_SLOT : isBase(stack) ? BASE_SLOT : -1;
+            if (target >= 0 && !this.inventorySlots.get(target).getHasStack()) {
+                if (!this.mergeItemStack(stack, target, target + 1, false)) {
                     return ItemStack.EMPTY;
                 }
+            } else if (index < HOTBAR_START ? !this.mergeItemStack(stack, HOTBAR_START, INVENTORY_END, false) : !this.mergeItemStack(stack, INVENTORY_START, HOTBAR_START, false)) {
+                return ItemStack.EMPTY;
             }
-            if (stack.isEmpty()) slot.putStack(ItemStack.EMPTY);
-            else slot.onSlotChanged();
-            if (stack.getCount() == copy.getCount()) return ItemStack.EMPTY;
-            slot.onTake(playerIn, stack);
         }
-        return copy;
+        if (stack.isEmpty()) {
+            slot.putStack(ItemStack.EMPTY);
+        } else {
+            slot.onSlotChanged();
+        }
+        if (stack.getCount() == before.getCount()) {
+            return ItemStack.EMPTY;
+        }
+        slot.onTake(player, index == RESULT_SLOT ? before : stack);
+        return before;
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer playerIn) {
-        return playerIn.getDistanceSq(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
+    public boolean canInteractWith(EntityPlayer player) {
+        return !this.world.isAirBlock(this.pos) && player.getDistanceSq(this.pos.getX() + 0.5D, this.pos.getY() + 0.5D, this.pos.getZ() + 0.5D) <= 64.0D;
     }
 }

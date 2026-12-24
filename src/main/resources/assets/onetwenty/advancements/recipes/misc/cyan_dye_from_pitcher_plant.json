@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:cyan_dye_from_pitcher_plant"
+    ]
+  },
+  "criteria": {
+    "has_pitcher_plant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwenty:pitcher_plant"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:cyan_dye_from_pitcher_plant"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_pitcher_plant",
+      "has_the_recipe"
+    ]
+  ]
+}

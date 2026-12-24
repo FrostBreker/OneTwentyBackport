@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:bamboo_wood"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minecraft:item_exists",
+        "item": "netherite:chain"
+      }
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:bamboo_hanging_sign_from_iron"
+    ]
+  },
+  "criteria": {
+    "has_stripped_bamboo_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwenty:stripped_bamboo_block"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:bamboo_hanging_sign_from_iron"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_bamboo_block",
+      "has_the_recipe"
+    ]
+  ]
+}

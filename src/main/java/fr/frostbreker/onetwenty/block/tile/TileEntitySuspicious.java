@@ -1,6 +1,8 @@
 package fr.frostbreker.onetwenty.block.tile;
 
 import fr.frostbreker.onetwenty.block.BlockSuspicious;
+import fr.frostbreker.onetwenty.init.ModAdvancements;
+import fr.frostbreker.onetwenty.init.ModItems;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -49,7 +51,7 @@ public class TileEntitySuspicious extends TileEntity {
         this.unpackLoot(player);
         int prevStage = this.getCompletionState();
         if (++this.brushCount >= REQUIRED_BRUSHES_TO_BREAK) {
-            this.brushingCompleted(hitFace);
+            this.brushingCompleted(player, hitFace);
             return true;
         }
         this.world.scheduleUpdate(this.pos, this.getBlockType(), BRUSH_RESET_TICKS);
@@ -117,8 +119,11 @@ public class TileEntitySuspicious extends TileEntity {
         this.markDirty();
     }
 
-    private void brushingCompleted(EnumFacing hitFace) {
+    private void brushingCompleted(EntityPlayer player, EnumFacing hitFace) {
         IBlockState state = this.world.getBlockState(this.pos);
+        if (ModItems.POTTERY_SHERDS.contains(this.item.getItem())) {
+            ModAdvancements.grant(player, "adventure/salvage_sherd");
+        }
         this.dropContent(hitFace);
         if (state.getBlock() instanceof BlockSuspicious) {
             this.world.playEvent(2001, this.pos, net.minecraft.block.Block.getStateId(state));

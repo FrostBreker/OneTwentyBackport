@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "bamboo"
+    }
+  ],
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "type": "forge:ore_dict",
+      "ore": "bamboo"
+    }
+  },
+  "result": {
+    "item": "onetwenty:bamboo_block"
+  }
+}

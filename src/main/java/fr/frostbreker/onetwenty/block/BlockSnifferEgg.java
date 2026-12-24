@@ -2,18 +2,19 @@ package fr.frostbreker.onetwenty.block;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.entity.EntitySniffer;
+import fr.frostbreker.onetwenty.init.ModSounds;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
 import java.util.Random;
 
 /**
@@ -34,7 +35,7 @@ public class BlockSnifferEgg extends Block {
         this.setTranslationKey(OneTwentyMod.MOD_ID + ".sniffer_egg");
         this.setCreativeTab(OneTwentyMod.TAB);
         this.setHardness(0.5F);
-        this.setSoundType(SoundType.STONE);
+        this.setSoundType(SoundType.METAL);
         this.setDefaultState(this.blockState.getBaseState().withProperty(HATCH, 0));
     }
 
@@ -70,15 +71,15 @@ public class BlockSnifferEgg extends Block {
         if (world.isRemote) return;
         int hatch = state.getValue(HATCH);
         if (hatch < 2) {
-            world.playSound(null, pos, SoundEvents.BLOCK_STONE_HIT, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+            world.playSound(null, pos, ModSounds.SNIFFER_EGG_CRACK, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             world.setBlockState(pos, state.withProperty(HATCH, hatch + 1), 2);
             world.scheduleUpdate(pos, this, hatchDelay(world, pos));
             return;
         }
-        world.playSound(null, pos, fr.frostbreker.onetwenty.init.ModSounds.SNIFFER_EGG_CRACK, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+        world.playSound(null, pos, ModSounds.SNIFFER_EGG_HATCH, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
         world.destroyBlock(pos, false);
         EntitySniffer sniffer = new EntitySniffer(world);
-        sniffer.setGrowingAge(-24000);
+        sniffer.setGrowingAge(-48000);
         sniffer.setLocationAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
         world.spawnEntity(sniffer);
     }

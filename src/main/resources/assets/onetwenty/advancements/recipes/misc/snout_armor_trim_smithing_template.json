@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:trims"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "netherite"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:snout_armor_trim_smithing_template"
+    ]
+  },
+  "criteria": {
+    "has_snout_armor_trim_smithing_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwenty:snout_armor_trim_smithing_template"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:snout_armor_trim_smithing_template"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_snout_armor_trim_smithing_template",
+      "has_the_recipe"
+    ]
+  ]
+}

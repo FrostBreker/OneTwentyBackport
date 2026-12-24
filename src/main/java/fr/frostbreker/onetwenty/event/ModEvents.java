@@ -1,27 +1,32 @@
 package fr.frostbreker.onetwenty.event;
 
-import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.onetwenty.OneTwentyMod;
+import fr.frostbreker.onetwenty.gui.ModGuiHandler;
 import fr.frostbreker.onetwenty.init.ModBlocks;
+import fr.frostbreker.onetwenty.init.ModSounds;
+import fr.frostbreker.onetwenty.trim.ArmorTrim;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.item.ItemArmor;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemAxe;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumActionResult;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 @Mod.EventBusSubscriber(modid = OneTwentyMod.MOD_ID)
 public final class ModEvents {
+    private static final ResourceLocation SMITHING_TABLE = new ResourceLocation("netherite", "smithing_table");
+
     private ModEvents() {}
 
     @SubscribeEvent
@@ -40,57 +45,38 @@ public final class ModEvents {
             if (!world.isRemote) {
                 int meta = b.getMetaFromState(state);
                 world.setBlockState(pos, stripped.getStateFromMeta(meta), 11);
-                world.playSound(null, pos, SoundEvents.BLOCK_WOOD_HIT, SoundCategory.BLOCKS, 1.0F, 1.2F);
+                world.playSound(null, pos, ModSounds.AXE_STRIP, SoundCategory.BLOCKS, 1.0F, 1.0F);
                 event.getItemStack().damageItem(1, event.getEntityPlayer());
             }
+            event.setCancellationResult(net.minecraft.util.EnumActionResult.SUCCESS);
             event.setCanceled(true);
         }
     }
 
-    /**
-     * Anvil Armor Trimming supporting all 16 1.20 patterns + external patterns (e.g. Bolt & Flow from 1.21) via ArmorTrimApi!
-     */
+    @SideOnly(Side.CLIENT)
     @SubscribeEvent
-    public static void onAnvilTrim(AnvilUpdateEvent event) {
-        ItemStack left = event.getLeft();
-        ItemStack right = event.getRight();
-        if (!(left.getItem() instanceof ItemArmor) || right.isEmpty()) return;
-
-        for (ArmorTrimApi.TrimPatternEntry entry : ArmorTrimApi.getPatterns()) {
-            if (right.getItem() == entry.templateItem().get()) {
-                ItemStack out = left.copy();
-                NBTTagCompound tag = out.hasTagCompound() ? out.getTagCompound() : new NBTTagCompound();
-                NBTTagCompound trim = new NBTTagCompound();
-                trim.setString("pattern", entry.id().toString());
-                tag.setTag("Trim", trim);
-                out.setTagCompound(tag);
-                event.setOutput(out);
-                event.setCost(1);
-                event.setMaterialCost(1);
-                return;
-            }
+    public static void onItemTooltip(ItemTooltipEvent event) {
+        ArmorTrim trim = ArmorTrim.of(event.getItemStack());
+        if (trim != null) {
+            String color = trim.material.getTextColor().toString();
+            event.getToolTip().add(TextFormatting.GRAY + I18n.format("item.onetwenty.smithing_template.upgrade.name"));
+            event.getToolTip().add(" " + color + I18n.format(trim.getPatternTranslationKey()));
+            event.getToolTip().add(" " + color + I18n.format(trim.material.getTranslationKey()));
         }
     }
 
+    /** The table of the Nether mod works like the one of 1.20 as well. */
     @SubscribeEvent
-    public static void onItemTooltip(ItemTooltipEvent event) {
-        ItemStack stack = event.getItemStack();
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("Trim")) {
-            NBTTagCompound trim = stack.getTagCompound().getCompoundTag("Trim");
-            String pattern = trim.getString("pattern");
-            String pretty = pattern.contains(":") ? pattern.substring(pattern.indexOf(':') + 1) : pattern;
-            if (!pretty.isEmpty()) {
-                pretty = Character.toUpperCase(pretty.charAt(0)) + pretty.substring(1);
-            }
-            event.getToolTip().add(TextFormatting.GRAY + "Upgrade:");
-            event.getToolTip().add(TextFormatting.AQUA + " " + pretty + " Armor Trim");
-            if (trim.hasKey("material")) {
-                String mat = trim.getString("material");
-                if (!mat.isEmpty()) {
-                    mat = Character.toUpperCase(mat.charAt(0)) + mat.substring(1);
-                    event.getToolTip().add(TextFormatting.YELLOW + " " + mat + " Material");
-                }
-            }
+    public static void onUseSmithingTable(PlayerInteractEvent.RightClickBlock event) {
+        EntityPlayer player = event.getEntityPlayer();
+        if (!SMITHING_TABLE.equals(event.getWorld().getBlockState(event.getPos()).getBlock().getRegistryName()) || player.isSneaking() && !event.getItemStack().isEmpty()) {
+            return;
         }
+        BlockPos pos = event.getPos();
+        if (!event.getWorld().isRemote) {
+            player.openGui(OneTwentyMod.instance, ModGuiHandler.SMITHING_GUI_ID, event.getWorld(), pos.getX(), pos.getY(), pos.getZ());
+        }
+        event.setCancellationResult(EnumActionResult.SUCCESS);
+        event.setCanceled(true);
     }
 }

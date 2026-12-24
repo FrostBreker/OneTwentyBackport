@@ -4,38 +4,42 @@ import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.onetwenty.block.tile.TileEntityChiseledBookshelf;
-import fr.frostbreker.onetwenty.entity.EntityCamel;
+import fr.frostbreker.onetwenty.entity.EntitySniffer;
 import fr.frostbreker.onetwenty.gui.ModGuiHandler;
 import fr.frostbreker.onetwenty.init.ModBiomes;
 import fr.frostbreker.onetwenty.init.ModBlocks;
 import fr.frostbreker.onetwenty.init.ModItems;
+import fr.frostbreker.onetwenty.init.ModSoundTypes;
+import fr.frostbreker.onetwenty.sculk.Frequencies;
+import fr.frostbreker.onetwenty.sculk.TileEntityCalibratedSculkSensor;
 import fr.frostbreker.onetwenty.worldgen.ArchaeologyWorldGen;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.init.Biomes;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.storage.loot.LootTableList;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
-import net.minecraftforge.fml.common.registry.EntityRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
-import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 @Mod(modid = OneTwentyMod.MOD_ID, name = "OneTwentyBackport", version = "2.0.2-1.12.2",
-        acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport@[1.0.1,)")
+        acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport@[1.0.2,)")
 public class OneTwentyMod {
     public static final String MOD_ID = "onetwenty";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
+
+    @SidedProxy(clientSide = "fr.frostbreker.onetwenty.client.ClientProxy", serverSide = "fr.frostbreker.onetwenty.CommonProxy")
+    public static CommonProxy proxy;
 
     @Mod.Instance(MOD_ID)
     public static OneTwentyMod instance;
@@ -52,6 +56,14 @@ public class OneTwentyMod {
         GameRegistry.registerTileEntity(TileEntityChiseledBookshelf.class, id("chiseled_bookshelf"));
         GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntitySuspicious.class, id("suspicious_block"));
         GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign.class, id("hanging_sign"));
+        GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntitySign120.class, id("sign"));
+        GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntityPiglinHead.class, id("piglin_head"));
+        GameRegistry.registerTileEntity(fr.frostbreker.onetwenty.block.tile.TileEntityDecoratedPot.class, id("decorated_pot"));
+        GameRegistry.registerTileEntity(TileEntityCalibratedSculkSensor.class, id("calibrated_sculk_sensor"));
+        fr.frostbreker.onetwenty.sign.SignSides.register();
+        fr.frostbreker.onetwenty.sign.SignNetwork.register();
+        fr.frostbreker.onetwenty.entity.ChestBoatNetwork.register();
+
         BackportCapabilities.registerFeature("onetwenty:cherry_grove");
         BackportCapabilities.registerFeature("onetwenty:bamboo_wood");
         BackportCapabilities.registerFeature("onetwenty:archaeology");
@@ -67,7 +79,12 @@ public class OneTwentyMod {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new ModGuiHandler());
+        LootTableList.register(EntitySniffer.DIGGING_LOOT);
+        Frequencies.apply();
+        ModSoundTypes.changeNetherWood();
         ModBiomes.initBiomes();
+        ModBlocks.initFire();
+        fr.frostbreker.onetwenty.event.PlantEvents.feedBirds();
         ArchaeologyWorldGen archaeology = new ArchaeologyWorldGen();
         GameRegistry.registerWorldGenerator(archaeology, 8);
         net.minecraftforge.common.MinecraftForge.TERRAIN_GEN_BUS.register(archaeology);
@@ -81,7 +98,6 @@ public class OneTwentyMod {
             }
         }
 
-        EntityRegistry.addSpawn(EntityCamel.class, 6, 1, 2, EnumCreatureType.CREATURE, Biomes.DESERT, Biomes.DESERT_HILLS);
         LOGGER.info("OneTwentyBackport 2.0.2-1.12.2 initialized with FrostBackportLib!");
     }
 
@@ -119,9 +135,7 @@ public class OneTwentyMod {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        if (event.getSide() == Side.CLIENT) {
-            fr.frostbreker.onetwenty.client.ClientSetup.registerArmorTrimLayers();
-        }
+        proxy.postInit();
         // Cross-mod synergy with NetherUpdate: register Crimson & Warped Hanging Sign recipes automatically!
         Item chain = Item.getByNameOrId("netherite:chain");
         Item chainOrIron = chain != null ? chain : net.minecraft.init.Items.IRON_INGOT;

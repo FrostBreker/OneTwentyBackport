@@ -20,7 +20,7 @@ public class ModGuiHandler implements IGuiHandler {
     @Nullable
     @Override
     public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
-        if (ID == SMITHING_GUI_ID) return new GuiSmithing(new ContainerSmithing(player.inventory, world, new BlockPos(x, y, z)));
+        if (ID == SMITHING_GUI_ID) return new GuiSmithing(new ContainerSmithing(player.inventory, world, new BlockPos(x, y, z)), player.inventory);
         return null;
     }
 }

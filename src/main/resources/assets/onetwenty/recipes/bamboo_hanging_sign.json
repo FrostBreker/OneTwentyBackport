@@ -4,6 +4,10 @@
     {
       "type": "frostbackport:feature_enabled",
       "feature": "onetwenty:bamboo_wood"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "netherite:chain"
     }
   ],
   "pattern": [
@@ -13,7 +17,7 @@
   ],
   "key": {
     "I": {
-      "item": "minecraft:iron_ingot"
+      "item": "netherite:chain"
     },
     "L": {
       "item": "onetwenty:stripped_bamboo_block"

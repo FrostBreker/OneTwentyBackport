@@ -35,7 +35,7 @@ repositories {
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
-    implementation fg.deobf('fr.frostbreker.frostbackport:frostbackport-1.12.2-forge:1.0.1-1.12.2')
+    implementation fg.deobf('fr.frostbreker.frostbackport:frostbackport-1.12.2-forge:1.0.2-1.12.2')
 }
 
 configurations.configureEach {
@@ -47,7 +47,7 @@ processResources {
     from('../1.16.5-forge/src/main/resources') {
         include 'assets/onetwenty/textures/**'
         include 'assets/onetwenty/sounds/**'
-        include 'assets/onetwenty/sounds.json'
+        include 'assets/onetwenty/animations/**'
     }
 }
 

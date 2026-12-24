@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:cherry_grove"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minecraft:item_exists",
+        "item": "netherite:chain"
+      }
+    }
+  ],
+  "pattern": [
+    "I I",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "onetwenty:stripped_cherry_log"
+    }
+  },
+  "result": {
+    "item": "onetwenty:cherry_hanging_sign",
+    "count": 6
+  }
+}

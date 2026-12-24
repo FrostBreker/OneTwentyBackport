@@ -7,7 +7,7 @@
   ],
   "key": {
     "I": {
-      "item": "minecraft:iron_ingot"
+      "item": "netherite:chain"
     },
     "L": {
       "item": "minecraft:log",
@@ -17,5 +17,11 @@
   "result": {
     "item": "onetwenty:birch_hanging_sign",
     "count": 6
-  }
+  },
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "netherite:chain"
+    }
+  ]
 }

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:amethyst_shard"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "wildupdate:sculk_sensor"
+    }
+  ],
+  "pattern": [
+    " # ",
+    "#X#"
+  ],
+  "key": {
+    "#": {
+      "item": "cavesandcliffs:amethyst_shard"
+    },
+    "X": {
+      "item": "wildupdate:sculk_sensor"
+    }
+  },
+  "result": {
+    "item": "onetwenty:calibrated_sculk_sensor"
+  }
+}

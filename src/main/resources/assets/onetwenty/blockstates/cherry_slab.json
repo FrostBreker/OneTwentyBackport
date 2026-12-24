@@ -1,7 +1,10 @@
 {
   "variants": {
-    "normal": {
+    "half=bottom,variant=default": {
       "model": "onetwenty:cherry_slab"
+    },
+    "half=top,variant=default": {
+      "model": "onetwenty:cherry_slab_top"
     }
   }
 }

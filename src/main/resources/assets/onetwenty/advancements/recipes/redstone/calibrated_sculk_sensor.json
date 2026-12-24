@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:amethyst_shard"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "wildupdate:sculk_sensor"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:calibrated_sculk_sensor"
+    ]
+  },
+  "criteria": {
+    "has_amethyst_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "cavesandcliffs:amethyst_shard"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:calibrated_sculk_sensor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_amethyst_shard",
+      "has_the_recipe"
+    ]
+  ]
+}

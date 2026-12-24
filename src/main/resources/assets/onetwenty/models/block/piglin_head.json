@@ -1,6 +1,5 @@
 {
-  "parent": "block/cube_all",
   "textures": {
-    "all": "onetwenty:block/piglin_head_face"
+    "particle": "blocks/soul_sand"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:chiseled_bookshelf"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:chiseled_bookshelf"
+    ]
+  },
+  "criteria": {
+    "has_slabwood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "type": "forge:ore_dict",
+            "ore": "slabWood"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:chiseled_bookshelf"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_slabwood",
+      "has_the_recipe"
+    ]
+  ]
+}

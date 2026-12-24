@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "wildupdate:stripped_mangrove_log"
+    }
+  },
+  "result": {
+    "item": "onetwenty:mangrove_hanging_sign",
+    "count": 6
+  },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minecraft:item_exists",
+        "item": "netherite:chain"
+      }
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "wildupdate:stripped_mangrove_log"
+    }
+  ]
+}

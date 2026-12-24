@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=default": {
+      "model": "onetwenty:bamboo_mosaic"
+    }
+  }
+}

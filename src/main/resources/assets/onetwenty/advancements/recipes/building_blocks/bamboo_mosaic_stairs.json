@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:bamboo_wood"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:bamboo_mosaic_stairs"
+    ]
+  },
+  "criteria": {
+    "has_bamboo_mosaic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwenty:bamboo_mosaic"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:bamboo_mosaic_stairs"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_bamboo_mosaic",
+      "has_the_recipe"
+    ]
+  ]
+}

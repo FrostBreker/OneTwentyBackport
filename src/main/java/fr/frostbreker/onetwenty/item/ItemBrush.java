@@ -2,10 +2,11 @@ package fr.frostbreker.onetwenty.item;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.block.tile.TileEntitySuspicious;
+import fr.frostbreker.onetwenty.init.ModBlocks;
+import fr.frostbreker.onetwenty.init.ModSounds;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -69,12 +70,12 @@ public class ItemBrush extends Item {
             }
             return;
         }
-        world.playSound(null, pos, state.getBlock().getSoundType(state, world, pos, player).getHitSound(), SoundCategory.BLOCKS, 0.6F, 1.0F);
+        world.playSound(null, pos, state.getBlock() == ModBlocks.SUSPICIOUS_SAND ? ModSounds.BRUSH_SAND : state.getBlock() == ModBlocks.SUSPICIOUS_GRAVEL ? ModSounds.BRUSH_GRAVEL : ModSounds.BRUSH_GENERIC, SoundCategory.BLOCKS, 1.0F, 1.0F);
         TileEntity te = world.getTileEntity(pos);
         if (te instanceof TileEntitySuspicious) {
             boolean done = ((TileEntitySuspicious) te).brush(world.getTotalWorldTime(), player, hit.sideHit);
             if (done) {
-                world.playSound(null, pos, SoundEvents.BLOCK_SAND_BREAK, SoundCategory.BLOCKS, 1.0F, 1.0F);
+                world.playSound(null, pos, state.getBlock() == ModBlocks.SUSPICIOUS_GRAVEL ? ModSounds.BRUSH_GRAVEL_COMPLETED : ModSounds.BRUSH_SAND_COMPLETED, SoundCategory.BLOCKS, 1.0F, 1.0F);
                 stack.damageItem(1, player);
             }
         }

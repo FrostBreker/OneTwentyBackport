@@ -1,19 +1,7 @@
 {
   "variants": {
-    "facing=north": {
+    "normal": {
       "model": "onetwenty:birch_hanging_sign"
-    },
-    "facing=east": {
-      "model": "onetwenty:birch_hanging_sign",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "onetwenty:birch_hanging_sign",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "onetwenty:birch_hanging_sign",
-      "y": 270
     }
   }
 }

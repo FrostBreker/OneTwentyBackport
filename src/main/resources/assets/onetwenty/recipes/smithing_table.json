@@ -6,8 +6,24 @@
     "PP"
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "P": { "type": "forge:ore_dict", "ore": "plankWood" }
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    }
   },
-  "result": { "item": "onetwenty:smithing_table" }
+  "result": {
+    "item": "onetwenty:smithing_table"
+  },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minecraft:item_exists",
+        "item": "netherite:smithing_table"
+      }
+    }
+  ]
 }

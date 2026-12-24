@@ -1,8 +1,8 @@
 package fr.frostbreker.onetwenty.block;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
+import fr.frostbreker.onetwenty.init.ModSoundTypes;
 import net.minecraft.block.BlockRotatedPillar;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 
 public class BlockPillar120 extends BlockRotatedPillar {
@@ -13,7 +13,7 @@ public class BlockPillar120 extends BlockRotatedPillar {
         this.setCreativeTab(OneTwentyMod.TAB);
         this.setHardness(2.0F);
         this.setResistance(2.0F);
-        this.setSoundType(SoundType.WOOD);
+        this.setSoundType(ModSoundTypes.wood(name));
         this.setHarvestLevel("axe", 0);
     }
 }

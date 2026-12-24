@@ -1,8 +1,8 @@
 package fr.frostbreker.onetwenty.block;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
+import fr.frostbreker.onetwenty.init.ModSoundTypes;
 import net.minecraft.block.BlockDoor;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.Item;
@@ -22,7 +22,7 @@ public class BlockDoor120 extends BlockDoor {
         this.setRegistryName(OneTwentyMod.id(name));
         this.setTranslationKey(OneTwentyMod.MOD_ID + "." + name);
         this.setHardness(3.0F);
-        this.setSoundType(SoundType.WOOD);
+        this.setSoundType(ModSoundTypes.wood(name));
     }
 
     @Override

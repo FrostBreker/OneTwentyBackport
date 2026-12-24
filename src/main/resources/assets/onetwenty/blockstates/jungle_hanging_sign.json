@@ -1,19 +1,7 @@
 {
   "variants": {
-    "facing=north": {
+    "normal": {
       "model": "onetwenty:jungle_hanging_sign"
-    },
-    "facing=east": {
-      "model": "onetwenty:jungle_hanging_sign",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "onetwenty:jungle_hanging_sign",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "onetwenty:jungle_hanging_sign",
-      "y": 270
     }
   }
 }

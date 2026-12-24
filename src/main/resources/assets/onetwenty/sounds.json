@@ -1,4 +1,12 @@
 {
+  "music_disc.relic": {
+    "sounds": [
+      {
+        "name": "onetwenty:records/relic",
+        "stream": true
+      }
+    ]
+  },
   "block.sniffer_egg.crack": {
     "sounds": [
       {
@@ -419,5 +427,1721 @@
       "onetwenty:mob/sniffer/step6"
     ],
     "subtitle": "subtitles.entity.sniffer.step"
+  },
+  "block.amethyst_block.resonate": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/amethyst/resonate1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "onetwenty:block/amethyst/resonate2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "onetwenty:block/amethyst/resonate3",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "onetwenty:block/amethyst/resonate4",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.block.amethyst_block.resonate"
+  },
+  "block.bamboo_wood.break": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break3",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break4",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break5",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_wood.fall": {
+    "sounds": [
+      "onetwenty:block/bamboo_wood/step1",
+      "onetwenty:block/bamboo_wood/step2",
+      "onetwenty:block/bamboo_wood/step3",
+      "onetwenty:block/bamboo_wood/step4",
+      "onetwenty:block/bamboo_wood/step5",
+      "onetwenty:block/bamboo_wood/step6"
+    ]
+  },
+  "block.bamboo_wood.hit": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood/step1",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/step2",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/step3",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/step4",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/step5",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/step6",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bamboo_wood.place": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break3",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break4",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood/break5",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_wood.step": {
+    "sounds": [
+      "onetwenty:block/bamboo_wood/step1",
+      "onetwenty:block/bamboo_wood/step2",
+      "onetwenty:block/bamboo_wood/step3",
+      "onetwenty:block/bamboo_wood/step4",
+      "onetwenty:block/bamboo_wood/step5",
+      "onetwenty:block/bamboo_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bamboo_wood_button.click_off": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_button/bamboo_wood_button",
+        "pitch": 0.5,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.bamboo_wood_button.click_on": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_button/bamboo_wood_button",
+        "pitch": 0.6,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.bamboo_wood_door.close": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle1",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle2",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle3",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.bamboo_wood_door.open": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle1",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle2",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle3",
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_door/toggle4",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.bamboo_wood_fence_gate.close": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle1",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle2",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle3",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle4",
+        "pitch": 1.1,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.bamboo_wood_fence_gate.open": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle1",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle2",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle3",
+        "pitch": 1.1,
+        "volume": 0.9
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_fence/toggle4",
+        "pitch": 1.1,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.bamboo_wood_hanging_sign.break": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.bamboo_wood_hanging_sign.fall": {
+    "sounds": [
+      "onetwenty:block/bamboo_wood_hanging_sign/step1",
+      "onetwenty:block/bamboo_wood_hanging_sign/step2",
+      "onetwenty:block/bamboo_wood_hanging_sign/step3",
+      "onetwenty:block/bamboo_wood_hanging_sign/step4"
+    ]
+  },
+  "block.bamboo_wood_hanging_sign.hit": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/step1",
+        "pitch": 1.1,
+        "volume": 0.7
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/step2",
+        "pitch": 1.1,
+        "volume": 0.7
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/step3",
+        "pitch": 1.1,
+        "volume": 0.7
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/step4",
+        "pitch": 1.1,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.bamboo_wood_hanging_sign.place": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/bamboo_wood_hanging_sign/break4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.bamboo_wood_hanging_sign.step": {
+    "sounds": [
+      "onetwenty:block/bamboo_wood_hanging_sign/step1",
+      "onetwenty:block/bamboo_wood_hanging_sign/step2",
+      "onetwenty:block/bamboo_wood_hanging_sign/step3",
+      "onetwenty:block/bamboo_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.bamboo_wood_pressure_plate.click_off": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/click",
+        "pitch": 0.7,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.bamboo_wood_pressure_plate.click_on": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/click",
+        "pitch": 0.8,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.bamboo_wood_trapdoor.close": {
+    "sounds": [
+      "onetwenty:block/bamboo_wood_trapdoor/toggle1",
+      "onetwenty:block/bamboo_wood_trapdoor/toggle2",
+      "onetwenty:block/bamboo_wood_trapdoor/toggle3",
+      "onetwenty:block/bamboo_wood_trapdoor/toggle4"
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "block.bamboo_wood_trapdoor.open": {
+    "sounds": [
+      "onetwenty:block/bamboo_wood_trapdoor/toggle1",
+      "onetwenty:block/bamboo_wood_trapdoor/toggle2",
+      "onetwenty:block/bamboo_wood_trapdoor/toggle3",
+      "onetwenty:block/bamboo_wood_trapdoor/toggle4"
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "block.cherry_leaves.break": {
+    "sounds": [
+      "onetwenty:block/cherry_leaves/break1",
+      "onetwenty:block/cherry_leaves/break2",
+      "onetwenty:block/cherry_leaves/break3",
+      "onetwenty:block/cherry_leaves/break4",
+      "onetwenty:block/cherry_leaves/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_leaves.fall": {
+    "sounds": [
+      "onetwenty:block/cherry_leaves/step1",
+      "onetwenty:block/cherry_leaves/step2",
+      "onetwenty:block/cherry_leaves/step3",
+      "onetwenty:block/cherry_leaves/step4",
+      "onetwenty:block/cherry_leaves/step5"
+    ]
+  },
+  "block.cherry_leaves.hit": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherry_leaves/step1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step4",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step5",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_leaves.place": {
+    "sounds": [
+      "onetwenty:block/cherry_leaves/break1",
+      "onetwenty:block/cherry_leaves/break2",
+      "onetwenty:block/cherry_leaves/break3",
+      "onetwenty:block/cherry_leaves/break4",
+      "onetwenty:block/cherry_leaves/break5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cherry_leaves.step": {
+    "sounds": [
+      "onetwenty:block/cherry_leaves/step1",
+      "onetwenty:block/cherry_leaves/step2",
+      "onetwenty:block/cherry_leaves/step3",
+      "onetwenty:block/cherry_leaves/step4",
+      "onetwenty:block/cherry_leaves/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_sapling.break": {
+    "sounds": [
+      "onetwenty:block/bamboo/sapling_place1",
+      "onetwenty:block/bamboo/sapling_place2",
+      "onetwenty:block/bamboo/sapling_place3",
+      "onetwenty:block/bamboo/sapling_place4",
+      "onetwenty:block/bamboo/sapling_place5",
+      "onetwenty:block/bamboo/sapling_place6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_sapling.fall": {
+    "sounds": [
+      "onetwenty:block/bamboo/sapling_hit1",
+      "onetwenty:block/bamboo/sapling_hit2",
+      "onetwenty:block/bamboo/sapling_hit3",
+      "onetwenty:block/bamboo/sapling_hit4",
+      "onetwenty:block/bamboo/sapling_hit5"
+    ]
+  },
+  "block.cherry_sapling.hit": {
+    "sounds": [
+      "onetwenty:block/bamboo/sapling_hit1",
+      "onetwenty:block/bamboo/sapling_hit2",
+      "onetwenty:block/bamboo/sapling_hit3",
+      "onetwenty:block/bamboo/sapling_hit4",
+      "onetwenty:block/bamboo/sapling_hit5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_sapling.place": {
+    "sounds": [
+      "onetwenty:block/bamboo/sapling_place1",
+      "onetwenty:block/bamboo/sapling_place2",
+      "onetwenty:block/bamboo/sapling_place3",
+      "onetwenty:block/bamboo/sapling_place4",
+      "onetwenty:block/bamboo/sapling_place5",
+      "onetwenty:block/bamboo/sapling_place6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cherry_sapling.step": {
+    "sounds": [
+      "onetwenty:block/bamboo/sapling_hit1",
+      "onetwenty:block/bamboo/sapling_hit2",
+      "onetwenty:block/bamboo/sapling_hit3",
+      "onetwenty:block/bamboo/sapling_hit4",
+      "onetwenty:block/bamboo/sapling_hit5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_wood.break": {
+    "sounds": [
+      "onetwenty:block/cherry_wood/break1",
+      "onetwenty:block/cherry_wood/break2",
+      "onetwenty:block/cherry_wood/break3",
+      "onetwenty:block/cherry_wood/break4",
+      "onetwenty:block/cherry_wood/break5"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_wood.fall": {
+    "sounds": [
+      "onetwenty:block/cherry_wood/step1",
+      "onetwenty:block/cherry_wood/step2",
+      "onetwenty:block/cherry_wood/step3",
+      "onetwenty:block/cherry_wood/step4",
+      "onetwenty:block/cherry_wood/step5",
+      "onetwenty:block/cherry_wood/step6"
+    ]
+  },
+  "block.cherry_wood.hit": {
+    "sounds": [
+      "onetwenty:block/cherry_wood/step1",
+      "onetwenty:block/cherry_wood/step2",
+      "onetwenty:block/cherry_wood/step3",
+      "onetwenty:block/cherry_wood/step4",
+      "onetwenty:block/cherry_wood/step5",
+      "onetwenty:block/cherry_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_wood.place": {
+    "sounds": [
+      "onetwenty:block/cherry_wood/break1",
+      "onetwenty:block/cherry_wood/break2",
+      "onetwenty:block/cherry_wood/break3",
+      "onetwenty:block/cherry_wood/break4",
+      "onetwenty:block/cherry_wood/break5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cherry_wood.step": {
+    "sounds": [
+      "onetwenty:block/cherry_wood/step1",
+      "onetwenty:block/cherry_wood/step2",
+      "onetwenty:block/cherry_wood/step3",
+      "onetwenty:block/cherry_wood/step4",
+      "onetwenty:block/cherry_wood/step5",
+      "onetwenty:block/cherry_wood/step6"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_wood_button.click_off": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherrywood_button/cherrywood_click",
+        "pitch": 0.5,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.cherry_wood_button.click_on": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherrywood_button/cherrywood_click",
+        "pitch": 0.6,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.cherry_wood_door.close": {
+    "sounds": [
+      "onetwenty:block/cherrywood_door/toggle1",
+      "onetwenty:block/cherrywood_door/toggle2",
+      "onetwenty:block/cherrywood_door/toggle3",
+      "onetwenty:block/cherrywood_door/toggle4"
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.cherry_wood_door.open": {
+    "sounds": [
+      "onetwenty:block/cherrywood_door/toggle1",
+      "onetwenty:block/cherrywood_door/toggle2",
+      "onetwenty:block/cherrywood_door/toggle3",
+      "onetwenty:block/cherrywood_door/toggle4"
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.cherry_wood_fence_gate.close": {
+    "sounds": [
+      "onetwenty:block/cherrywood_fence_gate/toggle1",
+      "onetwenty:block/cherrywood_fence_gate/toggle2",
+      "onetwenty:block/cherrywood_fence_gate/toggle3"
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.cherry_wood_fence_gate.open": {
+    "sounds": [
+      "onetwenty:block/cherrywood_fence_gate/toggle1",
+      "onetwenty:block/cherrywood_fence_gate/toggle2",
+      "onetwenty:block/cherrywood_fence_gate/toggle3"
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.cherry_wood_hanging_sign.break": {
+    "sounds": [
+      "onetwenty:block/cherry_wood_hanging_sign/break1",
+      "onetwenty:block/cherry_wood_hanging_sign/break2",
+      "onetwenty:block/cherry_wood_hanging_sign/break3",
+      "onetwenty:block/cherry_wood_hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.cherry_wood_hanging_sign.fall": {
+    "sounds": [
+      "onetwenty:block/cherry_wood_hanging_sign/step1",
+      "onetwenty:block/cherry_wood_hanging_sign/step2",
+      "onetwenty:block/cherry_wood_hanging_sign/step3",
+      "onetwenty:block/cherry_wood_hanging_sign/step4"
+    ]
+  },
+  "block.cherry_wood_hanging_sign.hit": {
+    "sounds": [
+      "onetwenty:block/cherry_wood_hanging_sign/step1",
+      "onetwenty:block/cherry_wood_hanging_sign/step2",
+      "onetwenty:block/cherry_wood_hanging_sign/step3",
+      "onetwenty:block/cherry_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.cherry_wood_hanging_sign.place": {
+    "sounds": [
+      "onetwenty:block/cherry_wood_hanging_sign/break1",
+      "onetwenty:block/cherry_wood_hanging_sign/break2",
+      "onetwenty:block/cherry_wood_hanging_sign/break3",
+      "onetwenty:block/cherry_wood_hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.cherry_wood_hanging_sign.step": {
+    "sounds": [
+      "onetwenty:block/cherry_wood_hanging_sign/step1",
+      "onetwenty:block/cherry_wood_hanging_sign/step2",
+      "onetwenty:block/cherry_wood_hanging_sign/step3",
+      "onetwenty:block/cherry_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.cherry_wood_pressure_plate.click_off": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/click",
+        "pitch": 0.7,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.cherry_wood_pressure_plate.click_on": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/click",
+        "pitch": 0.8,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.cherry_wood_trapdoor.close": {
+    "sounds": [
+      "onetwenty:block/cherrywood_trapdoor/toggle1",
+      "onetwenty:block/cherrywood_trapdoor/toggle2",
+      "onetwenty:block/cherrywood_trapdoor/toggle3"
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "block.cherry_wood_trapdoor.open": {
+    "sounds": [
+      "onetwenty:block/cherrywood_trapdoor/toggle1",
+      "onetwenty:block/cherrywood_trapdoor/toggle2",
+      "onetwenty:block/cherrywood_trapdoor/toggle3"
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "block.chiseled_bookshelf.break": {
+    "sounds": [
+      "onetwenty:block/chiseled_bookshelf/break1",
+      "onetwenty:block/chiseled_bookshelf/break2",
+      "onetwenty:block/chiseled_bookshelf/break3",
+      "onetwenty:block/chiseled_bookshelf/break4",
+      "onetwenty:block/chiseled_bookshelf/break5",
+      "onetwenty:block/chiseled_bookshelf/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.chiseled_bookshelf.fall": {
+    "sounds": [
+      "onetwenty:block/chiseled_bookshelf/step1",
+      "onetwenty:block/chiseled_bookshelf/step2",
+      "onetwenty:block/chiseled_bookshelf/step3",
+      "onetwenty:block/chiseled_bookshelf/step4",
+      "onetwenty:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.chiseled_bookshelf.hit": {
+    "sounds": [
+      "onetwenty:block/chiseled_bookshelf/step1",
+      "onetwenty:block/chiseled_bookshelf/step2",
+      "onetwenty:block/chiseled_bookshelf/step3",
+      "onetwenty:block/chiseled_bookshelf/step4",
+      "onetwenty:block/chiseled_bookshelf/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.chiseled_bookshelf.insert": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert1",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert2",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert3",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert3",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert4",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert4",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert4",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.insert"
+  },
+  "block.chiseled_bookshelf.insert.enchanted": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted1",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted2",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted3",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted3",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted4",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted4",
+        "pitch": 0.85,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/insert_enchanted4",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.insert_enchanted"
+  },
+  "block.chiseled_bookshelf.pickup": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup3",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup3",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.take"
+  },
+  "block.chiseled_bookshelf.pickup.enchanted": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted1",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted2",
+        "pitch": 1.1,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted3",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/chiseled_bookshelf/pickup_enchanted3",
+        "pitch": 1.1,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.chiseled_bookshelf.take_enchanted"
+  },
+  "block.chiseled_bookshelf.place": {
+    "sounds": [
+      "onetwenty:block/chiseled_bookshelf/break1",
+      "onetwenty:block/chiseled_bookshelf/break2",
+      "onetwenty:block/chiseled_bookshelf/break3",
+      "onetwenty:block/chiseled_bookshelf/break4",
+      "onetwenty:block/chiseled_bookshelf/break5",
+      "onetwenty:block/chiseled_bookshelf/break6"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.chiseled_bookshelf.step": {
+    "sounds": [
+      "onetwenty:block/chiseled_bookshelf/step1",
+      "onetwenty:block/chiseled_bookshelf/step2",
+      "onetwenty:block/chiseled_bookshelf/step3",
+      "onetwenty:block/chiseled_bookshelf/step4",
+      "onetwenty:block/chiseled_bookshelf/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.decorated_pot.break": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/break1",
+      "onetwenty:block/decorated_pot/break2",
+      "onetwenty:block/decorated_pot/break3",
+      "onetwenty:block/decorated_pot/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.decorated_pot.fall": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/step1",
+      "onetwenty:block/decorated_pot/step2",
+      "onetwenty:block/decorated_pot/step3",
+      "onetwenty:block/decorated_pot/step4",
+      "onetwenty:block/decorated_pot/step5"
+    ]
+  },
+  "block.decorated_pot.hit": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/step1",
+      "onetwenty:block/decorated_pot/step2",
+      "onetwenty:block/decorated_pot/step3",
+      "onetwenty:block/decorated_pot/step4",
+      "onetwenty:block/decorated_pot/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.decorated_pot.place": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/break1",
+      "onetwenty:block/decorated_pot/break2",
+      "onetwenty:block/decorated_pot/break3",
+      "onetwenty:block/decorated_pot/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.decorated_pot.shatter": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/shatter1",
+      "onetwenty:block/decorated_pot/shatter2",
+      "onetwenty:block/decorated_pot/shatter3",
+      "onetwenty:block/decorated_pot/shatter4",
+      "onetwenty:block/decorated_pot/shatter5",
+      "onetwenty:block/decorated_pot/shatter6"
+    ],
+    "subtitle": "subtitles.block.decorated_pot.shatter"
+  },
+  "block.decorated_pot.step": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/step1",
+      "onetwenty:block/decorated_pot/step2",
+      "onetwenty:block/decorated_pot/step3",
+      "onetwenty:block/decorated_pot/step4",
+      "onetwenty:block/decorated_pot/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.hanging_sign.break": {
+    "sounds": [
+      "onetwenty:block/hanging_sign/break1",
+      "onetwenty:block/hanging_sign/break2",
+      "onetwenty:block/hanging_sign/break3",
+      "onetwenty:block/hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.hanging_sign.fall": {
+    "sounds": [
+      "onetwenty:block/hanging_sign/step1",
+      "onetwenty:block/hanging_sign/step2",
+      "onetwenty:block/hanging_sign/step3",
+      "onetwenty:block/hanging_sign/step4"
+    ]
+  },
+  "block.hanging_sign.hit": {
+    "sounds": [
+      "onetwenty:block/hanging_sign/step1",
+      "onetwenty:block/hanging_sign/step2",
+      "onetwenty:block/hanging_sign/step3",
+      "onetwenty:block/hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.hanging_sign.place": {
+    "sounds": [
+      "onetwenty:block/hanging_sign/break1",
+      "onetwenty:block/hanging_sign/break2",
+      "onetwenty:block/hanging_sign/break3",
+      "onetwenty:block/hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.hanging_sign.step": {
+    "sounds": [
+      "onetwenty:block/hanging_sign/step1",
+      "onetwenty:block/hanging_sign/step2",
+      "onetwenty:block/hanging_sign/step3",
+      "onetwenty:block/hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.nether_wood.break": {
+    "sounds": [
+      "onetwenty:block/nether_wood/break1",
+      "onetwenty:block/nether_wood/break2",
+      "onetwenty:block/nether_wood/break3",
+      "onetwenty:block/nether_wood/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.nether_wood.fall": {
+    "sounds": [
+      "onetwenty:block/nether_wood/step1",
+      "onetwenty:block/nether_wood/step2",
+      "onetwenty:block/nether_wood/step3",
+      "onetwenty:block/nether_wood/step4",
+      "onetwenty:block/nether_wood/step5"
+    ]
+  },
+  "block.nether_wood.hit": {
+    "sounds": [
+      "onetwenty:block/nether_wood/step1",
+      "onetwenty:block/nether_wood/step2",
+      "onetwenty:block/nether_wood/step3",
+      "onetwenty:block/nether_wood/step4",
+      "onetwenty:block/nether_wood/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.nether_wood.place": {
+    "sounds": [
+      "onetwenty:block/nether_wood/break1",
+      "onetwenty:block/nether_wood/break2",
+      "onetwenty:block/nether_wood/break3",
+      "onetwenty:block/nether_wood/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.nether_wood.step": {
+    "sounds": [
+      "onetwenty:block/nether_wood/step1",
+      "onetwenty:block/nether_wood/step2",
+      "onetwenty:block/nether_wood/step3",
+      "onetwenty:block/nether_wood/step4",
+      "onetwenty:block/nether_wood/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.nether_wood_button.click_off": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/nether_wood_button/nether_wood_button",
+        "pitch": 0.5,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.nether_wood_button.click_on": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/nether_wood_button/nether_wood_button",
+        "pitch": 0.6,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "block.nether_wood_door.close": {
+    "sounds": [
+      "onetwenty:block/nether_wood_door/toggle1",
+      "onetwenty:block/nether_wood_door/toggle2",
+      "onetwenty:block/nether_wood_door/toggle3",
+      "onetwenty:block/nether_wood_door/toggle4"
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.nether_wood_door.open": {
+    "sounds": [
+      "onetwenty:block/nether_wood_door/toggle1",
+      "onetwenty:block/nether_wood_door/toggle2",
+      "onetwenty:block/nether_wood_door/toggle3",
+      "onetwenty:block/nether_wood_door/toggle4"
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "block.nether_wood_fence_gate.close": {
+    "sounds": [
+      "onetwenty:block/nether_wood_fence/toggle1",
+      "onetwenty:block/nether_wood_fence/toggle2",
+      "onetwenty:block/nether_wood_fence/toggle3",
+      "onetwenty:block/nether_wood_fence/toggle4"
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.nether_wood_fence_gate.open": {
+    "sounds": [
+      "onetwenty:block/nether_wood_fence/toggle1",
+      "onetwenty:block/nether_wood_fence/toggle2",
+      "onetwenty:block/nether_wood_fence/toggle3",
+      "onetwenty:block/nether_wood_fence/toggle4"
+    ],
+    "subtitle": "subtitles.block.fence_gate.toggle"
+  },
+  "block.nether_wood_hanging_sign.break": {
+    "sounds": [
+      "onetwenty:block/nether_wood_hanging_sign/break1",
+      "onetwenty:block/nether_wood_hanging_sign/break2",
+      "onetwenty:block/nether_wood_hanging_sign/break3",
+      "onetwenty:block/nether_wood_hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.nether_wood_hanging_sign.fall": {
+    "sounds": [
+      "onetwenty:block/nether_wood_hanging_sign/step1",
+      "onetwenty:block/nether_wood_hanging_sign/step2",
+      "onetwenty:block/nether_wood_hanging_sign/step3",
+      "onetwenty:block/nether_wood_hanging_sign/step4"
+    ]
+  },
+  "block.nether_wood_hanging_sign.hit": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/nether_wood_hanging_sign/step1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/nether_wood_hanging_sign/step2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/nether_wood_hanging_sign/step3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/nether_wood_hanging_sign/step4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.nether_wood_hanging_sign.place": {
+    "sounds": [
+      "onetwenty:block/nether_wood_hanging_sign/break1",
+      "onetwenty:block/nether_wood_hanging_sign/break2",
+      "onetwenty:block/nether_wood_hanging_sign/break3",
+      "onetwenty:block/nether_wood_hanging_sign/break4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.nether_wood_hanging_sign.step": {
+    "sounds": [
+      "onetwenty:block/nether_wood_hanging_sign/step1",
+      "onetwenty:block/nether_wood_hanging_sign/step2",
+      "onetwenty:block/nether_wood_hanging_sign/step3",
+      "onetwenty:block/nether_wood_hanging_sign/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.nether_wood_pressure_plate.click_off": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/click",
+        "pitch": 0.7,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.nether_wood_pressure_plate.click_on": {
+    "sounds": [
+      {
+        "name": "onetwenty:random/click",
+        "pitch": 0.8,
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.block.pressure_plate.click"
+  },
+  "block.nether_wood_trapdoor.close": {
+    "sounds": [
+      "onetwenty:block/nether_wood_trapdoor/toggle1",
+      "onetwenty:block/nether_wood_trapdoor/toggle2",
+      "onetwenty:block/nether_wood_trapdoor/toggle3",
+      "onetwenty:block/nether_wood_trapdoor/toggle4"
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "block.nether_wood_trapdoor.open": {
+    "sounds": [
+      "onetwenty:block/nether_wood_trapdoor/toggle1",
+      "onetwenty:block/nether_wood_trapdoor/toggle2",
+      "onetwenty:block/nether_wood_trapdoor/toggle3",
+      "onetwenty:block/nether_wood_trapdoor/toggle4"
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "block.note_block.imitate.creeper": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.creeper.primed",
+        "pitch": 0.5,
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.creeper.primed"
+  },
+  "block.note_block.imitate.ender_dragon": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderdragon.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.ender_dragon.ambient"
+  },
+  "block.note_block.imitate.piglin": {
+    "sounds": [
+      "onetwenty:mob/piglin/idle1",
+      "onetwenty:mob/piglin/idle2",
+      "onetwenty:mob/piglin/idle3",
+      "onetwenty:mob/piglin/idle4",
+      "onetwenty:mob/piglin/idle5"
+    ],
+    "subtitle": "subtitles.entity.piglin.ambient"
+  },
+  "block.note_block.imitate.skeleton": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton.ambient"
+  },
+  "block.note_block.imitate.wither_skeleton": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither_skeleton.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.wither_skeleton.ambient"
+  },
+  "block.note_block.imitate.zombie": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie.ambient",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.entity.zombie.ambient"
+  },
+  "block.pink_petals.break": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherry_leaves/break1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break3",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break4",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break5",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.pink_petals.fall": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherry_leaves/step1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step3",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step4",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step5",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.pink_petals.hit": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherry_leaves/step1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step3",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step4",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step5",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.pink_petals.place": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherry_leaves/break1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break3",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break4",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/break5",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.pink_petals.step": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/cherry_leaves/step1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step3",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step4",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/cherry_leaves/step5",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.sign.waxed_interact_fail": {
+    "sounds": [
+      "onetwenty:block/sign/waxed_interact_fail1",
+      {
+        "name": "onetwenty:block/sign/waxed_interact_fail1",
+        "pitch": 0.9
+      },
+      {
+        "name": "onetwenty:block/sign/waxed_interact_fail2",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:block/sign/waxed_interact_fail2",
+        "pitch": 0.9
+      },
+      {
+        "name": "onetwenty:block/sign/waxed_interact_fail3",
+        "pitch": 0.8
+      },
+      {
+        "name": "onetwenty:block/sign/waxed_interact_fail3",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "block.suspicious_gravel.break": {
+    "sounds": [
+      "onetwenty:block/suspicious_gravel/break1",
+      "onetwenty:block/suspicious_gravel/break2",
+      "onetwenty:block/suspicious_gravel/break3",
+      "onetwenty:block/suspicious_gravel/break4",
+      "onetwenty:block/suspicious_gravel/break5",
+      "onetwenty:block/suspicious_gravel/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.suspicious_gravel.fall": {
+    "sounds": [
+      "onetwenty:block/suspicious_gravel/step1",
+      "onetwenty:block/suspicious_gravel/step2",
+      "onetwenty:block/suspicious_gravel/step3",
+      "onetwenty:block/suspicious_gravel/step4"
+    ]
+  },
+  "block.suspicious_gravel.hit": {
+    "sounds": [
+      {
+        "name": "onetwenty:block/suspicious_gravel/step1",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/suspicious_gravel/step2",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/suspicious_gravel/step3",
+        "volume": 0.8
+      },
+      {
+        "name": "onetwenty:block/suspicious_gravel/step4",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.suspicious_gravel.place": {
+    "sounds": [
+      "onetwenty:block/suspicious_gravel/place1",
+      "onetwenty:block/suspicious_gravel/place2",
+      "onetwenty:block/suspicious_gravel/place3",
+      "onetwenty:block/suspicious_gravel/place4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.suspicious_gravel.step": {
+    "sounds": [
+      "onetwenty:block/suspicious_gravel/step1",
+      "onetwenty:block/suspicious_gravel/step2",
+      "onetwenty:block/suspicious_gravel/step3",
+      "onetwenty:block/suspicious_gravel/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.suspicious_sand.break": {
+    "sounds": [
+      "onetwenty:block/suspicious_sand/break1",
+      "onetwenty:block/suspicious_sand/break2",
+      "onetwenty:block/suspicious_sand/break3",
+      "onetwenty:block/suspicious_sand/break4",
+      "onetwenty:block/suspicious_sand/break5",
+      "onetwenty:block/suspicious_sand/break6"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.suspicious_sand.fall": {
+    "sounds": [
+      "onetwenty:block/suspicious_sand/step1",
+      "onetwenty:block/suspicious_sand/step2",
+      "onetwenty:block/suspicious_sand/step3",
+      "onetwenty:block/suspicious_sand/step4",
+      "onetwenty:block/suspicious_sand/step5"
+    ]
+  },
+  "block.suspicious_sand.hit": {
+    "sounds": [
+      "onetwenty:block/suspicious_sand/step1",
+      "onetwenty:block/suspicious_sand/step2",
+      "onetwenty:block/suspicious_sand/step3",
+      "onetwenty:block/suspicious_sand/step4",
+      "onetwenty:block/suspicious_sand/step5"
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.suspicious_sand.place": {
+    "sounds": [
+      "onetwenty:block/suspicious_sand/place1",
+      "onetwenty:block/suspicious_sand/place2",
+      "onetwenty:block/suspicious_sand/place3",
+      "onetwenty:block/suspicious_sand/place4",
+      "onetwenty:block/suspicious_sand/place5"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.suspicious_sand.step": {
+    "sounds": [
+      "onetwenty:block/suspicious_sand/step1",
+      "onetwenty:block/suspicious_sand/step2",
+      "onetwenty:block/suspicious_sand/step3",
+      "onetwenty:block/suspicious_sand/step4",
+      "onetwenty:block/suspicious_sand/step5"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "item.brush.brushing.generic": {
+    "sounds": [
+      {
+        "name": "onetwenty:item/brush/brushing_generic1",
+        "pitch": 0.8,
+        "volume": 0.4
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_generic2",
+        "pitch": 0.8,
+        "volume": 0.4
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_generic3",
+        "pitch": 0.8,
+        "volume": 0.4
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_generic4",
+        "pitch": 0.8,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.item.brush.brushing.generic"
+  },
+  "item.brush.brushing.gravel": {
+    "sounds": [
+      {
+        "name": "onetwenty:item/brush/brushing_gravel1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_gravel2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_gravel3",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_gravel4",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.item.brush.brushing.gravel"
+  },
+  "item.brush.brushing.gravel.complete": {
+    "sounds": [
+      "onetwenty:item/brush/brushing_gravel_complete1",
+      "onetwenty:item/brush/brushing_gravel_complete2",
+      "onetwenty:item/brush/brushing_gravel_complete3",
+      "onetwenty:item/brush/brushing_gravel_complete4"
+    ],
+    "subtitle": "subtitles.item.brush.brushing.gravel.complete"
+  },
+  "item.brush.brushing.sand": {
+    "sounds": [
+      {
+        "name": "onetwenty:item/brush/brushing_sand1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_sand2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_sand3",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "onetwenty:item/brush/brushing_sand4",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.item.brush.brushing.sand"
+  },
+  "item.brush.brushing.sand.complete": {
+    "sounds": [
+      "onetwenty:item/brush/brush_sand_complete1",
+      "onetwenty:item/brush/brush_sand_complete2",
+      "onetwenty:item/brush/brush_sand_complete3",
+      "onetwenty:item/brush/brush_sand_complete4",
+      "onetwenty:item/brush/brush_sand_complete5"
+    ],
+    "subtitle": "subtitles.item.brush.brushing.sand.complete"
+  },
+  "block.decorated_pot.insert": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/break1",
+      "onetwenty:block/decorated_pot/break2",
+      "onetwenty:block/decorated_pot/break3",
+      "onetwenty:block/decorated_pot/break4"
+    ],
+    "subtitle": "subtitles.block.decorated_pot.insert"
+  },
+  "block.decorated_pot.insert_fail": {
+    "sounds": [
+      "onetwenty:block/decorated_pot/step1",
+      "onetwenty:block/decorated_pot/step2",
+      "onetwenty:block/decorated_pot/step3",
+      "onetwenty:block/decorated_pot/step4",
+      "onetwenty:block/decorated_pot/step5"
+    ],
+    "subtitle": "subtitles.block.decorated_pot.insert_fail"
+  },
+  "item.dye.use": {
+    "category": "block",
+    "subtitle": "subtitles.item.dye.use",
+    "sounds": [
+      "onetwenty:item/dye/dye"
+    ]
+  },
+  "item.ink_sac.use": {
+    "category": "block",
+    "subtitle": "subtitles.item.ink_sac.use",
+    "sounds": [
+      "onetwenty:item/ink_sac/ink_sac1",
+      "onetwenty:item/ink_sac/ink_sac2",
+      "onetwenty:item/ink_sac/ink_sac3"
+    ]
+  },
+  "item.glow_ink_sac.use": {
+    "category": "block",
+    "subtitle": "subtitles.item.glow_ink_sac.use",
+    "sounds": [
+      "onetwenty:item/ink_sac/ink_sac1",
+      "onetwenty:item/ink_sac/ink_sac2",
+      "onetwenty:item/ink_sac/ink_sac3"
+    ]
+  },
+  "item.honeycomb.wax_on": {
+    "category": "block",
+    "subtitle": "subtitles.item.honeycomb.wax_on",
+    "sounds": [
+      "onetwenty:item/honeycomb/wax_on1",
+      "onetwenty:item/honeycomb/wax_on2",
+      "onetwenty:item/honeycomb/wax_on3"
+    ]
+  },
+  "item.axe.strip": {
+    "sounds": [
+      "onetwenty:item/axe/strip1",
+      "onetwenty:item/axe/strip2",
+      "onetwenty:item/axe/strip3",
+      "onetwenty:item/axe/strip4"
+    ],
+    "subtitle": "subtitles.onetwenty.item.axe.strip"
   }
 }

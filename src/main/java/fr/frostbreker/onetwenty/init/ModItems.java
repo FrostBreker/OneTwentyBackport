@@ -4,8 +4,9 @@ import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.item.ItemBoat120;
 import fr.frostbreker.onetwenty.item.ItemBrush;
 import fr.frostbreker.onetwenty.item.ItemRecord120;
+import fr.frostbreker.onetwenty.item.ItemSeeds120;
 import fr.frostbreker.onetwenty.item.ItemSimple120;
-import net.minecraft.entity.item.EntityBoat;
+import fr.frostbreker.onetwenty.item.ItemSmithingTemplate;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemDoor;
 import net.minecraftforge.event.RegistryEvent;
@@ -22,12 +23,14 @@ public final class ModItems {
     public static final List<Item> TRIM_TEMPLATES = new ArrayList<>();
 
     public static final Item BRUSH = add(new ItemBrush());
-    public static final Item TORCHFLOWER_SEEDS = add(new ItemSimple120("torchflower_seeds"));
-    public static final Item PITCHER_POD = add(new ItemSimple120("pitcher_pod"));
-    public static final Item NETHERITE_UPGRADE_TEMPLATE = add(new ItemSimple120("netherite_upgrade_smithing_template"));
+    public static final Item TORCHFLOWER_SEEDS = add(new ItemSeeds120("torchflower_seeds", ModBlocks.TORCHFLOWER_CROP));
+    public static final Item PITCHER_POD = add(new ItemSeeds120("pitcher_pod", ModBlocks.PITCHER_CROP));
+    public static final Item NETHERITE_UPGRADE_TEMPLATE = add(new ItemSmithingTemplate("netherite_upgrade_smithing_template", "upgrade.onetwenty.netherite_upgrade", "netherite_upgrade"));
     public static final Item MUSIC_DISC_RELIC = add(new ItemRecord120("music_disc_relic", ModSounds.MUSIC_DISC_RELIC));
-    public static final Item CHERRY_BOAT = add(new ItemBoat120("cherry_boat", EntityBoat.Type.BIRCH));
-    public static final Item BAMBOO_RAFT = add(new ItemBoat120("bamboo_raft", EntityBoat.Type.OAK));
+    public static final Item CHERRY_BOAT = add(new ItemBoat120("cherry_boat", false, false));
+    public static final Item CHERRY_CHEST_BOAT = add(new ItemBoat120("cherry_chest_boat", false, true));
+    public static final Item BAMBOO_RAFT = add(new ItemBoat120("bamboo_raft", true, false));
+    public static final Item BAMBOO_CHEST_RAFT = add(new ItemBoat120("bamboo_chest_raft", true, true));
     public static final Item CHERRY_DOOR_ITEM = add(new ItemDoor(ModBlocks.CHERRY_DOOR) {{ setRegistryName(OneTwentyMod.id("cherry_door")); setTranslationKey(OneTwentyMod.MOD_ID + ".cherry_door"); setCreativeTab(OneTwentyMod.TAB); }});
     public static final Item BAMBOO_DOOR_ITEM = add(new ItemDoor(ModBlocks.BAMBOO_DOOR) {{ setRegistryName(OneTwentyMod.id("bamboo_door")); setTranslationKey(OneTwentyMod.MOD_ID + ".bamboo_door"); setCreativeTab(OneTwentyMod.TAB); }});
 
@@ -73,7 +76,7 @@ public final class ModItems {
 
     private static Item add(Item i) { ALL_ITEMS.add(i); return i; }
     private static Item addSherd(String name) { Item i = add(new ItemSimple120(name)); POTTERY_SHERDS.add(i); return i; }
-    private static Item addTrim(String name) { Item i = add(new ItemSimple120(name)); TRIM_TEMPLATES.add(i); return i; }
+    private static Item addTrim(String name) { Item i = add(new ItemSmithingTemplate(name, "trim_pattern.onetwenty." + name.replace("_armor_trim_smithing_template", ""), "armor_trim")); TRIM_TEMPLATES.add(i); return i; }
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {

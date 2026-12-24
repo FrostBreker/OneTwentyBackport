@@ -2,7 +2,7 @@
   "parent": "block/half_slab",
   "textures": {
     "bottom": "onetwenty:block/bamboo_mosaic",
-    "top": "onetwenty:block/bamboo_mosaic",
-    "side": "onetwenty:block/bamboo_mosaic"
+    "side": "onetwenty:block/bamboo_mosaic",
+    "top": "onetwenty:block/bamboo_mosaic"
   }
 }

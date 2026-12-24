@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:bamboo_wood"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "onetwenty:bamboo_raft"
+    }
+  ],
+  "result": {
+    "item": "onetwenty:bamboo_chest_raft"
+  }
+}

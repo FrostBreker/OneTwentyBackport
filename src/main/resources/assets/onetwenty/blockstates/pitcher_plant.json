@@ -1,7 +1,10 @@
 {
   "variants": {
-    "normal": {
-      "model": "onetwenty:pitcher_plant"
+    "half=lower": {
+      "model": "onetwenty:pitcher_plant_bottom"
+    },
+    "half=upper": {
+      "model": "onetwenty:pitcher_plant_top"
     }
   }
 }

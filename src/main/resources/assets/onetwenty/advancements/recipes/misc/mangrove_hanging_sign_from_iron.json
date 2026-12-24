@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minecraft:item_exists",
+        "item": "netherite:chain"
+      }
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "wildupdate:stripped_mangrove_log"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:mangrove_hanging_sign_from_iron"
+    ]
+  },
+  "criteria": {
+    "has_stripped_mangrove_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "wildupdate:stripped_mangrove_log"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:mangrove_hanging_sign_from_iron"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_mangrove_log",
+      "has_the_recipe"
+    ]
+  ]
+}

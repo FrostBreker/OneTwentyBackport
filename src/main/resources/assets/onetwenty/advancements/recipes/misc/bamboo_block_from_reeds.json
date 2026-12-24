@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "frostbackport:oredict_present",
+        "ore": "bamboo"
+      }
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:bamboo_block_from_reeds"
+    ]
+  },
+  "criteria": {
+    "has_reeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:reeds"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:bamboo_block_from_reeds"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_reeds",
+      "has_the_recipe"
+    ]
+  ]
+}

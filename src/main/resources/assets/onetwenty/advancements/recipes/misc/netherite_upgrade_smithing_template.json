@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwenty:trims"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:netherite_upgrade_smithing_template"
+    ]
+  },
+  "criteria": {
+    "has_netherite_upgrade_smithing_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwenty:netherite_upgrade_smithing_template"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:netherite_upgrade_smithing_template"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_netherite_upgrade_smithing_template",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "onetwenty:dune_armor_trim_smithing_template"
+    },
+    "title": {
+      "translate": "advancements.onetwenty.trim_armor.title"
+    },
+    "description": {
+      "translate": "advancements.onetwenty.trim_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trimmed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

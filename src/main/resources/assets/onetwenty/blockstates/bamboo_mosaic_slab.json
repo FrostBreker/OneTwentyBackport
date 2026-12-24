@@ -1,7 +1,10 @@
 {
   "variants": {
-    "normal": {
+    "half=bottom,variant=default": {
       "model": "onetwenty:bamboo_mosaic_slab"
+    },
+    "half=top,variant=default": {
+      "model": "onetwenty:bamboo_mosaic_slab_top"
     }
   }
 }

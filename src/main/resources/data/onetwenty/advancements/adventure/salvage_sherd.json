@@ -16,17 +16,8 @@
     "hidden": false
   },
   "criteria": {
-    "brush": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "onetwenty:brush"
-            ]
-          }
-        ]
-      }
+    "has_sherd": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

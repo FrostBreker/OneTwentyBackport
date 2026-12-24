@@ -1,53 +1,41 @@
 package fr.frostbreker.onetwenty.objects.blocks.custom;
 
+import fr.frostbreker.onetwenty.objects.blocks.ModBlockEntities;
+import fr.frostbreker.onetwenty.objects.blocks.PiglinHeadBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
-import net.minecraft.world.item.Wearable;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.SkullBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class PiglinHeadBlock extends Block implements Wearable {
-    public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
-    private static final VoxelShape SHAPE = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 8.0D, 13.0D);
+public class PiglinHeadBlock extends SkullBlock {
+    /** The kind of skull, for the maps of the game that hold the models and the textures. */
+    public static final SkullBlock.Type TYPE = new SkullBlock.Type() {
+    };
+    private static final VoxelShape PIGLIN_SHAPE = box(3.0D, 0.0D, 3.0D, 13.0D, 8.0D, 13.0D);
 
     public PiglinHeadBlock(BlockBehaviour.Properties properties) {
-        super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(ROTATION, 0));
+        super(TYPE, properties);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return PIGLIN_SHAPE;
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(ROTATION,
-                Mth.floor((double) (context.getRotation() * 16.0F / 360.0F) + 0.5D) & 15);
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new PiglinHeadBlockEntity(pos, state);
     }
 
     @Override
-    public BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(ROTATION, rotation.rotate(state.getValue(ROTATION), 16));
-    }
-
-    @Override
-    public BlockState mirror(BlockState state, Mirror mirror) {
-        return state.setValue(ROTATION, mirror.mirror(state.getValue(ROTATION), 16));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ROTATION);
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? createTickerHelper(type, ModBlockEntities.PIGLIN_HEAD.get(), PiglinHeadBlockEntity::tick) : null;
     }
 }

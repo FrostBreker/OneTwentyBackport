@@ -16,32 +16,8 @@
     "hidden": false
   },
   "criteria": {
-    "template": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "onetwenty:coast_armor_trim_smithing_template",
-              "onetwenty:dune_armor_trim_smithing_template",
-              "onetwenty:eye_armor_trim_smithing_template",
-              "onetwenty:host_armor_trim_smithing_template",
-              "onetwenty:raiser_armor_trim_smithing_template",
-              "onetwenty:rib_armor_trim_smithing_template",
-              "onetwenty:sentry_armor_trim_smithing_template",
-              "onetwenty:shaper_armor_trim_smithing_template",
-              "onetwenty:silence_armor_trim_smithing_template",
-              "onetwenty:snout_armor_trim_smithing_template",
-              "onetwenty:spire_armor_trim_smithing_template",
-              "onetwenty:tide_armor_trim_smithing_template",
-              "onetwenty:vex_armor_trim_smithing_template",
-              "onetwenty:ward_armor_trim_smithing_template",
-              "onetwenty:wayfinder_armor_trim_smithing_template",
-              "onetwenty:wild_armor_trim_smithing_template"
-            ]
-          }
-        ]
-      }
+    "trimmed": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwenty.objects.items;
 
+import fr.frostbreker.onetwenty.init.ModSounds;
 import fr.frostbreker.onetwenty.objects.blocks.SuspiciousBlockEntity;
 import fr.frostbreker.onetwenty.objects.blocks.custom.SuspiciousBlock;
 import net.minecraft.core.BlockPos;
@@ -7,9 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -70,8 +69,8 @@ public class BrushItem extends Item {
 
                     SoundEvent brushSound = state.getBlock() instanceof SuspiciousBlock suspicious
                             ? suspicious.getBrushSound()
-                            : SoundEvents.SAND_STEP;
-                    level.playSound(player, pos, brushSound, SoundSource.BLOCKS, 0.8F, 1.1F);
+                            : ModSounds.BRUSH_GENERIC.get();
+                    level.playSound(player, pos, brushSound, SoundSource.BLOCKS, 1.0F, 1.0F);
 
                     if (!level.isClientSide) {
                         BlockEntity be = level.getBlockEntity(pos);
@@ -80,7 +79,7 @@ public class BrushItem extends Item {
                             if (finished) {
                                 SoundEvent doneSound = state.getBlock() instanceof SuspiciousBlock suspicious
                                         ? suspicious.getBrushCompletedSound()
-                                        : SoundEvents.SAND_BREAK;
+                                        : ModSounds.BRUSH_SAND_COMPLETED.get();
                                 level.playSound(null, pos, doneSound, SoundSource.BLOCKS, 1.0F, 1.0F);
                                 EquipmentSlot slot = stack == player.getItemBySlot(EquipmentSlot.OFFHAND)
                                         ? EquipmentSlot.OFFHAND

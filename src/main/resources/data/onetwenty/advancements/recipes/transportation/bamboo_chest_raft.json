@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:bamboo_chest_raft"
+    ]
+  },
+  "criteria": {
+    "has_bamboo_raft": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:bamboo_raft"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:bamboo_chest_raft"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_bamboo_raft",
+      "has_the_recipe"
+    ]
+  ]
+}

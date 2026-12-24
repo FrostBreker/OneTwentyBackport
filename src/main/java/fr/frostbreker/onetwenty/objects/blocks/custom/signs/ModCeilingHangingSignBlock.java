@@ -68,21 +68,14 @@ public class ModCeilingHangingSignBlock extends SignBlock {
         BlockState aboveState = level.getBlockState(abovePos);
         boolean isHangingAbove = aboveState.getBlock() instanceof ModCeilingHangingSignBlock
                 || aboveState.getBlock() instanceof ModWallHangingSignBlock;
-        boolean attached = !aboveState.isFaceSturdy(level, abovePos, Direction.DOWN, SupportType.FULL) || context.isSecondaryUseActive();
-        int rotation;
+        Direction direction = Direction.fromYRot(context.getRotation());
+        boolean attached = !Block.isFaceFull(aboveState.getCollisionShape(level, abovePos), Direction.DOWN) || context.isSecondaryUseActive();
         if (isHangingAbove && !context.isSecondaryUseActive()) {
-            if (aboveState.hasProperty(ModWallHangingSignBlock.FACING)) {
-                Direction dir = aboveState.getValue(ModWallHangingSignBlock.FACING);
-                rotation = dir.get2DDataValue() * 4;
-            } else {
-                rotation = aboveState.getValue(ROTATION);
-            }
-        } else {
-            rotation = Mth.floor((double) ((180.0F + context.getRotation()) * 16.0F / 360.0F) + 0.5D) & 15;
-            if (!attached) {
-                rotation = (rotation + 2) / 4 * 4 & 15;
-            }
+            // Below a sign that looks the same way the chains hang straight.
+            int above = aboveState.hasProperty(ROTATION) ? aboveState.getValue(ROTATION) : aboveState.getValue(ModWallHangingSignBlock.FACING).get2DDataValue() * 4;
+            attached &= above % 4 != 0 || Direction.from2DDataValue(above / 4).getAxis() != direction.getAxis();
         }
+        int rotation = attached ? Mth.floor((180.0F + context.getRotation()) * 16.0F / 360.0F + 0.5D) & 15 : direction.getOpposite().get2DDataValue() * 4;
         return this.defaultBlockState()
                 .setValue(ATTACHED, attached)
                 .setValue(ROTATION, rotation)
@@ -93,6 +86,12 @@ public class ModCeilingHangingSignBlock extends SignBlock {
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = AABBS.get(state.getValue(ROTATION));
         return shape == null ? SHAPE_DEFAULT : shape;
+    }
+
+    /** Another hanging sign can hang here. */
+    @Override
+    public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return this.getShape(state, level, pos, CollisionContext.empty());
     }
 
     @Override

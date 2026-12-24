@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:bamboo_mosaic_slab"
+    ]
+  },
+  "criteria": {
+    "has_bamboo_mosaic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:bamboo_mosaic"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:bamboo_mosaic_slab"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_bamboo_mosaic",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -62,6 +62,12 @@ public class ModBlockEntities {
                             ModBlocks.CALIBRATED_SCULK_SENSOR.get()
                     ).build(null));
 
+    public static final RegistryObject<BlockEntityType<PiglinHeadBlockEntity>> PIGLIN_HEAD =
+            BLOCK_ENTITIES.register("piglin_head", () ->
+                    BlockEntityType.Builder.of(PiglinHeadBlockEntity::new,
+                            ModBlocks.PIGLIN_HEAD.get(), ModBlocks.PIGLIN_WALL_HEAD.get()
+                    ).build(null));
+
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }

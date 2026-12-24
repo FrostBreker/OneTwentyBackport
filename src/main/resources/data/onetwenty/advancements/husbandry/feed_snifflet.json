@@ -13,21 +13,11 @@
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
-    "ancient_seed": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "onetwenty:torchflower_seeds",
-              "onetwenty:pitcher_pod"
-            ]
-          }
-        ]
-      }
+    "feed_snifflet": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

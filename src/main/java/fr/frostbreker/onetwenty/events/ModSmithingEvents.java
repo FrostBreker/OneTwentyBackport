@@ -30,6 +30,7 @@ public class ModSmithingEvents {
         }
         if (level.getBlockState(pos).is(Blocks.SMITHING_TABLE)) {
             if (!level.isClientSide && event.getEntity() instanceof ServerPlayer serverPlayer) {
+                serverPlayer.awardStat(net.minecraft.stats.Stats.INTERACT_WITH_SMITHING_TABLE);
                 NetworkHooks.openScreen(serverPlayer,
                         new SimpleMenuProvider(
                                 (id, inv, player) -> new ModSmithingMenu(id, inv, ContainerLevelAccess.create(level, pos)),

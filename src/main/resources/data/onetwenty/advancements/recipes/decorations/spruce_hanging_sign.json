@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:spruce_hanging_sign"
+    ]
+  },
+  "criteria": {
+    "has_stripped_spruce_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:stripped_spruce_log"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:spruce_hanging_sign"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_spruce_log",
+      "has_the_recipe"
+    ]
+  ]
+}

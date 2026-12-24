@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/diamond_chestplate"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.1
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_quartz_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.2
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_iron_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.3
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_netherite_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.4
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_redstone_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.5
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_copper_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.6
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_gold_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.7
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_emerald_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.8
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_diamond_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 0.9
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_lapis_trim"
+    },
+    {
+      "predicate": {
+        "onetwenty:trim_type": 1.0
+      },
+      "model": "onetwenty:item/trims/diamond_chestplate_amethyst_trim"
+    }
+  ]
+}

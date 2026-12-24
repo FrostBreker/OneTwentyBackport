@@ -1,8 +1,6 @@
 package fr.frostbreker.onetwenty;
 
-import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
-import fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior;
-import net.minecraft.world.level.block.DispenserBlock;
+import com.mojang.logging.LogUtils;
 import fr.frostbreker.onetwenty.client.model.CamelModel;
 import fr.frostbreker.onetwenty.client.model.ModRaftModel;
 import fr.frostbreker.onetwenty.client.model.SnifferModel;
@@ -14,6 +12,7 @@ import fr.frostbreker.onetwenty.client.renderer.ModHangingSignRenderer;
 import fr.frostbreker.onetwenty.client.renderer.SnifferRenderer;
 import fr.frostbreker.onetwenty.entity.ModEntityTypes;
 import fr.frostbreker.onetwenty.entity.custom.CamelEntity;
+import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
 import fr.frostbreker.onetwenty.entity.custom.SnifferEntity;
 import fr.frostbreker.onetwenty.init.ModBlocks;
 import fr.frostbreker.onetwenty.init.ModItems;
@@ -22,11 +21,11 @@ import fr.frostbreker.onetwenty.init.ModSounds;
 import fr.frostbreker.onetwenty.loot.ModLootModifiers;
 import fr.frostbreker.onetwenty.objects.blocks.ModBlockEntities;
 import fr.frostbreker.onetwenty.objects.blocks.ModWoodTypes;
+import fr.frostbreker.onetwenty.objects.items.ModBoatDispenseBehavior;
 import fr.frostbreker.onetwenty.recipe.ModRecipeSerializers;
 import fr.frostbreker.onetwenty.screen.ModMenuTypes;
 import fr.frostbreker.onetwenty.screen.ModSmithingScreen;
 import fr.frostbreker.onetwenty.utils.Reference;
-import com.mojang.logging.LogUtils;
 import fr.frostbreker.onetwenty.world.ModConfiguredFeatures;
 import fr.frostbreker.onetwenty.world.ModPlacedFeatures;
 import fr.frostbreker.onetwenty.world.biome.ModBiomes;
@@ -46,6 +45,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.api.distmarker.Dist;
@@ -70,7 +70,7 @@ public class OneTwentyMod {
         }
     };
     public static final String MOD_ID = Reference.MODID;
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public OneTwentyMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -84,6 +84,7 @@ public class OneTwentyMod {
         ModEntityTypes.register(modEventBus);
         ModParticles.register(modEventBus);
         ModSounds.register(modEventBus);
+        fr.frostbreker.onetwenty.sculk.Frequencies.register(modEventBus);
         ModRecipeSerializers.register(modEventBus);
         ModLootModifiers.register(modEventBus);
 
@@ -106,7 +107,10 @@ public class OneTwentyMod {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
+        fr.frostbreker.onetwenty.network.ModNetwork.register();
         event.enqueueWork(() -> {
+            fr.frostbreker.onetwenty.sculk.Frequencies.apply();
+            fr.frostbreker.onetwenty.entity.BirdFood.addSniffedSeeds();
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.CHERRY_SAPLING.getId(), ModBlocks.POTTED_CHERRY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ModBlocks.TORCHFLOWER.getId(), ModBlocks.POTTED_TORCHFLOWER);
             DispenserBlock.registerBehavior(ModItems.CHERRY_BOAT.get(), new ModBoatDispenseBehavior(ModBoatEntity.Type.CHERRY, false));
@@ -124,6 +128,7 @@ public class OneTwentyMod {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
+                fr.frostbreker.onetwenty.client.TrimTexture.registerItemProperty();
                 MenuScreens.register(ModMenuTypes.SMITHING_MENU.get(), ModSmithingScreen::new);
                 Sheets.addWoodType(ModWoodTypes.CHERRY);
                 Sheets.addWoodType(ModWoodTypes.BAMBOO);
@@ -131,6 +136,7 @@ public class OneTwentyMod {
             WoodType.register(ModWoodTypes.CHERRY);
             WoodType.register(ModWoodTypes.BAMBOO);
             BlockEntityRenderers.register(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignRenderer::new);
+            BlockEntityRenderers.register(ModBlockEntities.PIGLIN_HEAD.get(), net.minecraft.client.renderer.blockentity.SkullBlockRenderer::new);
             BlockEntityRenderers.register(ModBlockEntities.HANGING_SIGN_BLOCK_ENTITIES.get(), ModHangingSignRenderer::new);
             BlockEntityRenderers.register(ModBlockEntities.DECORATED_POT.get(), fr.frostbreker.onetwenty.client.renderer.DecoratedPotRenderer::new);
         }
@@ -138,6 +144,7 @@ public class OneTwentyMod {
         @SubscribeEvent
         public static void registerParticles(RegisterParticleProvidersEvent event) {
             event.register(ModParticles.CHERRY_LEAVES.get(), CherryParticle.Provider::new);
+            event.register(ModParticles.DUST_PLUME.get(), fr.frostbreker.onetwenty.client.particle.DustPlumeParticle.Provider::new);
         }
 
         @SubscribeEvent

@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "onetwenty:resonate_1",
+    "onetwenty:resonate_2",
+    "onetwenty:resonate_3",
+    "onetwenty:resonate_4",
+    "onetwenty:resonate_5",
+    "onetwenty:resonate_6",
+    "onetwenty:resonate_7",
+    "onetwenty:resonate_8",
+    "onetwenty:resonate_9",
+    "onetwenty:resonate_10",
+    "onetwenty:resonate_11",
+    "onetwenty:resonate_12",
+    "onetwenty:resonate_13",
+    "onetwenty:resonate_14",
+    "onetwenty:resonate_15",
+    "onetwenty:entity_mount",
+    "onetwenty:entity_dismount"
+  ]
+}

@@ -7,21 +7,119 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DecoratedPotBlockEntity extends BlockEntity {
+/** Holds the sherds of a pot and, since 1.20.3, one stack of items. */
+public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraft.world.Container {
     public static final String TAG_SHERDS = "sherds";
     private List<Item> sherds = new ArrayList<>(List.of(Items.BRICK, Items.BRICK, Items.BRICK, Items.BRICK));
 
     public DecoratedPotBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DECORATED_POT.get(), pos, state);
+    }
+
+    private static final int EVENT_POT_WOBBLES = 1;
+    private ItemStack item = ItemStack.EMPTY;
+    public long wobbleStartedAtTick;
+    @Nullable
+    public WobbleStyle lastWobbleStyle;
+
+    public enum WobbleStyle {
+        POSITIVE(7),
+        NEGATIVE(10);
+
+        public final int duration;
+
+        WobbleStyle(int duration) {
+            this.duration = duration;
+        }
+    }
+
+    public void wobble(WobbleStyle style) {
+        if (this.level != null && !this.level.isClientSide) {
+            this.level.blockEvent(this.worldPosition, this.getBlockState().getBlock(), EVENT_POT_WOBBLES, style.ordinal());
+        }
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int param) {
+        if (this.level != null && id == EVENT_POT_WOBBLES && param >= 0 && param < WobbleStyle.values().length) {
+            this.wobbleStartedAtTick = this.level.getGameTime();
+            this.lastWobbleStyle = WobbleStyle.values()[param];
+            return true;
+        }
+        return super.triggerEvent(id, param);
+    }
+
+    @Override
+    public int getContainerSize() {
+        return 1;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return this.item.isEmpty();
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return slot == 0 ? this.item : ItemStack.EMPTY;
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        ItemStack removed = slot == 0 ? this.item.split(count) : ItemStack.EMPTY;
+        if (!removed.isEmpty()) {
+            this.setChanged();
+        }
+        return removed;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        ItemStack removed = this.getItem(slot);
+        if (slot == 0) {
+            this.item = ItemStack.EMPTY;
+        }
+        return removed;
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        if (slot == 0) {
+            this.item = stack;
+            this.setChanged();
+        }
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return this.level != null && this.level.getBlockEntity(this.worldPosition) == this
+                && player.distanceToSqr(this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 0.5D, this.worldPosition.getZ() + 0.5D) <= 64.0D;
+    }
+
+    @Override
+    public void clearContent() {
+        this.item = ItemStack.EMPTY;
+    }
+
+    /** The pot as an item, with its sherds and without what is inside. */
+    public ItemStack getPotAsItem() {
+        ItemStack pot = new ItemStack(fr.frostbreker.onetwenty.init.ModBlocks.DECORATED_POT.get());
+        CompoundTag tag = new CompoundTag();
+        saveSherds(tag, this.sherds);
+        pot.getOrCreateTag().put("BlockEntityTag", tag);
+        return pot;
     }
 
     public List<Item> getSherds() {
@@ -50,6 +148,9 @@ public class DecoratedPotBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        if (!this.item.isEmpty()) {
+            tag.put("item", this.item.save(new CompoundTag()));
+        }
         saveSherds(tag, this.sherds);
     }
 
@@ -57,6 +158,7 @@ public class DecoratedPotBlockEntity extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         this.sherds = loadSherds(tag);
+        this.item = ItemStack.of(tag.getCompound("item"));
     }
 
     public static void saveSherds(CompoundTag tag, List<Item> sherds) {

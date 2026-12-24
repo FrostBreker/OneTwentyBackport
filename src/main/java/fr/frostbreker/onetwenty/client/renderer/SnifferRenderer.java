@@ -1,6 +1,5 @@
 package fr.frostbreker.onetwenty.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.client.model.SnifferModel;
 import fr.frostbreker.onetwenty.entity.custom.SnifferEntity;
@@ -14,14 +13,6 @@ public class SnifferRenderer extends MobRenderer<SnifferEntity, SnifferModel> {
 
     public SnifferRenderer(EntityRendererProvider.Context context) {
         super(context, new SnifferModel(context.bakeLayer(SnifferModel.LAYER_LOCATION)), 1.1F);
-    }
-
-    @Override
-    protected void scale(SnifferEntity entity, PoseStack poseStack, float partialTick) {
-        if (entity.isBaby()) {
-            poseStack.scale(0.45F, 0.45F, 0.45F);
-        }
-        super.scale(entity, poseStack, partialTick);
     }
 
     @Override

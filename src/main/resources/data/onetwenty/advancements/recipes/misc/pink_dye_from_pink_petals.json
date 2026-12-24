@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:pink_dye_from_pink_petals"
+    ]
+  },
+  "criteria": {
+    "has_pink_petals": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:pink_petals"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:pink_dye_from_pink_petals"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_pink_petals",
+      "has_the_recipe"
+    ]
+  ]
+}

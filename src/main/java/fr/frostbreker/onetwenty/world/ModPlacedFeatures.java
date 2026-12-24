@@ -22,7 +22,7 @@ public class ModPlacedFeatures {
 
     public static final RegistryObject<PlacedFeature> CHERRY_TREE_PLACED = PLACED_FEATURES.register("cherry_placed",
             () -> new PlacedFeature(ModConfiguredFeatures.CHERRY_TREE_SPAWN.getHolder().get(),
-                    VegetationPlacements.treePlacement(PlacementUtils.countExtra(4, 0.1f, 2))));
+                    VegetationPlacements.treePlacement(PlacementUtils.countExtra(10, 0.1f, 1))));
 
     public static final RegistryObject<PlacedFeature> PINK_PETALS_PLACED = PLACED_FEATURES.register("pink_petals_placed",
             () -> new PlacedFeature(ModConfiguredFeatures.PINK_PETALS_PATCH.getHolder().get(),

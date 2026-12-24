@@ -4,10 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Vector3f;
 import fr.frostbreker.onetwenty.OneTwentyMod;
+import fr.frostbreker.onetwenty.client.SignText;
 import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
 import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModCeilingHangingSignBlock;
 import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModWallHangingSignBlock;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -21,7 +21,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -31,11 +30,9 @@ public class ModHangingSignRenderer implements BlockEntityRenderer<ModHangingSig
             new ModelLayerLocation(new ResourceLocation(OneTwentyMod.MOD_ID, "hanging_sign"), "main");
 
     private final HangingSignModel model;
-    private final Font font;
 
     public ModHangingSignRenderer(BlockEntityRendererProvider.Context context) {
         this.model = new HangingSignModel(context.bakeLayer(HANGING_SIGN_LAYER));
-        this.font = context.getFont();
     }
 
     @Override
@@ -85,23 +82,9 @@ public class ModHangingSignRenderer implements BlockEntityRenderer<ModHangingSig
         if (!front) {
             poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0F));
         }
-        poseStack.translate(0.0D, -0.3125D, 0.075D);
-        float scale = 0.010416667F;
-        poseStack.scale(scale, -scale, scale);
-
-        int textColor = blockEntity.getColor().getTextColor();
-        FormattedCharSequence[] lines = blockEntity.getRenderMessages(false, component -> {
-            var split = this.font.split(component, 60);
-            return split.isEmpty() ? FormattedCharSequence.EMPTY : split.get(0);
-        });
-
-        int light = blockEntity.hasGlowingText() ? 15728880 : packedLight;
-        for (int i = 0; i < 4; i++) {
-            FormattedCharSequence line = lines[i];
-            float x = (float) (-this.font.width(line) / 2);
-            float y = (float) (i * 10 - 20);
-            this.font.drawInBatch(line, x, y, textColor, false, poseStack.last().pose(), bufferSource, false, 0, light);
-        }
+        poseStack.translate(0.0D, -0.32D, 0.073D);
+        poseStack.scale(0.0140625F, -0.0140625F, 0.0140625F);
+        SignText.render(blockEntity, front, poseStack, bufferSource, packedLight);
         poseStack.popPose();
     }
 

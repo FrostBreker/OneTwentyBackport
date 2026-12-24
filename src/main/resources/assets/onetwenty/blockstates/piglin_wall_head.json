@@ -1,19 +1,7 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "onetwenty:block/piglin_head"
-    },
-    "facing=east": {
-      "model": "onetwenty:block/piglin_head",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "onetwenty:block/piglin_head",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "onetwenty:block/piglin_head",
-      "y": 270
+    "": {
+      "model": "minecraft:block/skull"
     }
   }
 }

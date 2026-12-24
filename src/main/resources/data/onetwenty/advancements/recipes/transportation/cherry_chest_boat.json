@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:cherry_chest_boat"
+    ]
+  },
+  "criteria": {
+    "has_cherry_boat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:cherry_boat"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:cherry_chest_boat"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_cherry_boat",
+      "has_the_recipe"
+    ]
+  ]
+}

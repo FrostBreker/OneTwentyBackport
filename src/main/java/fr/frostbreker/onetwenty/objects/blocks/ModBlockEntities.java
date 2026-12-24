@@ -36,7 +36,7 @@ public class ModBlockEntities {
                             ModBlocks.JUNGLE_HANGING_SIGN.get(), ModBlocks.JUNGLE_WALL_HANGING_SIGN.get(),
                             ModBlocks.ACACIA_HANGING_SIGN.get(), ModBlocks.ACACIA_WALL_HANGING_SIGN.get(),
                             ModBlocks.DARK_OAK_HANGING_SIGN.get(), ModBlocks.DARK_OAK_WALL_HANGING_SIGN.get(),
-                            
+                            ModBlocks.MANGROVE_HANGING_SIGN.get(), ModBlocks.MANGROVE_WALL_HANGING_SIGN.get(),
                             ModBlocks.CRIMSON_HANGING_SIGN.get(), ModBlocks.CRIMSON_WALL_HANGING_SIGN.get(),
                             ModBlocks.WARPED_HANGING_SIGN.get(), ModBlocks.WARPED_WALL_HANGING_SIGN.get(),
                             ModBlocks.BAMBOO_HANGING_SIGN.get(), ModBlocks.BAMBOO_WALL_HANGING_SIGN.get(),
@@ -60,6 +60,12 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("calibrated_sculk_sensor", () ->
                     BlockEntityType.Builder.of(CalibratedSculkSensorBlockEntity::new,
                             ModBlocks.CALIBRATED_SCULK_SENSOR.get()
+                    ).build(null));
+
+    public static final RegistryObject<BlockEntityType<PiglinHeadBlockEntity>> PIGLIN_HEAD =
+            BLOCK_ENTITIES.register("piglin_head", () ->
+                    BlockEntityType.Builder.of(PiglinHeadBlockEntity::new,
+                            ModBlocks.PIGLIN_HEAD.get(), ModBlocks.PIGLIN_WALL_HEAD.get()
                     ).build(null));
 
     public static void register(IEventBus eventBus) {

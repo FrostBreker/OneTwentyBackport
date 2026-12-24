@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import java.util.Random;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -20,15 +19,17 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
+
 public class SuspiciousBlock extends FallingBlock implements EntityBlock {
     public static final IntegerProperty DUSTED = IntegerProperty.create("dusted", 0, 3);
 
     private final Block turnsInto;
-    private final SoundEvent brushSound;
-    private final SoundEvent brushCompletedSound;
+    private final java.util.function.Supplier<SoundEvent> brushSound;
+    private final java.util.function.Supplier<SoundEvent> brushCompletedSound;
 
     public SuspiciousBlock(Block turnsInto, BlockBehaviour.Properties properties,
-                           SoundEvent brushSound, SoundEvent brushCompletedSound) {
+                           java.util.function.Supplier<SoundEvent> brushSound, java.util.function.Supplier<SoundEvent> brushCompletedSound) {
         super(properties);
         this.turnsInto = turnsInto;
         this.brushSound = brushSound;
@@ -76,11 +77,11 @@ public class SuspiciousBlock extends FallingBlock implements EntityBlock {
     }
 
     public SoundEvent getBrushSound() {
-        return this.brushSound;
+        return this.brushSound.get();
     }
 
     public SoundEvent getBrushCompletedSound() {
-        return this.brushCompletedSound;
+        return this.brushCompletedSound.get();
     }
 
     @Nullable

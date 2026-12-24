@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:birch_hanging_sign"
+    ]
+  },
+  "criteria": {
+    "has_stripped_birch_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:stripped_birch_log"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:birch_hanging_sign"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_birch_log",
+      "has_the_recipe"
+    ]
+  ]
+}

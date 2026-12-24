@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:orange_dye_from_torchflower"
+    ]
+  },
+  "criteria": {
+    "has_torchflower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:torchflower"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:orange_dye_from_torchflower"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_torchflower",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -1,11 +1,11 @@
 package fr.frostbreker.onetwenty.events;
 
-import net.minecraft.network.chat.TranslatableComponent;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.screen.ModSmithingMenu;
 import fr.frostbreker.onetwenty.trim.ArmorTrim;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
@@ -31,6 +31,7 @@ public class ModSmithingEvents {
         }
         if (level.getBlockState(pos).is(Blocks.SMITHING_TABLE)) {
             if (!level.isClientSide && event.getEntity() instanceof ServerPlayer serverPlayer) {
+                serverPlayer.awardStat(net.minecraft.stats.Stats.INTERACT_WITH_SMITHING_TABLE);
                 NetworkHooks.openGui(serverPlayer,
                         new SimpleMenuProvider(
                                 (id, inv, player) -> new ModSmithingMenu(id, inv, ContainerLevelAccess.create(level, pos)),

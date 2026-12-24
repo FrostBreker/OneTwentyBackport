@@ -2,7 +2,8 @@
   "parent": "onetwenty:adventure/salvage_sherd",
   "display": {
     "icon": {
-      "item": "onetwenty:decorated_pot"
+      "item": "onetwenty:decorated_pot",
+      "nbt": "{BlockEntityTag:{sherds:[\"minecraft:brick\",\"onetwenty:heart_pottery_sherd\",\"minecraft:brick\",\"onetwenty:explorer_pottery_sherd\"]}}"
     },
     "title": {
       "translate": "advancements.onetwenty.craft_decorated_pot.title"
@@ -17,16 +18,7 @@
   },
   "criteria": {
     "pot": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "onetwenty:decorated_pot"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

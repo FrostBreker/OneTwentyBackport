@@ -5,11 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import org.jetbrains.annotations.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -19,7 +14,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -121,6 +121,9 @@ public class SuspiciousBlockEntity extends BlockEntity {
 
     private void dropContent(Player player, Direction hitDirection) {
         if (this.level != null && !this.item.isEmpty()) {
+            if (fr.frostbreker.onetwenty.init.ModItems.isPotterySherd(this.item.getItem())) {
+                fr.frostbreker.onetwenty.events.ModAdvancements.grant(player, "adventure/salvage_sherd", "has_sherd");
+            }
             double width = EntityType.ITEM.getWidth();
             double offset = 1.0D - width;
             double half = width / 2.0D;

@@ -15,6 +15,9 @@ public class ModParticles {
     public static final RegistryObject<SimpleParticleType> CHERRY_LEAVES =
             PARTICLE_TYPES.register("cherry_leaves", () -> new SimpleParticleType(false));
 
+    public static final RegistryObject<SimpleParticleType> DUST_PLUME =
+            PARTICLE_TYPES.register("dust_plume", () -> new SimpleParticleType(false));
+
     public static void register(IEventBus eventBus) {
         PARTICLE_TYPES.register(eventBus);
     }

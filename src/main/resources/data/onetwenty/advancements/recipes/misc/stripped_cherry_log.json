@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:stripped_cherry_log"
+    ]
+  },
+  "criteria": {
+    "has_stripped_cherry_wood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "onetwenty:stripped_cherry_wood"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:stripped_cherry_log"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_cherry_wood",
+      "has_the_recipe"
+    ]
+  ]
+}

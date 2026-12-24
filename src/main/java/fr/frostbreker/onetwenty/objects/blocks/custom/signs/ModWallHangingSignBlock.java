@@ -99,6 +99,12 @@ public class ModWallHangingSignBlock extends SignBlock {
         return null;
     }
 
+    /** Another hanging sign can hang here. */
+    @Override
+    public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return this.getShape(state, level, pos, CollisionContext.empty());
+    }
+
     @Override
     public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
         return super.updateShape(state, facing, facingState, level, currentPos, facingPos);

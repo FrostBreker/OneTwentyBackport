@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:podzol",
+    "minecraft:coarse_dirt",
+    "minecraft:rooted_dirt",
+    "minecraft:moss_block",
+    {"id": "wildupdate:mud", "required": false},
+    {"id": "wildupdate:muddy_mangrove_roots", "required": false}
+  ]
+}

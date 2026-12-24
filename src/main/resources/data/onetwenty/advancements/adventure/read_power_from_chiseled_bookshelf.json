@@ -17,16 +17,7 @@
   },
   "criteria": {
     "bookshelf": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "onetwenty:chiseled_bookshelf"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

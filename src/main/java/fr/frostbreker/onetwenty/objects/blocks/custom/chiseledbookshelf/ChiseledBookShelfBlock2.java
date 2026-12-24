@@ -1,9 +1,9 @@
 package fr.frostbreker.onetwenty.objects.blocks.custom.chiseledbookshelf;
 
+import fr.frostbreker.onetwenty.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
@@ -152,7 +151,7 @@ public class ChiseledBookShelfBlock2 extends BaseEntityBlock {
     private static void addBook(Level level, BlockPos pos, Player player, ChiseledBookShelfBlockEntity2 chiseledBookShelfBlockEntity2, ItemStack itemStack, int i) {
         if (!level.isClientSide) {
             player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
-            SoundEvent soundevent = SoundEvents.BUNDLE_INSERT;
+            SoundEvent soundevent = (itemStack.is(Items.ENCHANTED_BOOK) ? ModSounds.CHISELED_BOOKSHELF_INSERT_ENCHANTED : ModSounds.CHISELED_BOOKSHELF_INSERT).get();
             chiseledBookShelfBlockEntity2.setItem(i, itemStack.split(1));
             level.playSound((Player)null, pos, soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (player.isCreative()) {
@@ -166,7 +165,7 @@ public class ChiseledBookShelfBlock2 extends BaseEntityBlock {
     private static void removeBook(Level p_262654_, BlockPos p_262601_, Player p_262636_, ChiseledBookShelfBlockEntity2 p_262605_, int p_262673_) {
         if (!p_262654_.isClientSide) {
             ItemStack itemstack = p_262605_.removeItem(p_262673_, 1);
-            SoundEvent soundevent = SoundEvents.BUNDLE_REMOVE_ONE;
+            SoundEvent soundevent = (itemstack.is(Items.ENCHANTED_BOOK) ? ModSounds.CHISELED_BOOKSHELF_PICKUP_ENCHANTED : ModSounds.CHISELED_BOOKSHELF_PICKUP).get();
             p_262654_.playSound((Player)null, p_262601_, soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!p_262636_.getInventory().add(itemstack)) {
                 p_262636_.drop(itemstack, false);

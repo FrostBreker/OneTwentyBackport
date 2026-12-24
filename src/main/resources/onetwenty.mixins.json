@@ -7,12 +7,22 @@
   "mixins": [
     "OverworldBiomeBuilderMixin",
     "TrunkPlacerTypeInvoker",
+    "NetherWoodSoundMixin",
+    "NoteBlockMixin",
     "StructureStartMixin",
     "DesertWellFeatureMixin",
     "DesertPyramidPieceMixin",
-    "StructureTemplateMixin"
+    "StructureTemplateMixin",
+    "SculkSensorBlockAccessor",
+    "SculkSensorBlockMixin",
+    "SignBlockEntityMixin",
+    "ChickenAccessor",
+    "ParrotAccessor"
   ],
-  "client": [],
+  "client": [
+    "SignRendererMixin",
+    "SignEditScreenAccessor"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

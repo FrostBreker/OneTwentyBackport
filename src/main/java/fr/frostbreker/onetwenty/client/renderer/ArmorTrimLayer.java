@@ -2,8 +2,8 @@ package fr.frostbreker.onetwenty.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import fr.frostbreker.onetwenty.client.TrimTexture;
 import fr.frostbreker.onetwenty.trim.ArmorTrim;
-import fr.frostbreker.onetwenty.trim.TrimMaterial;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -58,13 +58,12 @@ public class ArmorTrimLayer<T extends LivingEntity, M extends HumanoidModel<T>, 
         this.getParentModel().copyPropertiesTo(model);
         setPartVisibility(model, slot);
 
-        ResourceLocation texture = trim.pattern().getArmorTexture(isLeggings);
-        TrimMaterial material = trim.material();
+        ResourceLocation texture = TrimTexture.get(trim, armorItem, isLeggings);
         VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(
                 bufferSource, RenderType.armorCutoutNoCull(texture), false, stack.hasFoil());
 
         model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY,
-                material.r(), material.g(), material.b(), 1.0F);
+                1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private void setPartVisibility(A model, EquipmentSlot slot) {

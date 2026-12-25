@@ -12,10 +12,10 @@
 
 | Branch / Minecraft | Latest Version | Loader | Java | Required Library | Status |
 | :--- | :---: | :--- | :---: | :---: | :---: |
-| [`1.19.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.2) | `2.0.0` | Forge 43.x (rec. `43.5.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
-| [`1.18.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.18.2) | `2.0.0` | Forge 40.x (rec. `40.2.0`) | 17 | `FrostBackportLib 1.0.0+` | ✅ Supported |
-| [`1.16.5`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.16.5) | `2.0.0` | Forge 36.x (rec. `36.2.39`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
-| [`1.12.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.12.2) | `2.0.0` | Forge 14.23.5 (rec. `2860`) | 8 | `FrostBackportLib 1.0.0+` | ✅ Supported |
+| [`1.19.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.19.2) | `2.1.0` | Forge 43.x (rec. `43.5.0`) | 17 | `FrostBackportLib 1.0.2+` | ✅ Supported |
+| [`1.18.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.18.2) | `2.1.0` | Forge 40.x (rec. `40.2.0`) | 17 | `FrostBackportLib 1.0.2+` | ✅ Supported |
+| [`1.16.5`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.16.5) | `2.1.0` | Forge 36.x (rec. `36.2.39`) | 8 | `FrostBackportLib 1.0.2+` | ✅ Supported |
+| [`1.12.2`](https://github.com/FrostBreker/OneTwentyBackport/tree/1.12.2) | `2.1.0` | Forge 14.23.5 (rec. `2860`) | 8 | `FrostBackportLib 1.0.2+` | ✅ Supported |
 
 ---
 

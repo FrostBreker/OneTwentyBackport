@@ -12,6 +12,8 @@ import fr.frostbreker.onetwenty.client.model.ModelCamel;
 import fr.frostbreker.onetwenty.client.model.ModelSniffer;
 import fr.frostbreker.onetwenty.client.sign.GuiEditSign120;
 import fr.frostbreker.onetwenty.client.sign.SignRenderer120;
+import fr.frostbreker.onetwenty.display.EntityDisplay;
+import fr.frostbreker.onetwenty.display.EntityInteraction;
 import fr.frostbreker.onetwenty.entity.ChestBoatNetwork;
 import fr.frostbreker.onetwenty.entity.EntityBoat120;
 import fr.frostbreker.onetwenty.entity.EntityCamel;
@@ -38,6 +40,7 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderLivingBase;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.monster.EntityVex;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntitySign;
@@ -76,6 +79,11 @@ public final class ClientSetup {
                 m -> new RenderLiving<EntitySniffer>(m, new ModelSniffer(), 0.9F) {
                     @Override protected ResourceLocation getEntityTexture(EntitySniffer entity) { return SNIFFER_TEX; }
                 });
+        RenderingRegistry.registerEntityRenderingHandler(EntityVex.class, RenderSmallVex::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityDisplay.OfBlock.class, RenderDisplay::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityDisplay.OfItem.class, RenderDisplay::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityDisplay.OfText.class, RenderDisplay::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityInteraction.class, RenderNothing::new);
         RenderingRegistry.registerEntityRenderingHandler(EntityBoat120.class, manager -> new RenderBoat120(manager, false));
         RenderingRegistry.registerEntityRenderingHandler(EntityChestBoat120.class, manager -> new RenderBoat120(manager, true));
         for (Block block : ModBlocks.all()) {

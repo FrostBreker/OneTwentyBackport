@@ -84,6 +84,7 @@ public class OneTwentyMod {
         ModSoundTypes.changeNetherWood();
         ModBiomes.initBiomes();
         ModBlocks.initFire();
+        fr.frostbreker.onetwenty.rule.WorldRules.init();
         fr.frostbreker.onetwenty.event.PlantEvents.feedBirds();
         ArchaeologyWorldGen archaeology = new ArchaeologyWorldGen();
         GameRegistry.registerWorldGenerator(archaeology, 8);

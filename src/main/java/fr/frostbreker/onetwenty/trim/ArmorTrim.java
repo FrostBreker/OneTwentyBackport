@@ -1,6 +1,7 @@
 package fr.frostbreker.onetwenty.trim;
 
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
+import fr.frostbreker.onetwenty.OneTwentyMod;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -26,8 +27,13 @@ public final class ArmorTrim {
             return null;
         }
         TrimMaterial material = TrimMaterial.byId(tag.getString("material"));
+        ResourceLocation pattern = new ResourceLocation(tag.getString("pattern"));
+        if (pattern.getNamespace().equals("minecraft")) {
+            // The commands of the newer versions name the patterns so.
+            pattern = OneTwentyMod.id(pattern.getPath());
+        }
         // The anvil of the older versions of the mod made trims without a material.
-        return new ArmorTrim(new ResourceLocation(tag.getString("pattern")), material == null ? TrimMaterial.IRON : material);
+        return new ArmorTrim(pattern, material == null ? TrimMaterial.IRON : material);
     }
 
     public void applyTo(ItemStack stack) {

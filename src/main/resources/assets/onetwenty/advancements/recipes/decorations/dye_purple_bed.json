@@ -1,0 +1,189 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:dye_purple_bed"
+    ]
+  },
+  "criteria": {
+    "has_bed_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 1
+          }
+        ]
+      }
+    },
+    "has_bed_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 2
+          }
+        ]
+      }
+    },
+    "has_bed_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 3
+          }
+        ]
+      }
+    },
+    "has_bed_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 4
+          }
+        ]
+      }
+    },
+    "has_bed_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 5
+          }
+        ]
+      }
+    },
+    "has_bed_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 6
+          }
+        ]
+      }
+    },
+    "has_bed_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 7
+          }
+        ]
+      }
+    },
+    "has_bed_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 8
+          }
+        ]
+      }
+    },
+    "has_bed_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 9
+          }
+        ]
+      }
+    },
+    "has_bed_11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 11
+          }
+        ]
+      }
+    },
+    "has_bed_12": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 12
+          }
+        ]
+      }
+    },
+    "has_bed_13": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 13
+          }
+        ]
+      }
+    },
+    "has_bed_14": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 14
+          }
+        ]
+      }
+    },
+    "has_bed_15": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:bed",
+            "data": 15
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:dye_purple_bed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_bed_1",
+      "has_bed_2",
+      "has_bed_3",
+      "has_bed_4",
+      "has_bed_5",
+      "has_bed_6",
+      "has_bed_7",
+      "has_bed_8",
+      "has_bed_9",
+      "has_bed_11",
+      "has_bed_12",
+      "has_bed_13",
+      "has_bed_14",
+      "has_bed_15",
+      "has_the_recipe"
+    ]
+  ]
+}

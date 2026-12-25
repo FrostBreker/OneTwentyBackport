@@ -12,12 +12,13 @@
     ]
   },
   "criteria": {
-    "has_bamboo_slab": {
+    "has_bamboo_slab_0": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "item": "onetwenty:bamboo_slab"
+            "item": "onetwenty:bamboo_slab",
+            "data": 0
           }
         ]
       }
@@ -31,7 +32,7 @@
   },
   "requirements": [
     [
-      "has_bamboo_slab",
+      "has_bamboo_slab_0",
       "has_the_recipe"
     ]
   ]

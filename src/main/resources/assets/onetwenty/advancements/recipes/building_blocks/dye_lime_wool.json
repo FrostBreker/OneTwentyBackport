@@ -1,0 +1,189 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:dye_lime_wool"
+    ]
+  },
+  "criteria": {
+    "has_wool_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 1
+          }
+        ]
+      }
+    },
+    "has_wool_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 2
+          }
+        ]
+      }
+    },
+    "has_wool_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 3
+          }
+        ]
+      }
+    },
+    "has_wool_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 4
+          }
+        ]
+      }
+    },
+    "has_wool_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 6
+          }
+        ]
+      }
+    },
+    "has_wool_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 7
+          }
+        ]
+      }
+    },
+    "has_wool_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 8
+          }
+        ]
+      }
+    },
+    "has_wool_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 9
+          }
+        ]
+      }
+    },
+    "has_wool_10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 10
+          }
+        ]
+      }
+    },
+    "has_wool_11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 11
+          }
+        ]
+      }
+    },
+    "has_wool_12": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 12
+          }
+        ]
+      }
+    },
+    "has_wool_13": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 13
+          }
+        ]
+      }
+    },
+    "has_wool_14": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 14
+          }
+        ]
+      }
+    },
+    "has_wool_15": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:wool",
+            "data": 15
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:dye_lime_wool"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_wool_1",
+      "has_wool_2",
+      "has_wool_3",
+      "has_wool_4",
+      "has_wool_6",
+      "has_wool_7",
+      "has_wool_8",
+      "has_wool_9",
+      "has_wool_10",
+      "has_wool_11",
+      "has_wool_12",
+      "has_wool_13",
+      "has_wool_14",
+      "has_wool_15",
+      "has_the_recipe"
+    ]
+  ]
+}

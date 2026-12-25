@@ -2,9 +2,11 @@ package fr.frostbreker.onetwenty.trim;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 
@@ -18,13 +20,16 @@ public enum TrimMaterial {
     EMERALD("emerald", Items.EMERALD, 0x11A036),
     DIAMOND("diamond", Items.DIAMOND, 0x6EECD2),
     LAPIS("lapis", Items.LAPIS_LAZULI, 0x416E97),
-    AMETHYST("amethyst", Items.AMETHYST_SHARD, 0x9A5CC6);
+    AMETHYST("amethyst", Items.AMETHYST_SHARD, 0x9A5CC6),
+    /** The resin brick of OneTwentyOne Backport. */
+    RESIN("resin", null, 0xFC7812);
 
     private final String id;
+    @Nullable
     private final Item ingredient;
     private final int color;
 
-    TrimMaterial(String id, Item ingredient, int color) {
+    TrimMaterial(String id, @Nullable Item ingredient, int color) {
         this.id = id;
         this.ingredient = ingredient;
         this.color = color;
@@ -38,8 +43,9 @@ public enum TrimMaterial {
         return OneTwentyMod.MOD_ID + ":" + this.id;
     }
 
+    /** @return the item, which is air when the mod that adds it is not there */
     public Item getIngredient() {
-        return this.ingredient;
+        return this.ingredient != null ? this.ingredient : ForgeRegistries.ITEMS.getValue(new ResourceLocation("onetwentyone", this.id + "_brick"));
     }
 
     public int getColor() {
@@ -68,7 +74,7 @@ public enum TrimMaterial {
             return null;
         }
         for (TrimMaterial material : values()) {
-            if (stack.is(material.ingredient)) {
+            if (stack.is(material.getIngredient())) {
                 return material;
             }
         }

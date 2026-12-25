@@ -43,10 +43,10 @@ public class DecoratedPotRenderer implements BlockEntityRenderer<DecoratedPotBlo
     private static ResourceLocation patternFor(Item item) {
         return PATTERNS.computeIfAbsent(item, it -> {
             ResourceLocation key = ForgeRegistries.ITEMS.getKey(it);
-            if (key != null && key.getPath().endsWith("_pottery_sherd")
-                    && (key.getNamespace().equals(OneTwentyMod.MOD_ID) || key.getNamespace().equals("minecraft"))) {
+            if (key != null && key.getPath().endsWith("_pottery_sherd")) {
                 String name = key.getPath().substring(0, key.getPath().length() - "_sherd".length());
-                return new ResourceLocation(OneTwentyMod.MOD_ID, TEXTURE_DIR + name + "_pattern.png");
+                String namespace = key.getNamespace().equals("minecraft") ? OneTwentyMod.MOD_ID : key.getNamespace();
+                return new ResourceLocation(namespace, TEXTURE_DIR + name + "_pattern.png");
             }
             return SIDE;
         });

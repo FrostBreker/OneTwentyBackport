@@ -51,7 +51,8 @@ public final class TrimTexture extends AbstractTexture {
     /** A material on armor of the same material is drawn darker, so that it can be seen. */
     private static String palette(TrimMaterial trim, ArmorMaterial armor) {
         boolean same = trim == TrimMaterial.IRON && armor == ArmorMaterials.IRON || trim == TrimMaterial.GOLD && armor == ArmorMaterials.GOLD
-                || trim == TrimMaterial.DIAMOND && armor == ArmorMaterials.DIAMOND || trim == TrimMaterial.NETHERITE && armor == ArmorMaterials.NETHERITE;
+                || trim == TrimMaterial.DIAMOND && armor == ArmorMaterials.DIAMOND || trim == TrimMaterial.NETHERITE && armor == ArmorMaterials.NETHERITE
+                || trim == TrimMaterial.COPPER && armor.getName().equals("onetwentyone:copper");
         return trim.getId() + (same ? "_darker" : "");
     }
 

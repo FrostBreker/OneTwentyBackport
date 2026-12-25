@@ -4,6 +4,7 @@ import fr.frostbreker.onetwenty.mixin.BooleanRuleInvoker;
 import fr.frostbreker.onetwenty.mixin.IntegerRuleInvoker;
 import fr.frostbreker.onetwenty.utils.Reference;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
@@ -27,6 +28,7 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
 
@@ -41,6 +43,7 @@ public final class WorldRules {
     public static final Key<BooleanValue> LAVA_SOURCES = rule("lavaSourceConversion", Category.UPDATES, BooleanRuleInvoker.create(false));
     public static final Key<BooleanValue> GLOBAL_SOUNDS = rule("globalSoundEvents", Category.MISC, BooleanRuleInvoker.create(true));
     public static final Key<BooleanValue> VINES_SPREAD = rule("doVinesSpread", Category.UPDATES, BooleanRuleInvoker.create(true));
+    public static final Key<IntegerValue> BLOCK_LIMIT = rule("commandModificationBlockLimit", Category.MISC, IntegerRuleInvoker.create(32768));
 
     private WorldRules() {
     }
@@ -51,6 +54,12 @@ public final class WorldRules {
 
     /** Loads the class: the rules must exist before a world does. */
     public static void register() {
+    }
+
+    /** The most blocks that one command may change. */
+    public static int blockLimit(int usual) {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server == null ? usual : server.getGameRules().getInt(BLOCK_LIMIT);
     }
 
     /** Whether the blocks of an explosion lose a part of their drops. A rule that was not touched leaves the choice to the explosion. */

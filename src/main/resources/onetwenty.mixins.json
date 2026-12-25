@@ -25,7 +25,10 @@
     "ServerLevelMixin",
     "WornItemMixin",
     "JukeboxBlockEntityMixin",
-    "JukeboxBlockMixin"
+    "JukeboxBlockMixin",
+    "FillCommandMixin",
+    "CloneCommandsMixin",
+    "ExecuteCommandMixin"
   ],
   "client": [
     "SignRendererMixin",

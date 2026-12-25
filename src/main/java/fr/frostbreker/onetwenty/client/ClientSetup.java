@@ -22,6 +22,8 @@ import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.sign.SignSides;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
+import net.minecraft.block.BlockLeaves;
+import net.minecraft.block.BlockSapling;
 import net.minecraft.block.BlockSign;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -29,6 +31,7 @@ import net.minecraft.client.gui.inventory.GuiEditSign;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.renderer.block.statemap.StateMap;
 import net.minecraft.client.renderer.block.statemap.StateMapperBase;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderLiving;
@@ -86,6 +89,8 @@ public final class ClientSetup {
                 });
             }
         }
+        ModelLoader.setCustomStateMapper(ModBlocks.CHERRY_LEAVES, new StateMap.Builder().ignore(BlockLeaves.CHECK_DECAY, BlockLeaves.DECAYABLE).build());
+        ModelLoader.setCustomStateMapper(ModBlocks.CHERRY_SAPLING, new StateMap.Builder().ignore(BlockSapling.STAGE).build());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityPiglinHead.class, new PiglinHeadRenderer());
         Item.getItemFromBlock(ModBlocks.PIGLIN_HEAD).setTileEntityItemStackRenderer(new PiglinHeadRenderer.ItemRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityDecoratedPot.class, new DecoratedPotRenderer());

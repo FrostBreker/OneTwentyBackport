@@ -1,11 +1,8 @@
 package fr.frostbreker.onetwenty.sign;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
-import fr.frostbreker.onetwenty.block.BlockHangingSign120;
 import fr.frostbreker.onetwenty.init.ModAdvancements;
 import fr.frostbreker.onetwenty.init.ModSounds;
-import fr.frostbreker.onetwenty.item.ItemHangingSign;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockStandingSign;
 import net.minecraft.block.BlockWallSign;
 import net.minecraft.block.state.IBlockState;
@@ -66,13 +63,6 @@ public final class SignEvents {
 
     /** @return the direction of the front, in degrees */
     public static float rotation(IBlockState state) {
-        Block block = state.getBlock();
-        if (block instanceof BlockHangingSign120.Ceiling) {
-            return state.getValue(BlockHangingSign120.Ceiling.ROTATION) * 22.5F;
-        }
-        if (block instanceof BlockHangingSign120.Wall) {
-            return state.getValue(BlockHangingSign120.Wall.FACING).getHorizontalAngle();
-        }
         if (state.getPropertyKeys().contains(BlockStandingSign.ROTATION)) {
             return state.getValue(BlockStandingSign.ROTATION) * 22.5F;
         }
@@ -82,7 +72,7 @@ public final class SignEvents {
     static boolean isFacingFront(EntityPlayer player, BlockPos pos, IBlockState state) {
         double x = player.posX - (pos.getX() + 0.5D);
         double z = player.posZ - (pos.getZ() + 0.5D);
-        if (state.getPropertyKeys().contains(BlockWallSign.FACING)) {
+        if (!HangingSigns.isHanging(state.getBlock()) && state.getPropertyKeys().contains(BlockWallSign.FACING)) {
             // The board of a wall sign hangs at the edge of its block.
             EnumFacing wall = state.getValue(BlockWallSign.FACING).getOpposite();
             x -= wall.getXOffset() * 0.4375D;
@@ -107,7 +97,7 @@ public final class SignEvents {
         ItemStack stack = event.getItemStack();
         boolean front = isFacingFront(player, event.getPos(), state);
         boolean command = sides.hasCommand(front);
-        if (stack.getItem() instanceof ItemHangingSign && !(sides.isWaxed() && command) && isPlaceForNextSign(state, event.getFace())) {
+        if (HangingSigns.isItem(stack) && !(sides.isWaxed() && command) && isPlaceForNextSign(state, event.getFace())) {
             event.setUseBlock(Event.Result.DENY);
             return;
         }
@@ -139,8 +129,10 @@ public final class SignEvents {
 
     /** Below a hanging sign, or at the end of one on a wall, there is place for another one. */
     private static boolean isPlaceForNextSign(IBlockState state, EnumFacing side) {
-        return state.getBlock() instanceof BlockHangingSign120.Ceiling && side == EnumFacing.DOWN
-                || state.getBlock() instanceof BlockHangingSign120.Wall && side.getAxis() != state.getValue(BlockHangingSign120.Wall.FACING).getAxis();
+        if (!HangingSigns.isHanging(state.getBlock())) {
+            return false;
+        }
+        return HangingSigns.isWall(state.getBlock()) ? side.getAxis() != state.getValue(BlockWallSign.FACING).getAxis() : side == EnumFacing.DOWN;
     }
 
     private static void runCommands(EntityPlayer player, TileEntitySign sign, SignSides sides, boolean front) {

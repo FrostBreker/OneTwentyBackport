@@ -1,7 +1,6 @@
 package fr.frostbreker.onetwenty.client.sign;
 
-import fr.frostbreker.onetwenty.OneTwentyMod;
-import fr.frostbreker.onetwenty.block.BlockHangingSign120;
+import fr.frostbreker.onetwenty.sign.HangingSigns;
 import fr.frostbreker.onetwenty.sign.SignNetwork;
 import fr.frostbreker.onetwenty.sign.SignSides;
 import net.minecraft.block.Block;
@@ -40,7 +39,7 @@ public class GuiEditSign120 extends GuiScreen {
         this.sign = sign;
         this.sides = sides;
         this.front = front;
-        this.hanging = sign.getBlockType() instanceof BlockHangingSign120;
+        this.hanging = HangingSigns.isHanging(sign.getBlockType());
         ITextComponent[] text = sides.getText(front);
         for (int i = 0; i < this.lines.length; i++) {
             this.lines[i] = text[i] == null ? "" : text[i].getUnformattedText();
@@ -149,7 +148,7 @@ public class GuiEditSign120 extends GuiScreen {
         if (this.hanging) {
             GlStateManager.translate(0.0F, -13.0F, 0.0F);
             GlStateManager.scale(4.5F, 4.5F, 1.0F);
-            this.mc.getTextureManager().bindTexture(OneTwentyMod.id("textures/gui/hanging_signs/" + ((BlockHangingSign120) block).getWood() + ".png"));
+            this.mc.getTextureManager().bindTexture(HangingSigns.texture(block, "gui/hanging_signs"));
             GlStateManager.enableBlend();
             drawModalRectWithCustomSizedTexture(-8, -8, 0.0F, 0.0F, 16, 16, 16.0F, 16.0F);
         } else {

@@ -2,6 +2,7 @@ package fr.frostbreker.onetwenty.item;
 
 import fr.frostbreker.onetwenty.block.BlockHangingSign120;
 import fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign;
+import fr.frostbreker.onetwenty.sign.HangingSigns;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
@@ -56,10 +57,10 @@ public class ItemHangingSign extends ItemSign120 {
         }
         IBlockState above = world.getBlockState(pos.up());
         EnumFacing.Axis axis = player.getHorizontalFacing().getAxis();
-        if (above.getBlock() instanceof BlockHangingSign120.Wall) {
+        if (HangingSigns.isWall(above.getBlock())) {
             return above.getValue(BlockHangingSign120.Wall.FACING).getAxis() != axis;
         }
-        if (above.getBlock() instanceof BlockHangingSign120.Ceiling) {
+        if (HangingSigns.isHanging(above.getBlock())) {
             int rotation = above.getValue(BlockHangingSign120.Ceiling.ROTATION);
             return rotation % 4 != 0 || EnumFacing.byHorizontalIndex(rotation / 4).getAxis() != axis;
         }

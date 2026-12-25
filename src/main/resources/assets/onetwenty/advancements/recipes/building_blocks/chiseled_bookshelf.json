@@ -1,7 +1,7 @@
 {
   "conditions": [
     {
-      "type": "frostbackport:feature_enabled",
+      "type": "onetwenty:feature_enabled",
       "feature": "onetwenty:chiseled_bookshelf"
     }
   ],

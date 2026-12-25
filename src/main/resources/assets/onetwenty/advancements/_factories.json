@@ -1,0 +1,6 @@
+{
+  "conditions": {
+    "feature_enabled": "fr.frostbreker.frostbackport.condition.FeatureEnabledConditionFactory",
+    "oredict_present": "fr.frostbreker.frostbackport.condition.OreDictPresentConditionFactory"
+  }
+}

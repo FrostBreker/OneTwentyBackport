@@ -4,7 +4,7 @@
     "top": "onetwenty:block/chiseled_bookshelf_top",
     "side": "onetwenty:block/chiseled_bookshelf_side",
     "front": "onetwenty:block/chiseled_bookshelf_empty",
-    "particle": "#top"
+    "particle": "onetwenty:block/chiseled_bookshelf_top"
   },
   "elements": [
     {

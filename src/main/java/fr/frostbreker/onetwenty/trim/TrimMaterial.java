@@ -24,9 +24,12 @@ public enum TrimMaterial {
     EMERALD(TextFormatting.DARK_GREEN),
     DIAMOND(TextFormatting.AQUA),
     LAPIS(TextFormatting.DARK_BLUE),
-    AMETHYST(TextFormatting.LIGHT_PURPLE);
+    AMETHYST(TextFormatting.LIGHT_PURPLE),
+    /** The resin brick of One Twenty One Backport. */
+    RESIN(TextFormatting.GOLD);
 
     private static final ResourceLocation NETHERITE_INGOT = new ResourceLocation("netherite", "netherite_ingot");
+    private static final ResourceLocation RESIN_BRICK = new ResourceLocation("onetwentyone", "resin_brick");
 
     private final TextFormatting textColor;
 
@@ -61,6 +64,7 @@ public enum TrimMaterial {
         boolean same = this == IRON && material == ItemArmor.ArmorMaterial.IRON
                 || this == GOLD && material == ItemArmor.ArmorMaterial.GOLD
                 || this == DIAMOND && material == ItemArmor.ArmorMaterial.DIAMOND
+                || this == COPPER && id != null && id.getPath().startsWith("copper_")
                 || this == NETHERITE && id != null && id.getPath().startsWith("netherite_");
         return same ? this.getId() + "_darker" : this.getId();
     }
@@ -86,6 +90,8 @@ public enum TrimMaterial {
                 return item == Items.DIAMOND;
             case LAPIS:
                 return item == Items.DYE && stack.getMetadata() == 4;
+            case RESIN:
+                return RESIN_BRICK.equals(item.getRegistryName());
             default:
                 return BackportTags.matches(stack, BackportTags.AMETHYST_SHARDS);
         }

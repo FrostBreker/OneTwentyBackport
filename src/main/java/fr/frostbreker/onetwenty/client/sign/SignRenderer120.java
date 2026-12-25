@@ -1,9 +1,7 @@
 package fr.frostbreker.onetwenty.client.sign;
 
 import com.google.common.collect.ImmutableMap;
-import fr.frostbreker.onetwenty.OneTwentyMod;
-import fr.frostbreker.onetwenty.block.BlockHangingSign120;
-import fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign;
+import fr.frostbreker.onetwenty.sign.HangingSigns;
 import fr.frostbreker.onetwenty.sign.SignEvents;
 import fr.frostbreker.onetwenty.sign.SignSides;
 import net.minecraft.block.Block;
@@ -75,8 +73,8 @@ public class SignRenderer120 extends TileEntitySpecialRenderer<TileEntitySign> {
     @Nullable
     static ResourceLocation texture(Block block) {
         return TEXTURES.computeIfAbsent(block, b -> {
-            if (b instanceof BlockHangingSign120) {
-                return OneTwentyMod.id("textures/entity/signs/hanging/" + ((BlockHangingSign120) b).getWood() + ".png");
+            if (HangingSigns.isHanging(b)) {
+                return HangingSigns.texture(b, "entity/signs/hanging");
             }
             ResourceLocation id = b.getRegistryName();
             if (id == null || id.getNamespace().equals("minecraft")) {
@@ -104,7 +102,7 @@ public class SignRenderer120 extends TileEntitySpecialRenderer<TileEntitySign> {
             return;
         }
         ResourceLocation texture = texture(block);
-        boolean hanging = block instanceof BlockHangingSign120;
+        boolean hanging = HangingSigns.isHanging(block);
         if (texture == null && this.original != null) {
             this.original.render(sign, x, y, z, partialTicks, destroyStage, alpha);
         }
@@ -143,11 +141,10 @@ public class SignRenderer120 extends TileEntitySpecialRenderer<TileEntitySign> {
         GlStateManager.enableRescaleNormal();
         GlStateManager.pushMatrix();
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        if (block instanceof BlockHangingSign120) {
+        if (HangingSigns.isHanging(block)) {
             GlStateManager.scale(1.0F, -1.0F, -1.0F);
             GlStateManager.disableCull();
-            boolean attached = sign instanceof TileEntityHangingSign && ((TileEntityHangingSign) sign).isAttached();
-            this.hangingModel.render(block instanceof BlockHangingSign120.Wall, attached);
+            this.hangingModel.render(HangingSigns.isWall(block), HangingSigns.isAttached(sign));
             GlStateManager.enableCull();
         } else {
             GlStateManager.scale(0.6666667F, -0.6666667F, -0.6666667F);

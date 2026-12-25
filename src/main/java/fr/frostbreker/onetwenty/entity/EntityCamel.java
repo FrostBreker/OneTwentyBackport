@@ -76,6 +76,7 @@ public class EntityCamel extends AbstractHorse {
         this.setScaleForAge(false);
         this.stepHeight = 1.5F;
         this.canGallop = false;
+        this.spawnableBlock = net.minecraft.init.Blocks.SAND; // camels live in the desert since 1.21.5
         this.moveHelper = new CamelMoveHelper();
         this.setPathPriority(PathNodeType.FENCE, 0.0F);
         this.standUpInstantly();

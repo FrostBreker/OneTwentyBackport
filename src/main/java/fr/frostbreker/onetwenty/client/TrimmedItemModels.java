@@ -39,8 +39,8 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = OneTwentyMod.MOD_ID, value = Side.CLIENT)
 public final class TrimmedItemModels {
     private static final String[] PIECES = {"boots", "leggings", "chestplate", "helmet"};
-    private static final String[] PALETTES = {"quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst",
-            "iron_darker", "gold_darker", "diamond_darker", "netherite_darker"};
+    private static final String[] PALETTES = {"quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst", "resin",
+            "iron_darker", "gold_darker", "diamond_darker", "netherite_darker", "copper_darker"};
     private static final Map<String, List<BakedQuad>> OVERLAYS = new HashMap<>();
 
     private TrimmedItemModels() {

@@ -1,6 +1,7 @@
 package fr.frostbreker.onetwenty.gui;
 
 import com.google.common.collect.ImmutableMap;
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.onetwenty.init.ModAdvancements;
 import fr.frostbreker.onetwenty.init.ModItems;
 import fr.frostbreker.onetwenty.trim.ArmorTrim;
@@ -138,7 +139,19 @@ public class ContainerSmithing extends Container {
     @Nullable
     private static Item upgradeOf(Item item) {
         String name = UPGRADES.get(item);
-        return name == null ? null : Item.getByNameOrId("netherite:" + name);
+        ResourceLocation id = item.getRegistryName();
+        if (name != null || !id.getPath().startsWith("diamond_")) {
+            return name == null ? null : Item.getByNameOrId("netherite:" + name);
+        }
+        // The diamond equipment of another mod, as far as there is the same of netherite.
+        name = "netherite_" + id.getPath().substring("diamond_".length());
+        for (String mod : new String[]{id.getNamespace(), "onetwentyone"}) {
+            Item upgrade = Item.getByNameOrId(mod + ":" + name);
+            if (upgrade != null && !(mod.equals("onetwentyone") && !BackportCapabilities.isFeatureEnabled("onetwentyone:mounts_of_mayhem"))) {
+                return upgrade;
+            }
+        }
+        return null;
     }
 
     /** The upgraded or trimmed equipment, empty when these items do nothing together. */

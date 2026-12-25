@@ -3,7 +3,7 @@
   "textures": {
     "top": "onetwenty:block/chiseled_bookshelf_top",
     "side": "onetwenty:block/chiseled_bookshelf_side",
-    "particle": "#top"
+    "particle": "onetwenty:block/chiseled_bookshelf_top"
   },
   "elements": [
     {

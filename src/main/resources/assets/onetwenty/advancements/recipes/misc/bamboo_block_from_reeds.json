@@ -3,7 +3,7 @@
     {
       "type": "forge:not",
       "value": {
-        "type": "frostbackport:oredict_present",
+        "type": "onetwenty:oredict_present",
         "ore": "bamboo"
       }
     }

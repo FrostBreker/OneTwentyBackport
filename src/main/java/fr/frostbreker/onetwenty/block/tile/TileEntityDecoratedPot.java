@@ -14,14 +14,19 @@ import net.minecraft.nbt.NBTTagString;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.storage.loot.LootContext;
+import net.minecraft.world.storage.loot.LootTable;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /** Holds the sherds of a pot (back, left, right, front) and, since 1.20.3, one stack of items. */
 public class TileEntityDecoratedPot extends TileEntity implements IInventory {
@@ -30,6 +35,10 @@ public class TileEntityDecoratedPot extends TileEntity implements IInventory {
     private static final int EVENT_WOBBLE = 1;
     private List<Item> sherds = loadSherds(new NBTTagCompound());
     private ItemStack item = ItemStack.EMPTY;
+    /** What the pot of a structure will hold, decided the first time somebody looks into it. */
+    @Nullable
+    private ResourceLocation lootTable;
+    private long lootTableSeed;
     private long wobbleStart;
     @Nullable
     private WobbleStyle wobbleStyle;
@@ -110,18 +119,32 @@ public class TileEntityDecoratedPot extends TileEntity implements IInventory {
         return sherds;
     }
 
+    private void unpackLootTable() {
+        if (this.lootTable != null && this.world instanceof WorldServer) {
+            LootTable table = this.world.getLootTableManager().getLootTableFromLocation(this.lootTable);
+            this.lootTable = null;
+            Random random = this.lootTableSeed == 0L ? new Random() : new Random(this.lootTableSeed);
+            table.fillInventory(this, random, new LootContext.Builder((WorldServer) this.world).build());
+        }
+    }
+
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
         this.sherds = loadSherds(tag);
         this.item = tag.hasKey("item", 10) ? new ItemStack(tag.getCompoundTag("item")) : ItemStack.EMPTY;
+        this.lootTable = tag.hasKey("LootTable", 8) ? new ResourceLocation(tag.getString("LootTable")) : null;
+        this.lootTableSeed = tag.getLong("LootTableSeed");
     }
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         saveSherds(tag, this.sherds);
-        if (!this.item.isEmpty()) {
+        if (this.lootTable != null) {
+            tag.setString("LootTable", this.lootTable.toString());
+            tag.setLong("LootTableSeed", this.lootTableSeed);
+        } else if (!this.item.isEmpty()) {
             tag.setTag("item", this.item.writeToNBT(new NBTTagCompound()));
         }
         return tag;
@@ -149,11 +172,13 @@ public class TileEntityDecoratedPot extends TileEntity implements IInventory {
 
     @Override
     public boolean isEmpty() {
+        this.unpackLootTable();
         return this.item.isEmpty();
     }
 
     @Override
     public ItemStack getStackInSlot(int index) {
+        this.unpackLootTable();
         return index == 0 ? this.item : ItemStack.EMPTY;
     }
 
@@ -174,6 +199,7 @@ public class TileEntityDecoratedPot extends TileEntity implements IInventory {
     @Override
     public void setInventorySlotContents(int index, ItemStack stack) {
         if (index == 0) {
+            this.unpackLootTable();
             this.item = stack;
             this.markDirty();
         }

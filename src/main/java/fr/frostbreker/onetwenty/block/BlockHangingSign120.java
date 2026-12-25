@@ -3,6 +3,7 @@ package fr.frostbreker.onetwenty.block;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.block.tile.TileEntityHangingSign;
 import fr.frostbreker.onetwenty.init.ModSoundTypes;
+import fr.frostbreker.onetwenty.sign.HangingSigns;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockHorizontal;
@@ -147,7 +148,7 @@ public abstract class BlockHangingSign120 extends BlockContainer {
 
         private static boolean canHang(World world, BlockPos pos) {
             IBlockState above = world.getBlockState(pos.up());
-            if (above.getBlock() instanceof BlockHangingSign120) {
+            if (HangingSigns.isHanging(above.getBlock())) {
                 return true;
             }
             switch (above.getBlockFaceShape(world, pos.up(), EnumFacing.DOWN)) {
@@ -231,7 +232,7 @@ public abstract class BlockHangingSign120 extends BlockContainer {
 
         private static boolean canRestOn(World world, BlockPos pos, EnumFacing facing, EnumFacing end) {
             IBlockState state = world.getBlockState(pos.offset(end));
-            return state.getBlock() instanceof Wall ? state.getValue(FACING).getAxis() == facing.getAxis()
+            return HangingSigns.isWall(state.getBlock()) ? state.getValue(FACING).getAxis() == facing.getAxis()
                     : state.getBlockFaceShape(world, pos.offset(end), end.getOpposite()) == BlockFaceShape.SOLID;
         }
 

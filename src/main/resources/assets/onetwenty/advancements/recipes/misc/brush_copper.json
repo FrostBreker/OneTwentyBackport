@@ -1,11 +1,11 @@
 {
   "conditions": [
     {
-      "type": "frostbackport:feature_enabled",
+      "type": "onetwenty:feature_enabled",
       "feature": "onetwenty:archaeology"
     },
     {
-      "type": "frostbackport:oredict_present",
+      "type": "onetwenty:oredict_present",
       "ore": "ingotCopper"
     }
   ],

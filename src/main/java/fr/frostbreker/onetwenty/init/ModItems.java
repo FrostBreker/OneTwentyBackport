@@ -1,7 +1,6 @@
 package fr.frostbreker.onetwenty.init;
 
 import fr.frostbreker.onetwenty.OneTwentyMod;
-
 import fr.frostbreker.onetwenty.entity.ModEntityTypes;
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
 import fr.frostbreker.onetwenty.objects.items.BrushItem;
@@ -9,6 +8,8 @@ import fr.frostbreker.onetwenty.objects.items.ModBoatItem;
 import fr.frostbreker.onetwenty.objects.items.ModHangingSignItem;
 import fr.frostbreker.onetwenty.objects.items.SmithingTemplateItem;
 import fr.frostbreker.onetwenty.utils.Reference;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -18,6 +19,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class ModItems {
    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Reference.MODID);
@@ -150,6 +152,16 @@ public class ModItems {
    public static final RegistryObject<Item> SNIFFER_SPAWN_EGG = ITEMS.register("sniffer_spawn_egg",
            () -> new ForgeSpawnEggItem(ModEntityTypes.SNIFFER, 0x871E09, 0x25AB70,
                    new Item.Properties().tab(OneTwentyMod.TAB)));
+
+   // The game has these eggs since 1.19.3. The last two are not in the creative menu.
+   public static final RegistryObject<Item> IRON_GOLEM_SPAWN_EGG = registerEgg("iron_golem", () -> EntityType.IRON_GOLEM, 0xDBCDC2, 0x74A332, true);
+   public static final RegistryObject<Item> SNOW_GOLEM_SPAWN_EGG = registerEgg("snow_golem", () -> EntityType.SNOW_GOLEM, 0xD9F2F2, 0x81A4A4, true);
+   public static final RegistryObject<Item> ENDER_DRAGON_SPAWN_EGG = registerEgg("ender_dragon", () -> EntityType.ENDER_DRAGON, 0x1C1C1C, 0xE079FA, false);
+   public static final RegistryObject<Item> WITHER_SPAWN_EGG = registerEgg("wither", () -> EntityType.WITHER, 0x141414, 0x4D72A0, false);
+
+   private static RegistryObject<Item> registerEgg(String name, Supplier<EntityType<? extends Mob>> type, int base, int spots, boolean inMenu) {
+      return ITEMS.register(name + "_spawn_egg", () -> new ForgeSpawnEggItem(type, base, spots, inMenu ? new Item.Properties().tab(OneTwentyMod.TAB) : new Item.Properties()));
+   }
 
    private static RegistryObject<Item> registerSherd(String name) {
       RegistryObject<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties().tab(OneTwentyMod.TAB)));

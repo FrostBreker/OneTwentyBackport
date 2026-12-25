@@ -105,7 +105,8 @@ public final class Frequencies {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onMount(EntityMountEvent event) {
         Entity vehicle = event.getEntityBeingMounted();
-        if (vehicle != null && !vehicle.level.isClientSide) {
+        // Riders also come with a chunk that is still being made or loaded: asking the level for a block there would freeze the game.
+        if (vehicle != null && !vehicle.level.isClientSide && vehicle.isAddedToWorld()) {
             vehicle.level.gameEvent(event.getEntityMounting(), (event.isMounting() ? ENTITY_MOUNT : ENTITY_DISMOUNT).get(), vehicle.blockPosition());
         }
     }

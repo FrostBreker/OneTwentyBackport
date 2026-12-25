@@ -75,6 +75,7 @@ public class OneTwentyMod {
     public OneTwentyMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        fr.frostbreker.onetwenty.rule.WorldRules.register();
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
 
@@ -156,6 +157,7 @@ public class OneTwentyMod {
             event.registerLayerDefinition(ModHangingSignRenderer.HANGING_SIGN_LAYER, ModHangingSignRenderer::createHangingSignLayer);
             event.registerLayerDefinition(CamelModel.LAYER_LOCATION, CamelModel::createBodyLayer);
             event.registerLayerDefinition(SnifferModel.LAYER_LOCATION, SnifferModel::createBodyLayer);
+            event.registerLayerDefinition(fr.frostbreker.onetwenty.client.model.SmallVexModel.LAYER, fr.frostbreker.onetwenty.client.model.SmallVexModel::createLayer);
         }
 
         @SubscribeEvent
@@ -164,6 +166,11 @@ public class OneTwentyMod {
             event.registerEntityRenderer(ModEntityTypes.MOD_CHEST_BOAT.get(), context -> new ModBoatRenderer(context, true));
             event.registerEntityRenderer(ModEntityTypes.CAMEL.get(), CamelRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.SNIFFER.get(), SnifferRenderer::new);
+            event.registerEntityRenderer(EntityType.VEX, fr.frostbreker.onetwenty.client.renderer.SmallVexRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.BLOCK_DISPLAY.get(), fr.frostbreker.onetwenty.display.client.DisplayRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.ITEM_DISPLAY.get(), fr.frostbreker.onetwenty.display.client.DisplayRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.TEXT_DISPLAY.get(), fr.frostbreker.onetwenty.display.client.DisplayRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.INTERACTION.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         }
 
         @SubscribeEvent

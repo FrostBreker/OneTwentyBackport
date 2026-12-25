@@ -4,6 +4,9 @@ import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.onetwenty.block.tile.TileEntityChiseledBookshelf;
+import fr.frostbreker.onetwenty.command.DamageCommand;
+import fr.frostbreker.onetwenty.command.FillBiomeCommand;
+import fr.frostbreker.onetwenty.command.RideCommand;
 import fr.frostbreker.onetwenty.entity.EntitySniffer;
 import fr.frostbreker.onetwenty.gui.ModGuiHandler;
 import fr.frostbreker.onetwenty.init.ModBiomes;
@@ -24,6 +27,7 @@ import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
@@ -132,6 +136,13 @@ public class OneTwentyMod {
                 OreDictionary.registerOre(BackportTags.ARMOR_TRIM_TEMPLATES, tmpl);
             }
         }
+    }
+
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new DamageCommand());
+        event.registerServerCommand(new RideCommand());
+        event.registerServerCommand(new FillBiomeCommand());
     }
 
     @Mod.EventHandler

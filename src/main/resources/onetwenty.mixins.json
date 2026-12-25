@@ -16,7 +16,15 @@
     "DimensionStructuresSettingsAccessor",
     "SignBlockEntityMixin",
     "ChickenAccessor",
-    "ParrotAccessor"
+    "ParrotAccessor",
+    "BooleanRuleInvoker",
+    "IntegerRuleInvoker",
+    "ExplosionMixin",
+    "VineBlockMixin",
+    "ServerLevelMixin",
+    "WornItemMixin",
+    "JukeboxBlockEntityMixin",
+    "JukeboxBlockMixin"
   ],
   "client": [
     "SignRendererMixin",

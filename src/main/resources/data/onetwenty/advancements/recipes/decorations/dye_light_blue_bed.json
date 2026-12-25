@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:dye_light_blue_bed"
+    ]
+  },
+  "criteria": {
+    "has_light_blue_dye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:light_blue_dye"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:dye_light_blue_bed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_light_blue_dye",
+      "has_the_recipe"
+    ]
+  ]
+}

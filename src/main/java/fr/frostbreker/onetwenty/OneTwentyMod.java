@@ -72,6 +72,7 @@ public class OneTwentyMod {
     public OneTwentyMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        fr.frostbreker.onetwenty.rule.WorldRules.register();
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
 
@@ -162,6 +163,7 @@ public class OneTwentyMod {
             ModelLayerLocation.register(ModHangingSignRenderer.HANGING_SIGN_LAYER, ModHangingSignRenderer::createHangingSignLayer);
             ModelLayerLocation.register(CamelModel.LAYER_LOCATION, CamelModel::createBodyLayer);
             ModelLayerLocation.register(SnifferModel.LAYER_LOCATION, SnifferModel::createBodyLayer);
+            ModelLayerLocation.register(fr.frostbreker.onetwenty.client.model.SmallVexModel.LAYER, fr.frostbreker.onetwenty.client.model.SmallVexModel::createLayer);
 
             ClientRegistry.bindTileEntityRenderer(ModBlockEntities.SIGN_BLOCK_ENTITIES.get(), SignTileEntityRenderer::new);
             fr.frostbreker.onetwenty.client.model.PiglinHeadModel.register();
@@ -173,6 +175,11 @@ public class OneTwentyMod {
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.MOD_CHEST_BOAT.get(), manager -> new ModBoatRenderer(manager, true));
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.CAMEL.get(), CamelRenderer::new);
             RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.SNIFFER.get(), SnifferRenderer::new);
+            RenderingRegistry.registerEntityRenderingHandler(EntityType.VEX, fr.frostbreker.onetwenty.client.renderer.SmallVexRenderer::new);
+            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.BLOCK_DISPLAY.get(), fr.frostbreker.onetwenty.display.client.DisplayRenderer::new);
+            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.ITEM_DISPLAY.get(), fr.frostbreker.onetwenty.display.client.DisplayRenderer::new);
+            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.TEXT_DISPLAY.get(), fr.frostbreker.onetwenty.display.client.DisplayRenderer::new);
+            RenderingRegistry.registerEntityRenderingHandler(ModEntityTypes.INTERACTION.get(), fr.frostbreker.onetwenty.display.client.InvisibleRenderer::new);
         }
 
         @SubscribeEvent

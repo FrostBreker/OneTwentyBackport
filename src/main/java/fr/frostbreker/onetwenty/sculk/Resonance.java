@@ -92,7 +92,8 @@ public final class Resonance {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onMount(EntityMountEvent event) {
         Entity vehicle = event.getEntityBeingMounted();
-        if (vehicle != null && vehicle.level instanceof ServerWorld) {
+        // Riders also come with a chunk that is still being made or loaded: asking the world for a block there would freeze the game.
+        if (vehicle != null && vehicle.level instanceof ServerWorld && vehicle.isAddedToWorld()) {
             WildUpdateSculk.post((ServerWorld) vehicle.level, event.isMounting() ? MOUNT : DISMOUNT, vehicle.blockPosition(), event.getEntityMounting(), null);
         }
     }

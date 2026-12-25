@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwenty:dye_light_gray_carpet"
+    ]
+  },
+  "criteria": {
+    "has_light_gray_dye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:light_gray_dye"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwenty:dye_light_gray_carpet"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_light_gray_dye",
+      "has_the_recipe"
+    ]
+  ]
+}

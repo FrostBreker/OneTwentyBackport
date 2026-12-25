@@ -1,5 +1,7 @@
 package fr.frostbreker.onetwenty.entity;
 
+import fr.frostbreker.onetwenty.display.DisplayEntity;
+import fr.frostbreker.onetwenty.display.InteractionEntity;
 import fr.frostbreker.onetwenty.entity.custom.CamelEntity;
 import fr.frostbreker.onetwenty.entity.custom.ModBoatEntity;
 import fr.frostbreker.onetwenty.entity.custom.ModChestBoatEntity;
@@ -39,6 +41,24 @@ public class ModEntityTypes {
                     .sized(1.9f, 1.75f)
                     .clientTrackingRange(10)
                     .build("sniffer"));
+
+    public static final RegistryObject<EntityType<DisplayEntity>> BLOCK_DISPLAY = display("block_display", DisplayEntity.Kind.BLOCK);
+    public static final RegistryObject<EntityType<DisplayEntity>> ITEM_DISPLAY = display("item_display", DisplayEntity.Kind.ITEM);
+    public static final RegistryObject<EntityType<DisplayEntity>> TEXT_DISPLAY = display("text_display", DisplayEntity.Kind.TEXT);
+
+    public static final RegistryObject<EntityType<InteractionEntity>> INTERACTION =
+            ENTITY_TYPES.register("interaction", () -> EntityType.Builder.<InteractionEntity>of(InteractionEntity::new, MobCategory.MISC)
+                    .sized(0.0f, 0.0f)
+                    .clientTrackingRange(10)
+                    .build("interaction"));
+
+    private static RegistryObject<EntityType<DisplayEntity>> display(String name, DisplayEntity.Kind kind) {
+        return ENTITY_TYPES.register(name, () -> EntityType.Builder.<DisplayEntity>of((type, level) -> new DisplayEntity(kind, type, level), MobCategory.MISC)
+                .sized(0.0f, 0.0f)
+                .clientTrackingRange(10)
+                .updateInterval(1)
+                .build(name));
+    }
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);

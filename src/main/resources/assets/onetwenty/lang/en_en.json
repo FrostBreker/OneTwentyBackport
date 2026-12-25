@@ -15,9 +15,7 @@
   "item.onetwenty.vex_armor_trim_smithing_template": "Vex Armor Trim Smithing Template",
   "item.onetwenty.ward_armor_trim_smithing_template": "Ward Armor Trim Smithing Template",
   "item.onetwenty.wild_armor_trim_smithing_template": "Wild Armor Trim Smithing Template",
-
   "block.onetwenty.chiseled_bookshelf": "Chiseled Bookshelf",
-
   "block.onetwenty.bamboo_block": "Block of Bamboo",
   "block.onetwenty.stripped_bamboo_block": "Block of Stripped Bamboo",
   "block.onetwenty.bamboo_planks": "Bamboo Planks",
@@ -35,7 +33,6 @@
   "block.onetwenty.bamboo_mosaic_stairs": "Bamboo Mosaic Stairs",
   "block.onetwenty.bamboo_mosaic_slab": "Bamboo Mosaic Slab",
   "block.onetwenty.piglin_head": "Piglin Head",
-
   "block.onetwenty.cherry_log": "Cherry Log",
   "block.onetwenty.cherry_wood": "Cherry Wood",
   "block.onetwenty.stripped_cherry_log": "Stripped Cherry Log",
@@ -52,5 +49,29 @@
   "block.onetwenty.cherry_sign": "Cherry Sign",
   "block.onetwenty.cherry_hanging_sign": "Cherry Hanging Sign",
   "block.onetwenty.cherry_leaves": "Cherry Leaves",
-  "block.onetwenty.cherry_sapling": "Cherry Sapling"
+  "block.onetwenty.cherry_sapling": "Cherry Sapling",
+  "gamerule.blockExplosionDropDecay": "In block interaction explosions, some blocks won't drop their loot",
+  "gamerule.blockExplosionDropDecay.description": "Some of the drops from blocks destroyed by explosions caused by block interactions are lost in the explosion.",
+  "gamerule.mobExplosionDropDecay": "In mob explosions, some blocks won't drop their loot",
+  "gamerule.mobExplosionDropDecay.description": "Some of the drops from blocks destroyed by explosions caused by mobs are lost in the explosion.",
+  "gamerule.tntExplosionDropDecay": "In TNT explosions, some blocks won't drop their loot",
+  "gamerule.tntExplosionDropDecay.description": "Some of the drops from blocks destroyed by explosions caused by TNT are lost in the explosion.",
+  "gamerule.snowAccumulationHeight": "Snow accumulation height",
+  "gamerule.snowAccumulationHeight.description": "When it snows, layers of snow form on the ground up to at most this number of layers.",
+  "gamerule.waterSourceConversion": "Water converts to source",
+  "gamerule.waterSourceConversion.description": "When flowing water is surrounded on two sides by water sources it converts into a source.",
+  "gamerule.lavaSourceConversion": "Lava converts to source",
+  "gamerule.lavaSourceConversion.description": "When flowing lava is surrounded on two sides by lava sources it converts into a source.",
+  "gamerule.globalSoundEvents": "Global sound events",
+  "gamerule.globalSoundEvents.description": "When certain game events happen, like a boss spawning, the sound is heard everywhere.",
+  "gamerule.doVinesSpread": "Vines spread",
+  "gamerule.doVinesSpread.description": "Controls whether the Vines block spreads randomly to adjacent blocks. Does not affect other types of vine blocks such as Weeping Vines, Twisting Vines, etc.",
+  "entity.onetwenty.block_display": "Block Display",
+  "entity.onetwenty.item_display": "Item Display",
+  "entity.onetwenty.text_display": "Text Display",
+  "entity.onetwenty.interaction": "Interaction",
+  "item.onetwenty.iron_golem_spawn_egg": "Iron Golem Spawn Egg",
+  "item.onetwenty.snow_golem_spawn_egg": "Snow Golem Spawn Egg",
+  "item.onetwenty.ender_dragon_spawn_egg": "Ender Dragon Spawn Egg",
+  "item.onetwenty.wither_spawn_egg": "Wither Spawn Egg"
 }

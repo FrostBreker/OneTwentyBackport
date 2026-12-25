@@ -12,6 +12,7 @@ import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.item.TNTEntity;
 import net.minecraft.entity.item.minecart.TNTMinecartEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.GameRules.BooleanValue;
@@ -27,6 +28,7 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
 
@@ -41,6 +43,7 @@ public final class WorldRules {
     public static final RuleKey<BooleanValue> LAVA_SOURCES = rule("lavaSourceConversion", Category.UPDATES, BooleanRuleInvoker.create(false));
     public static final RuleKey<BooleanValue> GLOBAL_SOUNDS = rule("globalSoundEvents", Category.MISC, BooleanRuleInvoker.create(true));
     public static final RuleKey<BooleanValue> VINES_SPREAD = rule("doVinesSpread", Category.UPDATES, BooleanRuleInvoker.create(true));
+    public static final RuleKey<IntegerValue> BLOCK_LIMIT = rule("commandModificationBlockLimit", Category.MISC, IntegerRuleInvoker.create(32768));
 
     private WorldRules() {
     }
@@ -51,6 +54,12 @@ public final class WorldRules {
 
     /** Loads the class: the rules must exist before a world does. */
     public static void register() {
+    }
+
+    /** The most blocks that one command may change. */
+    public static int blockLimit(int usual) {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        return server == null ? usual : server.getGameRules().getInt(BLOCK_LIMIT);
     }
 
     /** Whether the blocks of an explosion lose a part of their drops. A rule that was not touched leaves the choice to the explosion. */

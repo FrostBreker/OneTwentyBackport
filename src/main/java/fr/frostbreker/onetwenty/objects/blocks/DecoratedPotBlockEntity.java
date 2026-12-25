@@ -7,12 +7,18 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
@@ -30,6 +36,10 @@ public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraf
 
     private static final int EVENT_POT_WOBBLES = 1;
     private ItemStack item = ItemStack.EMPTY;
+    /** What the pot of a structure will hold, decided the first time somebody looks into it. */
+    @Nullable
+    private ResourceLocation lootTable;
+    private long lootTableSeed;
     public long wobbleStartedAtTick;
     @Nullable
     public WobbleStyle lastWobbleStyle;
@@ -61,6 +71,15 @@ public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraf
         return super.triggerEvent(id, param);
     }
 
+    private void unpackLootTable() {
+        if (this.lootTable != null && this.level instanceof ServerLevel) {
+            LootTable table = this.level.getServer().getLootTables().get(this.lootTable);
+            this.lootTable = null;
+            LootContext.Builder loot = new LootContext.Builder((ServerLevel) this.level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(this.worldPosition)).withOptionalRandomSeed(this.lootTableSeed);
+            table.fill(this, loot.create(LootContextParamSets.CHEST));
+        }
+    }
+
     @Override
     public int getContainerSize() {
         return 1;
@@ -68,16 +87,19 @@ public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraf
 
     @Override
     public boolean isEmpty() {
+        this.unpackLootTable();
         return this.item.isEmpty();
     }
 
     @Override
     public ItemStack getItem(int slot) {
+        this.unpackLootTable();
         return slot == 0 ? this.item : ItemStack.EMPTY;
     }
 
     @Override
     public ItemStack removeItem(int slot, int count) {
+        this.unpackLootTable();
         ItemStack removed = slot == 0 ? this.item.split(count) : ItemStack.EMPTY;
         if (!removed.isEmpty()) {
             this.setChanged();
@@ -96,6 +118,7 @@ public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraf
 
     @Override
     public void setItem(int slot, ItemStack stack) {
+        this.unpackLootTable();
         if (slot == 0) {
             this.item = stack;
             this.setChanged();
@@ -148,7 +171,10 @@ public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraf
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        if (!this.item.isEmpty()) {
+        if (this.lootTable != null) {
+            tag.putString("LootTable", this.lootTable.toString());
+            tag.putLong("LootTableSeed", this.lootTableSeed);
+        } else if (!this.item.isEmpty()) {
             tag.put("item", this.item.save(new CompoundTag()));
         }
         saveSherds(tag, this.sherds);
@@ -159,6 +185,8 @@ public class DecoratedPotBlockEntity extends BlockEntity implements net.minecraf
         super.load(tag);
         this.sherds = loadSherds(tag);
         this.item = ItemStack.of(tag.getCompound("item"));
+        this.lootTable = tag.contains("LootTable", 8) ? ResourceLocation.tryParse(tag.getString("LootTable")) : null;
+        this.lootTableSeed = tag.getLong("LootTableSeed");
     }
 
     public static void saveSherds(CompoundTag tag, List<Item> sherds) {

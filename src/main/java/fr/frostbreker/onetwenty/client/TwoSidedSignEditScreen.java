@@ -4,7 +4,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.network.ModNetwork;
-import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
 import fr.frostbreker.onetwenty.sign.Signs;
 import fr.frostbreker.onetwenty.sign.TwoSidedSign;
 import net.minecraft.client.gui.components.Button;
@@ -42,11 +41,11 @@ public class TwoSidedSignEditScreen extends Screen {
     private int line;
 
     public TwoSidedSignEditScreen(SignBlockEntity sign, boolean front) {
-        super(new TranslatableComponent(sign instanceof ModHangingSignBlockEntity ? "hanging_sign.edit" : "sign.edit"));
+        super(new TranslatableComponent(Signs.isHanging(sign.getBlockState()) ? "hanging_sign.edit" : "sign.edit"));
         this.sign = sign;
         this.sides = (TwoSidedSign) sign;
         this.front = front;
-        this.hanging = sign instanceof ModHangingSignBlockEntity;
+        this.hanging = Signs.isHanging(sign.getBlockState());
         for (int i = 0; i < this.lines.length; i++) {
             this.lines[i] = this.sides.onetwenty$getLine(front, i).getString();
         }
@@ -135,11 +134,12 @@ public class TwoSidedSignEditScreen extends Screen {
 
     private void renderHangingSign(PoseStack poseStack, BlockState state) {
         String wood = ((SignBlock) state.getBlock()).type().name();
+        String namespace = wood.contains(":") ? wood.substring(0, wood.indexOf(':')) : OneTwentyMod.MOD_ID;
         poseStack.translate(0.0D, -13.0D, 0.0D);
         poseStack.scale(4.5F, 4.5F, 1.0F);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.enableBlend();
-        RenderSystem.setShaderTexture(0, new ResourceLocation(OneTwentyMod.MOD_ID, "textures/gui/hanging_signs/" + wood.substring(wood.indexOf(':') + 1) + ".png"));
+        RenderSystem.setShaderTexture(0, new ResourceLocation(namespace, "textures/gui/hanging_signs/" + wood.substring(wood.indexOf(':') + 1) + ".png"));
         blit(poseStack, -8, -8, 0.0F, 0.0F, 16, 16, 16, 16);
     }
 

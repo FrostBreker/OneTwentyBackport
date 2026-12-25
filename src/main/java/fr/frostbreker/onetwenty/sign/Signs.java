@@ -1,14 +1,15 @@
 package fr.frostbreker.onetwenty.sign;
 
-import fr.frostbreker.onetwenty.objects.blocks.ModHangingSignBlockEntity;
-import fr.frostbreker.onetwenty.objects.blocks.custom.signs.ModCeilingHangingSignBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.StandingSignBlock;
 import net.minecraft.block.WallSignBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.ItemStack;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.tileentity.SignTileEntity;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.text.ITextComponent;
@@ -31,12 +32,22 @@ public final class Signs {
         return lines;
     }
 
+    /** @return whether the sign hangs on chains, whichever mod it is from */
+    public static boolean isHanging(BlockState state) {
+        ResourceLocation id = state.getBlock().getRegistryName();
+        return id != null && id.getPath().endsWith("hanging_sign");
+    }
+
+    public static boolean isHangingSign(ItemStack stack) {
+        return stack.getItem() instanceof BlockItem && isHanging(((BlockItem) stack.getItem()).getBlock().defaultBlockState());
+    }
+
     public static int lineHeight(SignTileEntity sign) {
-        return sign instanceof ModHangingSignBlockEntity ? 9 : 10;
+        return isHanging(sign.getBlockState()) ? 9 : 10;
     }
 
     public static int maxWidth(SignTileEntity sign) {
-        return sign instanceof ModHangingSignBlockEntity ? 60 : 90;
+        return isHanging(sign.getBlockState()) ? 60 : 90;
     }
 
     /** @return the direction of the front, in degrees */
@@ -115,7 +126,10 @@ public final class Signs {
 
     /** Below a hanging sign, or at the end of one on a wall, there is place for another one. */
     public static boolean isPlaceForNextSign(BlockState state, net.minecraft.util.Direction side) {
-        return state.getBlock() instanceof ModCeilingHangingSignBlock ? side == net.minecraft.util.Direction.DOWN
+        if (!isHanging(state)) {
+            return false;
+        }
+        return state.hasProperty(StandingSignBlock.ROTATION) ? side == net.minecraft.util.Direction.DOWN
                 : state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) && side.getAxis() != state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis();
     }
 }

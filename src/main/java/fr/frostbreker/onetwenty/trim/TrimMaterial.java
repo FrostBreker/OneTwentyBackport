@@ -22,7 +22,9 @@ public enum TrimMaterial {
     EMERALD("emerald", Items.EMERALD, null, 0x11A036),
     DIAMOND("diamond", Items.DIAMOND, null, 0x6EECD2),
     LAPIS("lapis", Items.LAPIS_LAZULI, null, 0x416E97),
-    AMETHYST("amethyst", null, new ResourceLocation("forge", "gems/amethyst"), 0x9A5CC6);
+    AMETHYST("amethyst", null, new ResourceLocation("forge", "gems/amethyst"), 0x9A5CC6),
+    /** The resin brick of OneTwentyOne Backport. */
+    RESIN("resin", null, new ResourceLocation("onetwentyone", "trim_resin"), 0xFC7812);
 
     private final String id;
     @Nullable private final Item ingredient;

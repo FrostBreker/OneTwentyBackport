@@ -4,7 +4,6 @@ import fr.frostbreker.frostbackport.gameevent.WildGameEvents;
 import fr.frostbreker.onetwenty.OneTwentyMod;
 import fr.frostbreker.onetwenty.init.ModSounds;
 import fr.frostbreker.onetwenty.network.ModNetwork;
-import fr.frostbreker.onetwenty.objects.items.ModHangingSignItem;
 import fr.frostbreker.onetwenty.sculk.WildUpdateSculk;
 import fr.frostbreker.onetwenty.sign.CavesAndCliffsSign;
 import fr.frostbreker.onetwenty.sign.Signs;
@@ -51,7 +50,7 @@ public class ModSignEvents {
         ItemStack stack = event.getItemStack();
         boolean front = Signs.isFacingFront(sign, player);
         boolean command = Signs.hasCommand(sign, front);
-        if (stack.getItem() instanceof ModHangingSignItem && !(sides.onetwenty$isWaxed() && command) && Signs.isPlaceForNextSign(state, event.getFace())) {
+        if (Signs.isHangingSign(stack) && !(sides.onetwenty$isWaxed() && command) && Signs.isPlaceForNextSign(state, event.getFace())) {
             event.setUseBlock(Event.Result.DENY);
             return;
         }
